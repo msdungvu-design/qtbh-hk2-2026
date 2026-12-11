@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sales Lab BSA1354</title>
-<meta name="claude:search" content="Trang học tập và thực hành cho môn Quản trị bán hàng và phân phối sản phẩm, bản mẫu Chương 1. Sinh viên tra cứu tóm tắt bài giảng, thuật ngữ, làm câu hỏi ôn nhanh, luyện bán hàng với khách hàng AI, quay vòng túi mù để nhận tình huống và xem bảng xếp hạng nhóm. Giao diện tối giản nền ngà, chữ có chân, màu xanh nước và đỏ Tết. Giống một cổng học tập hay sổ tay môn học trực tuyến.">
+<meta name="claude:search" content="Trang học tập và thực hành cho môn Quản trị bán hàng và phân phối sản phẩm. Sinh viên tra cứu tóm tắt bài giảng, thuật ngữ, làm câu hỏi ôn nhanh, luyện bán hàng với khách hàng AI, quay vòng túi mù để nhận tình huống và xem bảng xếp hạng nhóm. Giao diện tối giản nền ngà, chữ có chân, màu xanh nước và đỏ Tết. Giống một cổng học tập hay sổ tay môn học trực tuyến.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
@@ -60,12 +60,6 @@ main section.on{display:block}
 .muted{color:var(--mute);font-size:14px}
 .block{margin-top:40px}
 .kenh{display:grid;gap:8px;margin-top:12px}
-.kr{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
-.kr .lv{color:var(--mute);white-space:nowrap}
-.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.chain i{font-style:normal;background:var(--aquat);border-radius:6px;padding:3px 9px}
-.chain i:last-child{background:color-mix(in srgb,var(--mai) 35%,var(--paper))}
-.chain em{font-style:normal;color:var(--aquad)}
 input[type=search],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:16px}
@@ -110,10 +104,6 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--mute);fon
 @media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr);gap:14px}.steps::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto}.st{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;text-align:left;align-items:center}.dot{margin:0}.grid2,.terms{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.kr{grid-template-columns:minmax(0,1fr)}}
 
-.themebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-top:14px}
-.themebar button{min-height:36px;padding:4px 12px;font-size:14px;border-radius:999px}
-.themebar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.themebar input[type=color]{width:40px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--paper);cursor:pointer}
 .wheelbox{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center}
 .wheel{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto}
 .wheel svg{width:100%;height:100%;transition:transform 4s cubic-bezier(.17,.67,.12,1)}
@@ -155,6 +145,28 @@ body.locked header,body.locked nav,body.locked main,body.locked footer{display:n
 tr.me td{background:var(--aquat)}
 #lg input,#lg textarea{width:100%;font:15px 'Be Vietnam Pro',sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
 #lg input.xu{width:80px;text-align:right}
+.kg{display:grid;grid-template-columns:5.6em repeat(5,minmax(0,1fr));column-gap:10px;row-gap:0;font-size:14px;min-width:640px}
+.kg .hd{font-size:12px;color:var(--mute);text-align:center;padding-bottom:6px}
+.kg .hd b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--aquat);color:var(--aquad);font-weight:600}
+.kg .tg{grid-column:3/6;text-align:center;font-size:12px;color:var(--mute);border-bottom:1px dashed var(--line);margin-bottom:6px;padding-bottom:2px}
+.kg .lv{color:var(--mute);white-space:nowrap;align-self:center}
+.kg .lv b{color:var(--ink);font-weight:600}
+.kg .c{position:relative;display:grid;place-items:center;padding-block:10px;border-top:1px dashed var(--line)}
+.kg .lv{padding-block:10px;border-top:1px dashed var(--line)}
+.kg .c::before{content:"";position:absolute;left:-10px;right:0;top:50%;border-top:1.5px solid color-mix(in srgb,var(--aquad) 45%,transparent);z-index:0}
+.kg .c.first::before{left:50%}.kg .c.last::before{right:50%}
+.kg .c.no::before{border-top-style:dotted;opacity:.6}
+.kg .c span{position:relative;z-index:1;background:var(--aquat);border-radius:8px;padding:4px 8px;text-align:center;line-height:1.3}
+.kg .c.end span{background:var(--paper);border:1.5px solid var(--aquad);font-weight:600}
+.kg .c.mid span{border:1px solid var(--line)}
+.kg .c sup{font-size:10px;color:var(--aquad);margin-left:3px;font-weight:700}
+.kenhw{overflow-x:auto}
+.kr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;font-size:15px;padding-block:8px;border-top:1px dashed var(--line)}
+.kr:first-child{border-top:0}
+.kr .lv{color:var(--aquad);white-space:nowrap;font-weight:600}
+#cst:not(.on){display:none}
+#cst{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+header,main,footer{position:relative;z-index:1}
 .tl{padding-left:20px;margin:0}.tl li{margin-bottom:6px}#gvd h3 .ico{width:30px;height:30px}
 </style>
 <script src="config.js"></script>
@@ -167,6 +179,13 @@ tr.me td{background:var(--aquat)}
  <button class="btn" type="submit">Đăng nhập</button>
  <span class="fb" id="lfb" role="status"></span>
 </form></div>
+<svg id="cst" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" hidden><g stroke="#c3d6ff" stroke-width="1.2" fill="none" opacity=".55">
+<polyline points="1180,90 1250,110 1310,105 1370,135 1380,200 1460,210 1450,140 1370,135"/>
+<polyline points="40,420 90,470 140,430 190,480 240,440"/>
+<polyline points="1480,560 1520,620 1500,700 1440,760 1400,700 1430,640 1480,560"/><line x1="1430" y1="640" x2="1500" y2="700"/>
+<polyline points="70,820 120,770 180,800 230,760"/><polyline points="120,770 140,850 200,900"/>
+<polyline points="760,960 820,930 880,950 940,920"/></g>
+<g fill="#fff"><circle cx="1180" cy="90" r="2.6"/><circle cx="1250" cy="110" r="2.4"/><circle cx="1310" cy="105" r="2.4"/><circle cx="1370" cy="135" r="2.6"/><circle cx="1380" cy="200" r="2.4"/><circle cx="1460" cy="210" r="2.8"/><circle cx="1450" cy="140" r="2.4"/><circle cx="40" cy="420" r="2.4"/><circle cx="90" cy="470" r="2.8"/><circle cx="140" cy="430" r="2.4"/><circle cx="190" cy="480" r="2.6"/><circle cx="240" cy="440" r="2.4"/><circle cx="1480" cy="560" r="2.8"/><circle cx="1520" cy="620" r="2.2"/><circle cx="1500" cy="700" r="2.6"/><circle cx="1440" cy="760" r="2.4"/><circle cx="1400" cy="700" r="2.2"/><circle cx="1430" cy="640" r="2.4"/><circle cx="70" cy="820" r="2.2"/><circle cx="120" cy="770" r="2.8"/><circle cx="180" cy="800" r="2.2"/><circle cx="230" cy="760" r="2.4"/><circle cx="140" cy="850" r="2.2"/><circle cx="200" cy="900" r="2.6"/><circle cx="760" cy="960" r="2.2"/><circle cx="820" cy="930" r="2.6"/><circle cx="880" cy="950" r="2.2"/><circle cx="940" cy="920" r="2.4"/></g></svg>
 <div id="boot" hidden style="padding:60px 20px;text-align:center"><p>Đang tải dữ liệu lớp…</p></div>
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="pk">
  <h2 id="pkt">Chọn lớp của em</h2>
@@ -180,7 +199,6 @@ tr.me td{background:var(--aquat)}
   <div>
    <div class="course clsw"><span>BSA1354 · Quản trị bán hàng và phân phối sản phẩm · <span id="clsname">Lớp Nhóm 7</span></span><button id="chg">Đổi lớp</button><span class="who"><span id="who"></span><button id="out">Đăng xuất</button><span class="muted" id="sync" role="status" style="font-size:13px"></span></span></div>
    <h1>Sales Lab</h1>
-   <div class="themebar" role="group" aria-label="Chọn giao diện"><span>Giao diện:</span><span id="tbtn" style="display:contents"></span><span id="mixbox" hidden><label style="display:inline-flex;gap:6px;align-items:center">Màu chính <input type="color" id="mc1" value="#85ced1"></label> <label style="display:inline-flex;gap:6px;align-items:center">Màu nhấn <input type="color" id="mc2" value="#d7263d"></label></span></div>
   </div>
   <div class="tet">Linh hoạt như nước, để hàng chảy đến đúng tay khách. <b>Xuân Đinh Mùi 2027</b></div>
  </div>
@@ -234,12 +252,12 @@ tr.me td{background:var(--aquat)}
  </div>
 
  <div class="grid2 block">
-  <div class="card">
+  <div class="card" style="grid-column:1/-1">
    <h3>Kênh phân phối trong thị trường tiêu dùng</h3>
    <p class="muted">Hình 1.4, theo Philip Kotler</p>
-   <div class="kenh" id="kenh"></div>
+   <div class="kenhw"><div class="kg" id="kenh"></div></div>
   </div>
-  <div class="card">
+  <div class="card" style="grid-column:1/-1">
    <h3>Xử lý phản đối theo LAST</h3>
    <div class="kenh">
     <div class="kr"><span class="lv">L · Listen</span><span>Lắng nghe để hiểu lý do thực sự khiến khách phản đối</span></div>
@@ -458,7 +476,7 @@ Khi tôi gõ "CHẤM ĐIỂM", hãy thoát vai và nhận xét theo 5 bước b�
  </div>
 </section>
 </main>
-<footer><div class="wrap">Sales Lab · BSA1354 · Bản mẫu Chương 1, học kỳ II năm học 2026–2027</div></footer>
+<footer><div class="wrap">Sales Lab · BSA1354 · Học kỳ II năm học 2026–2027</div></footer>
 
 <script>
 {
@@ -484,7 +502,7 @@ const role=auth.role,myG=role==='sv'?auth.g:-1,isGV=role==='gv';
 let cls='n7',hasCls=false;
 if(!isGV){cls=auth.cls;hasCls=true;$('#chg').hidden=true}
 else{try{const c=localStorage.getItem('sl-class');if(c==='n7'||c==='n8'){cls=c;hasCls=true}}catch(e){}}
-document.documentElement.dataset.class=cls;
+document.documentElement.dataset.class=cls;if(cls==='n8')$('#cst').classList.add('on');
 $('#boot').hidden=false;
 let me=null;try{me=await call('me',{cls})}catch(e){}
 if(me&&me.auth){try{localStorage.removeItem('sl-auth')}catch(x){}auth=null;askLogin();$('#lfb').textContent='Phiên đăng nhập đã hết hạn, em đăng nhập lại nhé.';return}
@@ -515,7 +533,8 @@ window.addEventListener('hashchange',()=>{show();window.scrollTo({top:0})});
 show();
 
 const kenh=[['Kênh 0 cấp',['Nhà sản xuất','Người tiêu dùng']],['Kênh 1 cấp',['Nhà sản xuất','Người bán lẻ','Người tiêu dùng']],['Kênh 2 cấp',['Nhà sản xuất','Người bán buôn','Người bán lẻ','Người tiêu dùng']],['Kênh 3 cấp',['Nhà sản xuất','Đại lý','Người bán buôn','Người bán lẻ','Người tiêu dùng']]];
-$('#kenh').innerHTML=kenh.map(([l,c])=>`<div class="kr"><span class="lv">${l}</span><span class="chain">${c.map(x=>`<i>${x}</i>`).join('<em>›</em>')}</span></div>`).join('');
+const kH=`<span></span><span></span><span class="tg">Trung gian (số cấp của kênh)</span><span></span><span></span><span class="hd">Điểm đầu</span><span class="hd"><b>1</b></span><span class="hd"><b>2</b></span><span class="hd"><b>3</b></span><span class="hd">Điểm cuối</span>`;
+$('#kenh').innerHTML=kH+kenh.map(([l,c],n)=>{const mid=c.slice(1,-1);const cells=[`<div class="c end first"><span>${c[0]}</span></div>`];for(let k=0;k<3;k++)cells.push(k<mid.length?`<div class="c mid"><span>${mid[k]}<sup>${k+1}</sup></span></div>`:`<div class="c no"></div>`);cells.push(`<div class="c end last"><span>${c[c.length-1]}</span></div>`);return `<div class="lv"><b>${l.replace(' cấp','')}</b> cấp</div>`+cells.join('')}).join('');
 
 const terms=[
 ['Bán hàng cá nhân','Quá trình giao tiếp trực tiếp, tương tác giữa nhân viên bán hàng và khách hàng để khám phá nhu cầu, đề xuất giải pháp, hỗ trợ quyết định mua và xây dựng quan hệ lâu dài.'],
@@ -659,19 +678,6 @@ $('#spin').addEventListener('click',()=>{if(busy)return;let pool=sc12.map((_,i)=
 $('#wreset').addEventListener('click',()=>{used=[];hist=[];store.set('sl-used',used);store.set('sl-hist',hist);rh();$('#bag').innerHTML='<p class="muted" style="margin:0">Vòng quay đã làm mới. Chọn nhóm rồi bấm "Quay túi mù".</p>'});
 rh();
 
-const R=document.documentElement.style;
-const themes={aqua:{},tet:{'--aqua':'light-dark(#f2b84b,#e0a83a)','--aquad':'light-dark(#9a1b2b,#ffb3bd)','--aquat':'light-dark(#fbeedd,#2e1d1a)','--red':'light-dark(#c8102e,#ff5d6f)'}};
-const keys=['--aqua','--aquad','--aquat','--red'];
-const applyT=(t,c1,c2)=>{keys.forEach(k=>R.removeProperty(k));
- if(t==='tet')Object.entries(themes.tet).forEach(([k,v])=>R.setProperty(k,v));
- if(t==='mix'){R.setProperty('--aqua',c1);R.setProperty('--aquad',`light-dark(color-mix(in srgb,${c1} 55%,#000),color-mix(in srgb,${c1} 65%,#fff))`);R.setProperty('--aquat',cls==='n8'?`color-mix(in srgb,${c1} 22%,#0d1430)`:`light-dark(color-mix(in srgb,${c1} 18%,#fff),color-mix(in srgb,${c1} 22%,#14191a))`);if(cls==='n8')R.setProperty('--aquad',`color-mix(in srgb,${c1} 65%,#fff)`);R.setProperty('--red',c2)}
- document.querySelectorAll('.themebar button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#mixbox').hidden=t!=='mix';};
-const tlist=cls==='n8'?[['sky','Bầu trời sao'],['mix','Tự phối']]:[['aqua','Xuân Aqua'],['tet','Tết Đỏ'],['mix','Tự phối']];
-$('#tbtn').innerHTML=tlist.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join('');
-let th=lstore.get('sl-theme',cls==='n8'?{t:'sky',c1:'#8fb8ff',c2:'#ffd36e'}:{t:'aqua',c1:'#85ced1',c2:'#d7263d'});
-$('#mc1').value=th.c1;$('#mc2').value=th.c2;applyT(th.t,th.c1,th.c2);
-document.querySelector('.themebar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th.t=b.dataset.t;lstore.set('sl-theme',th);applyT(th.t,th.c1,th.c2)});
-['#mc1','#mc2'].forEach(id=>$(id).addEventListener('input',()=>{th.c1=$('#mc1').value;th.c2=$('#mc2').value;lstore.set('sl-theme',th);applyT('mix',th.c1,th.c2)}));
 })();
 }
 </script>
