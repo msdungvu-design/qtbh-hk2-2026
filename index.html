@@ -134,11 +134,24 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--mute);fon
 .pk .c7{background:#fbf8f1;color:#1f2526;border:2px solid #85ced1}
 .pk .c8{background:#0d1430 radial-gradient(1.5px 1.5px at 30px 30px,#fff,transparent) 0 0/80px 70px;color:#eef0ff;border:2px solid #ffd36e}
 @media(max-width:520px){.pk .opts2{grid-template-columns:minmax(0,1fr)}}
-#login{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:#0d1430 radial-gradient(1.5px 1.5px at 30px 30px,#fff,transparent) 0 0/90px 80px}
+#login{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 120%,#1d2a6b,#0b1029 60%,#060a1c);overflow:hidden}
 #login[hidden]{display:none}
-#login .pk{max-width:420px;display:grid;gap:12px}
-#login input{width:100%;font:16px 'Be Vietnam Pro',sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
-#login label{display:grid;gap:4px;font-size:15px}
+#lsky{position:absolute;inset:0;width:100%;height:100%}
+#lsky .ln{stroke:#cfe0ff;stroke-width:1.4;fill:none;opacity:.75}
+#lsky .st{fill:#fff;filter:drop-shadow(0 0 4px #bcd3ff)}
+#lsky .tw{animation:tw 3.2s ease-in-out infinite alternate}
+#lsky .dust{fill:#dfe6ff}
+#lsky g.cn{opacity:0;animation:fi 2.4s ease-out forwards}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@keyframes fi{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#lsky .tw,#lsky g.cn{animation:none;opacity:1}}
+#login .pk{position:relative;max-width:360px;display:grid;gap:12px;background:rgba(14,20,52,.72);color:#eef0ff;border:1px solid rgba(207,224,255,.18);backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#login .brand{font-family:Lora,serif;font-size:22px;font-weight:600;letter-spacing:.3px}
+#login .brand small{display:block;font:500 12px 'Be Vietnam Pro',sans-serif;color:#aab2d6;letter-spacing:.6px;margin-top:2px}
+#login input{width:100%;font:16px 'Be Vietnam Pro',sans-serif;padding:11px 12px;border:1px solid #2f3b78;border-radius:10px;background:#111a40;color:#eef0ff}
+#login label{display:grid;gap:4px;font-size:14px;color:#c9d0f0}
+#login .pk .btn{min-height:46px;display:block;text-align:center;padding:10px 16px;border-radius:12px;font-size:16px;font-weight:600;background:#ffd36e;color:#1b1640;border-color:#ffd36e}
+#login .fb{color:#ffd36e}
 body.locked header,body.locked nav,body.locked main,body.locked footer{display:none}
 .who{display:inline-flex;gap:8px;align-items:center;margin-left:8px}
 .who .ico{width:26px;height:26px;margin:0}
@@ -172,8 +185,8 @@ header,main,footer{position:relative;z-index:1}
 <script src="config.js"></script>
 </head>
 <body class="locked">
-<div id="login" hidden role="dialog" aria-modal="true" aria-labelledby="lgt"><form class="pk" id="lf" autocomplete="on">
- <h2 id="lgt" style="margin:0">Đăng nhập Sales Lab</h2>
+<div id="login" hidden role="dialog" aria-modal="true" aria-labelledby="lgt"><svg id="lsky" aria-hidden="true"></svg><form class="pk" id="lf" autocomplete="on">
+ <div class="brand" id="lgt">Sales Lab<small>BSA1354</small></div>
  <label>Tên đăng nhập <input id="lu" name="username" autocomplete="username" placeholder="Ví dụ: Mui hoặc BaoBinh" required></label>
  <label>Mật khẩu <input id="lp" name="password" type="password" autocomplete="current-password" required></label>
  <button class="btn" type="submit">Đăng nhập</button>
@@ -495,7 +508,17 @@ $('#lf').addEventListener('submit',async e=>{e.preventDefault();const fb=$('#lfb
  try{localStorage.setItem('sl-auth',JSON.stringify({t:r.t,role:r.role,cls:r.cls,g:r.g}))}catch(x){}location.reload();});
 const logout=()=>{try{localStorage.removeItem('sl-auth')}catch(x){}location.reload()};
 $('#out').addEventListener('click',logout);
-const askLogin=()=>{$('#boot').hidden=true;$('#login').hidden=false;$('#lu').focus()};
+const sky=()=>{const W=innerWidth,H=innerHeight,sv=$('#lsky');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const C=[[[0,.2],[.2,.25],[.35,.22],[.5,.32],[.52,.62],[.8,.66],[.78,.35],[.5,.32]],[[0,.3],[.25,.7],[.5,.35],[.75,.75],[1,.3]],[[.3,0],[.7,.05],[.42,.45],[.5,.47],[.58,.5],[.25,1],[.75,.95],[.58,.5]],[[.5,0],[.5,.35],[0,.3],[.5,.35],[1,.4],[.5,.35],[.5,1]],[[0,.1],[.2,0],[.35,.15],[.3,.35],[.5,.5],[.75,.55],[1,.45],[.9,.75],[.6,.8],[.5,.5]],[[0,.5],[.3,.3],[.6,.45],[.75,.15],[1,.05]],[[.1,0],[.1,.5],[.15,1],[.1,.5],[.6,.45],[.65,.05],[.6,.45],[.7,1]]];
+ const r=Math.random,used=[];let out='';
+ for(let k=0;k<180;k++)out+=`<circle class="dust" cx="${(r()*W).toFixed(0)}" cy="${(r()*H).toFixed(0)}" r="${(r()*1.1+.3).toFixed(2)}" opacity="${(r()*.6+.2).toFixed(2)}"/>`;
+ const n=Math.max(4,Math.min(9,Math.round(W*H/(W>700?150000:60000))));const order=C.map((_,i)=>i).sort(()=>r()-.5);
+ for(let k=0,tries=0;k<n&&tries<200;tries++){const sz=Math.max(110,Math.min(W,H)*(.16+r()*.14)),x=r()*(W-sz),y=r()*(H-sz),cx=x+sz/2,cy=y+sz/2;
+  if(W>700&&Math.abs(cx-W/2)<220&&Math.abs(cy-H/2)<200)continue;if(used.some(([a,b,s2])=>Math.hypot(a-cx,b-cy)<(s2+sz)*.6))continue;used.push([cx,cy,sz]);
+  const pts=C[order[k%C.length]],a=r()*Math.PI*2,P=pts.map(([u,v])=>{const dx=(u-.5)*sz,dy=(v-.5)*sz;return [cx+dx*Math.cos(a)-dy*Math.sin(a),cy+dx*Math.sin(a)+dy*Math.cos(a)]});
+  out+=`<g class="cn" style="animation-delay:${(k*.35).toFixed(2)}s"><polyline class="ln" points="${P.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>${[...new Set(P.map(p=>p.map(v=>v.toFixed(1)).join(',')))].map(q=>{const [px,py]=q.split(',');return `<circle class="st tw" cx="${px}" cy="${py}" r="${(2+r()*1.8).toFixed(1)}" style="animation-delay:${(r()*3).toFixed(2)}s"/>`}).join('')}</g>`;k++}
+ sv.innerHTML=out};
+const askLogin=()=>{$('#boot').hidden=true;$('#login').hidden=false;sky();$('#lu').focus()};
 (async()=>{
 if(!auth||!auth.t){askLogin();return}
 const role=auth.role,myG=role==='sv'?auth.g:-1,isGV=role==='gv';
