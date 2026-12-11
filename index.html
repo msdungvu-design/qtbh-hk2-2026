@@ -208,6 +208,53 @@ header,main,footer{position:relative;z-index:1}
 .qa .da{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--aquat)}
 .qa textarea{width:100%;font:15px 'Be Vietnam Pro',sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .tl{padding-left:20px;margin:0}.tl li{margin-bottom:6px}#gvd h3 .ico{width:30px;height:30px}
+
+/* Lớp Nhóm 7: phối màu Tết, mỗi tab, mỗi trạm, mỗi con giáp một màu */
+:root[data-class=n7]{--red:#c8202f;--jade:#2b6f74;--bronze:#8a5a2b;--indigo:#2c5d8f;--leaf:#4f7f3f;--plum:#6d3f86;--mai:#e3a500;--maid:#8a6200}
+:root[data-class=n7] header{background:linear-gradient(120deg,#dff1f1 0%,#f6efe1 55%,#fbe1d5 100%);border-bottom:0;box-shadow:inset 0 -4px 0 var(--red),inset 0 -8px 0 var(--mai)}
+:root[data-class=n7] .ttl{color:#7a1c22}
+:root[data-class=n7] .course{color:var(--bronze)}
+:root[data-class=n7] nav a[href="#thu-vien"]{--t:var(--jade)}
+:root[data-class=n7] nav a[href="#hoi-bai"]{--t:var(--bronze)}
+:root[data-class=n7] nav a[href="#thuc-hanh"]{--t:var(--red)}
+:root[data-class=n7] nav a[href="#league"]{--t:var(--maid)}
+:root[data-class=n7] nav a[href="#on-tap"]{--t:var(--indigo)}
+:root[data-class=n7] nav a[href="#tai-lieu"]{--t:var(--leaf)}
+:root[data-class=n7] nav a[href="#gv"]{--t:var(--plum)}
+:root[data-class=n7] nav a:hover{color:var(--t)}
+:root[data-class=n7] nav a.on{color:var(--t);border-color:var(--t);background:color-mix(in srgb,var(--t) 9%,transparent)}
+:root[data-class=n7] #thu-vien{--acc:var(--jade);--acct:var(--jade);--on:#fff}
+:root[data-class=n7] #hoi-bai{--acc:var(--bronze);--acct:var(--bronze);--on:#fff}
+:root[data-class=n7] #thuc-hanh{--acc:var(--red);--acct:var(--red);--on:#fff}
+:root[data-class=n7] #league{--acc:var(--mai);--acct:var(--maid);--on:#2b1a00}
+:root[data-class=n7] #on-tap{--acc:var(--indigo);--acct:var(--indigo);--on:#fff}
+:root[data-class=n7] #tai-lieu{--acc:var(--leaf);--acct:var(--leaf);--on:#fff}
+:root[data-class=n7] #gv{--acc:var(--plum);--acct:var(--plum);--on:#fff}
+:root[data-class=n7] [data-st=tm]{--acc:var(--red);--acct:var(--red);--on:#fff}
+:root[data-class=n7] [data-st=t1]{--acc:var(--jade);--acct:var(--jade);--on:#fff}
+:root[data-class=n7] [data-st=t2]{--acc:var(--mai);--acct:var(--maid);--on:#2b1a00}
+:root[data-class=n7] [data-st=t3]{--acc:var(--bronze);--acct:var(--bronze);--on:#fff}
+:root[data-class=n7] main section>h2,:root[data-class=n7] .route h2{color:var(--acct)}
+:root[data-class=n7] main section>h2::after{content:"";display:block;width:56px;height:4px;border-radius:2px;margin-top:10px;background:linear-gradient(90deg,var(--acc) 0 60%,var(--mai) 60%)}
+:root[data-class=n7] main .card{border-top:4px solid var(--acc)}
+:root[data-class=n7] main .tag{color:var(--acct)}
+:root[data-class=n7] main .card[data-st]>.tag{background:var(--acc);color:var(--on);padding:3px 12px;border-radius:999px}
+:root[data-class=n7] main .btn{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:root[data-class=n7] main .chip.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:root[data-class=n7] .gatebar{background:color-mix(in srgb,var(--acc) 10%,var(--paper))}
+:root[data-class=n7] .route{border-top:4px solid var(--jade)}
+:root[data-class=n7] .steps::before{background:linear-gradient(90deg,var(--jade),var(--indigo),var(--mai),var(--bronze),var(--red))}
+:root[data-class=n7] .st:nth-child(1) .dot{border-color:var(--jade);color:var(--jade)}
+:root[data-class=n7] .st:nth-child(2) .dot{border-color:var(--indigo);color:var(--indigo)}
+:root[data-class=n7] .st:nth-child(3) .dot{border-color:var(--mai);color:var(--maid)}
+:root[data-class=n7] .st:nth-child(4) .dot{border-color:var(--bronze);color:var(--bronze)}
+:root[data-class=n7] #thu-vien .grid3>.card:nth-child(1){--acc:var(--jade);--acct:var(--jade)}
+:root[data-class=n7] #thu-vien .grid3>.card:nth-child(2){--acc:var(--red);--acct:var(--red)}
+:root[data-class=n7] #thu-vien .grid3>.card:nth-child(3){--acc:var(--bronze);--acct:var(--bronze)}
+:root[data-class=n7] .who #who{display:inline-flex;align-items:center;gap:6px;padding:2px 12px 2px 4px;border-radius:999px;background:color-mix(in srgb,var(--zc) 16%,var(--paper));border:2px solid var(--zc);color:var(--ink)}
+:root[data-class=n7] tr.me td{background:color-mix(in srgb,var(--zc) 14%,var(--paper))}
+td.zg{box-shadow:inset 5px 0 0 var(--zc)}
+:root[data-class=n7] main .rt th{background:color-mix(in srgb,var(--acc) 13%,var(--paper))}
 </style>
 <script src="config.js"></script>
 </head>
@@ -871,14 +918,16 @@ const shp={
 const sk=['tron','tim','vuong','tamgiac','giot','lucgiac','may','sao','thoi','hoa','ngugiac','oval'];
 const pal=cls==='n8'?[['#ffd36e',0],['#b8a6ff',0],['#8fb8ff',0],['#f6a5b4',0],['#e8ecff',0],['#ff9a7a',0]]:[['#85ced1',0],['#d7263d',1],['#ffc83d',0],['#f6a5b4',0],['#2d7f84',1],['#f7a541',0]];
 const face=w=>{const e=w?'#fff':'#2b1a1a';return `<circle cx="16" cy="22" r="1.9" fill="${e}"/><circle cx="24" cy="22" r="1.9" fill="${e}"/><ellipse cx="12.5" cy="25.5" rx="2.4" ry="1.5" fill="#ff8fa3" opacity=".75"/><ellipse cx="27.5" cy="25.5" rx="2.4" ry="1.5" fill="#ff8fa3" opacity=".75"/><path d="M17.8 25.6q2.2 2.4 4.4 0" stroke="${e}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`};
-const icon=(i,lab)=>{const [c,w]=i===7&&cls==='n7'?['#d7263d',1]:pal[i%6];return `<svg class="ico" viewBox="0 0 40 40" role="img" aria-label="${lab}">${shp[sk[i]](c)}${face(w)}</svg>`};
+const ZC=['#2b6f74','#8a5a2b','#d9622b','#4f7f3f','#2c5d8f','#6d3f86','#c8202f','#e3a500','#cf5a76','#9b2c3f','#6f7a32','#3b9aa3'];
+const zc=i=>cls==='n7'?ZC[i]:pal[i%6][0];
+const icon=(i,lab)=>{const [c,w]=cls==='n7'?[ZC[i],i===7?0:1]:pal[i%6];return `<svg class="ico" viewBox="0 0 40 40" role="img" aria-label="${lab}">${shp[sk[i]](c)}${face(w)}</svg>`};
 const lg=me.league,sm=me.summary;
 const ago=ms=>{if(!ms)return '';return new Date(ms).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})};
-const rlg=()=>{$('#lg').innerHTML=lg.map((g,i)=>`<tr${i===myG?' class="me"':''}><td data-l="Nhóm" style="white-space:nowrap">${icon(i,'Biểu tượng nhóm '+(i+1))}Nhóm ${i+1} · ${zd[i]}</td>`+(isGV?`<td data-l="Tên nhóm"><input data-i="${i}" data-k="name" value="${esc(g.name)}" maxlength="40" aria-label="Tên nhóm ${i+1}"></td><td data-l="Thành viên"><textarea data-i="${i}" data-k="mem" rows="2" aria-label="Thành viên nhóm ${i+1}">${esc(g.mem)}</textarea></td>`:`<td data-l="Tên nhóm">${g.name?esc(g.name):'<span class="muted">Chưa đặt tên</span>'}</td><td data-l="Thành viên">${g.mem?esc(g.mem):'<span class="muted">Chờ danh sách lớp</span>'}</td>`)+`<td data-l="Trạm đã qua" class="n">${sm[i].tram}/3</td><td data-l="Túi mù đã mở" class="n">${sm[i].bags}</td>`+(isGV?`<td data-l="Xu" class="n"><input class="xu" type="number" min="0" step="5" data-i="${i}" data-k="xu" value="${+g.xu||0}" aria-label="Xu nhóm ${i+1}"></td>`:`<td data-l="Xu" class="n">${+g.xu||0}</td>`)+'</tr>').join('')};
+const rlg=()=>{$('#lg').innerHTML=lg.map((g,i)=>`<tr${i===myG?' class="me"':''} style="--zc:${zc(i)}"><td data-l="Nhóm" class="zg" style="white-space:nowrap">${icon(i,'Biểu tượng nhóm '+(i+1))}Nhóm ${i+1} · ${zd[i]}</td>`+(isGV?`<td data-l="Tên nhóm"><input data-i="${i}" data-k="name" value="${esc(g.name)}" maxlength="40" aria-label="Tên nhóm ${i+1}"></td><td data-l="Thành viên"><textarea data-i="${i}" data-k="mem" rows="2" aria-label="Thành viên nhóm ${i+1}">${esc(g.mem)}</textarea></td>`:`<td data-l="Tên nhóm">${g.name?esc(g.name):'<span class="muted">Chưa đặt tên</span>'}</td><td data-l="Thành viên">${g.mem?esc(g.mem):'<span class="muted">Chờ danh sách lớp</span>'}</td>`)+`<td data-l="Trạm đã qua" class="n">${sm[i].tram}/3</td><td data-l="Túi mù đã mở" class="n">${sm[i].bags}</td>`+(isGV?`<td data-l="Xu" class="n"><input class="xu" type="number" min="0" step="5" data-i="${i}" data-k="xu" value="${+g.xu||0}" aria-label="Xu nhóm ${i+1}"></td>`:`<td data-l="Xu" class="n">${+g.xu||0}</td>`)+'</tr>').join('')};
 rlg();
 if(isGV){ $('#lg').addEventListener('change',async e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(!k)return;lg[i][k]=k==='xu'?Math.max(0,Math.round(+t.value||0)):t.value;sync.textContent='Đang lưu…';
   try{const r=await call('setLeague',{cls,g:i,name:lg[i].name,mem:lg[i].mem,xu:lg[i].xu});sync.textContent=r.ok?'Đã lưu':'Chưa lưu được'}catch(x){sync.textContent='Chưa lưu được, cô thử lại nhé'}});
- const rgv=()=>{$('#gvt').innerHTML=lg.map((g,i)=>`<tr><td data-l="Nhóm" style="white-space:nowrap">${icon(i,'Biểu tượng nhóm '+(i+1))}Nhóm ${i+1} · ${zd[i]}</td><td data-l="Tên nhóm">${g.name?esc(g.name):'<span class="muted">Chưa đặt tên</span>'}</td><td data-l="Trạm" class="n">${sm[i].tram}/3</td><td data-l="Túi mù" class="n">${sm[i].bags}</td><td data-l="Xu" class="n">${+g.xu||0}</td><td data-l="Gần nhất">${sm[i].active?ago(sm[i].active):'<span class="muted">Chưa hoạt động</span>'}</td><td><button data-g="${i}">Xem hành trình</button></td></tr>`).join('')};
+ const rgv=()=>{$('#gvt').innerHTML=lg.map((g,i)=>`<tr style="--zc:${zc(i)}"><td data-l="Nhóm" class="zg" style="white-space:nowrap">${icon(i,'Biểu tượng nhóm '+(i+1))}Nhóm ${i+1} · ${zd[i]}</td><td data-l="Tên nhóm">${g.name?esc(g.name):'<span class="muted">Chưa đặt tên</span>'}</td><td data-l="Trạm" class="n">${sm[i].tram}/3</td><td data-l="Túi mù" class="n">${sm[i].bags}</td><td data-l="Xu" class="n">${+g.xu||0}</td><td data-l="Gần nhất">${sm[i].active?ago(sm[i].active):'<span class="muted">Chưa hoạt động</span>'}</td><td><button data-g="${i}">Xem hành trình</button></td></tr>`).join('')};
  rgv();window.__rgv=rgv;
  $('#gvr').addEventListener('click',()=>location.reload());
  $('#gvt').addEventListener('click',async e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=+b.dataset.g,d=$('#gvd');d.hidden=false;d.innerHTML='<p class="muted">Đang tải…</p>';
@@ -903,7 +952,7 @@ if(isGV){ $('#lg').addEventListener('change',async e=>{const t=e.target,i=+t.dat
     lg[g].xu=q.xu;rlg();rgv();pv.textContent=`Đã lưu. Nhóm có ${q.xu} xu.`})});
   d.scrollIntoView({behavior:'smooth',block:'start'});});
 }
-{const w=$('#who');w.innerHTML=role==='gv'?'<b>Giảng viên</b>':`${icon(myG,'Biểu tượng nhóm '+(myG+1))}<b>Nhóm ${myG+1} · ${zd[myG]}</b>`}
+{const w=$('#who');if(role!=='gv')w.style.setProperty('--zc',zc(myG));w.innerHTML=role==='gv'?'<b>Giảng viên</b>':`${icon(myG,'Biểu tượng nhóm '+(myG+1))}<b>Nhóm ${myG+1} · ${zd[myG]}</b>`}
 if(myG>=0){$('#gn').selectedIndex=myG;$('#gn').disabled=true}
 
 $('#gf').addEventListener('submit',e=>{e.preventDefault();const n=$('#gn').value,nm=$('#gname').value.trim(),mem=$('#gmem').value.split('\n').map(x=>x.trim()).filter(Boolean);
