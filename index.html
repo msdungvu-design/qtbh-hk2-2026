@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Lab BSA1354</title>
+<meta name="claude:search" content="Trang học tập và thực hành cho môn Quản trị bán hàng và phân phối sản phẩm, bản mẫu Chương 1. Sinh viên tra cứu tóm tắt bài giảng, thuật ngữ, làm câu hỏi ôn nhanh, luyện bán hàng với khách hàng AI, quay vòng túi mù để nhận tình huống và xem bảng xếp hạng nhóm. Giao diện tối giản nền ngà, chữ có chân, màu xanh nước và đỏ Tết. Giống một cổng học tập hay sổ tay môn học trực tuyến.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday learning, calm and elegant, a little playful for Tết
+   IDEA a printed course handbook with tabbed sections, like a lab notebook
+   PICTURE the 5-step in-store selling route drawn as stations on one line
+   COLOUR ivory ground, ink, Aqua Splash for structure, Tết red as accent, mai yellow for marks
+   TYPE Lora for titles + Be Vietnam Pro for text
+   LAYOUT title band, tab row, then content; stack to one column under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#14191a);--paper:light-dark(#ffffff,#1c2324);--ink:light-dark(#1f2526,#ece8df);--mute:light-dark(#5d6566,#a9b0ae);--line:light-dark(#e6dfd1,#2f3a3b);--aqua:light-dark(#85ced1,#5fb4b8);--aquad:light-dark(#2d7f84,#8fd6d9);--aquat:light-dark(#e7f5f5,#1d3132);--red:light-dark(#d7263d,#ff5d6f);--mai:#ffc83d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--aquad)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--aquat);border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:clamp(28px,5vw,56px) 24px}
+.sub{color:var(--mute);margin-top:10px}
+.course{font-size:14px;color:var(--aquad);font-weight:600;margin-bottom:10px}
+.tet{justify-self:end;text-align:right;font-family:Lora,serif;font-style:italic;color:var(--mute);font-size:17px;max-width:28ch}
+.tet b{color:var(--red);font-style:normal}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:14px 14px;text-decoration:none;color:var(--mute);font-weight:500;border-bottom:3px solid transparent;min-height:48px}
+nav a.on{color:var(--ink);border-color:var(--red)}
+main section{display:none;padding-block:32px 56px}
+main section.on{display:block}
+.chap{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--paper)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.off{color:var(--mute)}
+.route{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 24px;margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;margin-top:20px}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:2px;background:var(--aqua)}
+.st{position:relative;text-align:center;padding:0 4px}
+.dot{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--paper);border:2px solid var(--aqua);font-family:Lora,serif;font-size:22px;font-weight:600;color:var(--aquad)}
+.st:last-child .dot{background:var(--red);border-color:var(--red);color:#fff}
+.st b{display:block;font-size:15px;line-height:1.3;margin-bottom:4px}
+.st span{font-size:13.5px;color:var(--mute);line-height:1.45;display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin-bottom:6px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--aquad);margin-bottom:6px}
+.muted{color:var(--mute);font-size:14px}
+.block{margin-top:40px}
+.kenh{display:grid;gap:8px;margin-top:12px}
+.kr{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.kr .lv{color:var(--mute);white-space:nowrap}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chain i{font-style:normal;background:var(--aquat);border-radius:6px;padding:3px 9px}
+.chain i:last-child{background:color-mix(in srgb,var(--mai) 35%,var(--paper))}
+.chain em{font-style:normal;color:var(--aquad)}
+input[type=search],textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:16px}
+.term{padding:12px 0;border-bottom:1px solid var(--line)}
+.term b{font-family:Lora,serif;font-size:17px}
+.term p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q p{font-weight:500;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--aquad)}
+button.ok{background:var(--aquat);border-color:var(--aquad)}
+button.no{border-color:var(--red);color:var(--red)}
+.fb{font-size:14px;color:var(--mute);margin-top:8px;min-height:1.4em}
+.btn{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+pre{white-space:pre-wrap;background:var(--aquat);border-radius:10px;padding:14px;font:14px/1.55 "Be Vietnam Pro",sans-serif;margin:10px 0;max-height:320px;overflow:auto}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--red);flex:none}
+.score{font-family:Lora,serif;font-size:40px;color:var(--red);line-height:1}
+.lock{opacity:.6}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seal-old{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font:600 14px/1 Lora,serif;margin-right:8px;vertical-align:middle;border:2px solid transparent}
+.seal.aq{background:var(--aquat);color:var(--aquad);border-color:var(--aqua)}
+.seal.rd{background:var(--red);color:#fff}
+.seal.mi{background:color-mix(in srgb,var(--mai) 40%,var(--paper));color:var(--ink);border-color:var(--mai)}
+.seal.mui{background:var(--red);color:#fff;border-color:var(--mai);box-shadow:0 0 0 2px var(--mai)}
+.bar{height:10px;border-radius:5px;background:var(--aqua)}
+tr.top1 .bar{background:var(--red)}
+.refs li{margin-bottom:10px}
+.lk{white-space:nowrap;font-size:14px}
+.dl{list-style:none;padding:0;margin:0}
+.dl li{padding:10px 0;border-top:1px solid var(--line)}
+.dl a{color:var(--aquad)}
+.refs i{color:var(--mute)}
+.nl{font-size:14px;color:var(--mute)}
+.refs .k{font-size:12.5px;font-weight:600;color:var(--aquad);background:var(--aquat);border-radius:5px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--mute);font-size:14px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.tet{justify-self:start;text-align:left}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr);gap:14px}.steps::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto}.st{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;text-align:left;align-items:center}.dot{margin:0}.grid2,.terms{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.kr{grid-template-columns:minmax(0,1fr)}}
+
+.themebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-top:14px}
+.themebar button{min-height:36px;padding:4px 12px;font-size:14px;border-radius:999px}
+.themebar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.themebar input[type=color]{width:40px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--paper);cursor:pointer}
+.wheelbox{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center}
+.wheel{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto}
+.wheel svg{width:100%;height:100%;transition:transform 4s cubic-bezier(.17,.67,.12,1)}
+.wheel .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid var(--ink);z-index:2}
+.bag{background:var(--aquat);border-radius:14px;padding:20px;min-height:220px}
+.bag h3{margin-top:4px}
+.bag dl{margin:10px 0 0;display:grid;gap:8px}
+.bag dt{font-weight:600;font-size:14px;color:var(--aquad)}
+.bag dd{margin:0}
+.hist{font-size:14px;color:var(--mute);margin-top:12px}
+.ico{display:inline-block;width:44px;height:44px;vertical-align:middle;margin-right:8px}
+@media(prefers-reduced-motion:reduce){.wheel svg{transition-duration:.3s}}
+@media(max-width:700px){.wheelbox{grid-template-columns:minmax(0,1fr)}}
+
+:root[data-class=n8]{color-scheme:dark;--bg:#0d1430;--paper:#161f45;--ink:#eef0ff;--mute:#aab2d6;--line:#2a356a;--aqua:#8fb8ff;--aquad:#c3d6ff;--aquat:#1c2858;--red:#ffd36e}
+:root[data-class=n8] body{background-color:#0d1430;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#dfe6ff,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#ffe9a8,transparent),radial-gradient(1px 1px at 230px 170px,#fff,transparent),radial-gradient(1px 1px at 60px 210px,#cfd8ff,transparent),radial-gradient(2px 2px at 280px 40px,#fff,transparent);background-size:320px 260px}
+:root[data-class=n8] header{background:linear-gradient(180deg,#0a1028,#1a2560)}
+:root[data-class=n8] .btn{background:var(--red);color:#1b1640;border-color:var(--red)}
+:root[data-class=n8] nav a.on{border-color:var(--red)}
+.clsw{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.clsw button{min-height:32px;padding:2px 12px;font-size:13px;border-radius:999px}
+#pick{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,#0d1430 70%,transparent);display:grid;place-items:center;padding:16px}
+#pick[hidden]{display:none}
+.pk{background:var(--paper);color:var(--ink);border-radius:18px;padding:28px;max-width:640px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.pk .opts2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.pk button{min-height:150px;border-radius:14px;text-align:left;padding:18px;display:grid;gap:6px;align-content:start}
+.pk b{font-family:Lora,serif;font-size:22px}
+.pk .c7{background:#fbf8f1;color:#1f2526;border:2px solid #85ced1}
+.pk .c8{background:#0d1430 radial-gradient(1.5px 1.5px at 30px 30px,#fff,transparent) 0 0/80px 70px;color:#eef0ff;border:2px solid #ffd36e}
+@media(max-width:520px){.pk .opts2{grid-template-columns:minmax(0,1fr)}}
+#login{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:#0d1430 radial-gradient(1.5px 1.5px at 30px 30px,#fff,transparent) 0 0/90px 80px}
+#login[hidden]{display:none}
+#login .pk{max-width:420px;display:grid;gap:12px}
+#login input{width:100%;font:16px 'Be Vietnam Pro',sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+#login label{display:grid;gap:4px;font-size:15px}
+body.locked header,body.locked nav,body.locked main,body.locked footer{display:none}
+.who{display:inline-flex;gap:8px;align-items:center;margin-left:8px}
+.who .ico{width:26px;height:26px;margin:0}
+tr.me td{background:var(--aquat)}
+#lg input,#lg textarea{width:100%;font:15px 'Be Vietnam Pro',sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+#lg input.xu{width:80px;text-align:right}
+.tl{padding-left:20px;margin:0}.tl li{margin-bottom:6px}#gvd h3 .ico{width:30px;height:30px}
+</style>
+<script src="config.js"></script>
+</head>
+<body class="locked">
+<div id="login" hidden role="dialog" aria-modal="true" aria-labelledby="lgt"><form class="pk" id="lf" autocomplete="on">
+ <h2 id="lgt" style="margin:0">Đăng nhập Sales Lab</h2>
+ <label>Tên đăng nhập <input id="lu" name="username" autocomplete="username" placeholder="Ví dụ: Mui hoặc BaoBinh" required></label>
+ <label>Mật khẩu <input id="lp" name="password" type="password" autocomplete="current-password" required></label>
+ <button class="btn" type="submit">Đăng nhập</button>
+ <span class="fb" id="lfb" role="status"></span>
+</form></div>
+<div id="boot" hidden style="padding:60px 20px;text-align:center"><p>Đang tải dữ liệu lớp…</p></div>
+<div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="pk">
+ <h2 id="pkt">Chọn lớp của em</h2>
+ <div class="opts2">
+  <button class="c7" data-c="n7"><b>Lớp Nhóm 7</b><span>12 nhóm theo 12 con giáp</span></button>
+  <button class="c8" data-c="n8"><b>Lớp Nhóm 8</b><span>12 nhóm theo 12 cung hoàng đạo</span></button>
+ </div>
+</div></div>
+<header>
+ <div class="wrap top">
+  <div>
+   <div class="course clsw"><span>BSA1354 · Quản trị bán hàng và phân phối sản phẩm · <span id="clsname">Lớp Nhóm 7</span></span><button id="chg">Đổi lớp</button><span class="who"><span id="who"></span><button id="out">Đăng xuất</button><span class="muted" id="sync" role="status" style="font-size:13px"></span></span></div>
+   <h1>Sales Lab</h1>
+   <div class="themebar" role="group" aria-label="Chọn giao diện"><span>Giao diện:</span><span id="tbtn" style="display:contents"></span><span id="mixbox" hidden><label style="display:inline-flex;gap:6px;align-items:center">Màu chính <input type="color" id="mc1" value="#85ced1"></label> <label style="display:inline-flex;gap:6px;align-items:center">Màu nhấn <input type="color" id="mc2" value="#d7263d"></label></span></div>
+  </div>
+  <div class="tet">Linh hoạt như nước, để hàng chảy đến đúng tay khách. <b>Xuân Đinh Mùi 2027</b></div>
+ </div>
+</header>
+<nav><div class="wrap">
+ <a href="#thu-vien">Thư viện</a>
+ <a href="#hoi-bai">Hỏi bài giảng</a>
+ <a href="#thuc-hanh">Trạm thực hành</a>
+ <a href="#league">Sales League</a>
+ <a href="#tai-lieu">Tài liệu</a>
+ <a href="#gv" id="gvnav" hidden>Giảng viên</a>
+</div></nav>
+
+<main class="wrap">
+<!-- THƯ VIỆN -->
+<section id="thu-vien">
+ <div class="chap"><span class="chip on">Chương 1. Tổng quan về QTBH và PPSP</span><span class="chip off">Chương 2. Quản trị bán hàng (sắp mở)</span><span class="chip off">Chương 3. Quản trị phân phối sản phẩm (sắp mở)</span></div>
+
+ <div class="route">
+  <h2>Quy trình bán hàng trực tiếp tại cửa hàng</h2>
+  <p class="muted">Mục 1.1.4.1. Khi khách từ chối, đó là cơ hội hiểu thêm nhu cầu, không phải dấu chấm hết.</p>
+  <div class="steps">
+   <div class="st"><div class="dot">1</div><div><b>Chào đón, gây ấn tượng đầu tiên</b><span>Lời chào, nụ cười, ánh mắt thân thiện</span></div></div>
+   <div class="st"><div class="dot">2</div><div><b>Khám phá nhu cầu</b><span>Đặt câu hỏi, quan sát, tóm tắt lại để khách xác nhận</span></div></div>
+   <div class="st"><div class="dot">3</div><div><b>Trình bày lợi ích sản phẩm</b><span>Dùng câu nói lợi ích, biến đặc điểm thành lợi ích</span></div></div>
+   <div class="st"><div class="dot">4</div><div><b>Thương lượng với lời từ chối</b><span>Xử lý phản đối theo LAST</span></div></div>
+   <div class="st"><div class="dot">5</div><div><b>Kết thúc bán</b><span>Đặt lợi ích người mua lên trước, không vồ vập, không thất vọng</span></div></div>
+  </div>
+ </div>
+
+ <div class="grid3">
+  <div class="card"><span class="tag">1.1 Bán hàng</span><h3>Bán hàng là gì, ai bán, bán thế nào</h3><ul>
+   <li>Bốn góc nhìn: hành vi thương nhân (Luật Thương mại 2005), phạm trù kinh tế H–T, tương tác người mua–người bán, chức năng trong chuỗi giá trị của Porter.</li>
+   <li>Khác marketing ở 4 điểm: mục tiêu, công cụ, thứ tự tham gia, phạm vi quan hệ.</li>
+   <li>Loại hình: truyền thống (cửa hàng cố định, lưu động) và hiện đại (tự chọn, siêu thị, nền tảng số, điện thoại, truyền hình, máy bán tự động); bán buôn và bán lẻ.</li>
+   <li>Bán hàng cá nhân: bán lợi ích, không chỉ bán sản phẩm.</li>
+   <li>Kỹ thuật: trình bày lợi ích, thuyết phục 5 bước, từ chối 3 bước, xử lý phản đối LAST, thuyết trình.</li>
+  </ul></div>
+  <div class="card"><span class="tag">1.2 Quản trị bán hàng</span><h3>Từ kế hoạch đến kiểm soát</h3><ul>
+   <li>4 chức năng: hoạch định, tổ chức, lãnh đạo, kiểm soát.</li>
+   <li>Quy trình: dự báo, mục tiêu, chương trình, ngân sách, mạng lưới bán, lực lượng bán, kiểm soát, đánh giá nhân viên bán hàng.</li>
+   <li>4 nội dung tác nghiệp: lập kế hoạch bán hàng, quản trị đội ngũ bán hàng, tổ chức mạng lưới bán hàng, kiểm soát bán hàng.</li>
+   <li>Xu hướng: từ giao dịch sang quan hệ, từ cá nhân sang nhóm, từ sản lượng sang hiệu quả, từ quản lý sang lãnh đạo, ra thị trường thế giới, sang kênh hiện đại.</li>
+  </ul></div>
+  <div class="card"><span class="tag">1.3 Phân phối sản phẩm</span><h3>Đưa hàng đến đúng nơi, đúng lúc</h3><ul>
+   <li>Phân phối giải quyết 3 mâu thuẫn: số lượng và chủng loại, không gian, thời gian.</li>
+   <li>Kênh khác nhau giữa thị trường tiêu dùng và thị trường công nghiệp.</li>
+   <li>Ba hành vi trong kênh: hợp tác, cạnh tranh (ngang cùng loại, ngang khác loại, dọc, giữa các hệ thống kênh), xung đột (ngang, dọc).</li>
+   <li>Quản trị kênh: phát triển dòng chảy, chính sách khuyến khích thành viên (hợp tác, cộng tác, lập kế hoạch phân phối), đánh giá thành viên.</li>
+  </ul></div>
+ </div>
+
+ <div class="grid2 block">
+  <div class="card">
+   <h3>Kênh phân phối trong thị trường tiêu dùng</h3>
+   <p class="muted">Hình 1.4, theo Philip Kotler</p>
+   <div class="kenh" id="kenh"></div>
+  </div>
+  <div class="card">
+   <h3>Xử lý phản đối theo LAST</h3>
+   <div class="kenh">
+    <div class="kr"><span class="lv">L · Listen</span><span>Lắng nghe để hiểu lý do thực sự khiến khách phản đối</span></div>
+    <div class="kr"><span class="lv">A · Accept</span><span>Thừa nhận quan ngại của khách, tạo cảm giác được thấu hiểu</span></div>
+    <div class="kr"><span class="lv">S · Solution</span><span>Đưa ra giải pháp cho đúng điều khách lo ngại</span></div>
+    <div class="kr"><span class="lv">T · Transform</span><span>Chứng minh giải pháp là tối ưu, chuyển lời từ chối thành sự hài lòng</span></div>
+   </div>
+   <p class="muted" style="margin-top:14px">Chỉ xử lý những phản đối đúng bản chất. Câu trả lời phải logic, khéo léo và chính xác.</p>
+  </div>
+ </div>
+
+ <div class="block">
+  <h2>Thuật ngữ Chương 1</h2>
+  <input type="search" id="tq" placeholder="Tìm thuật ngữ, ví dụ: LAST, du thuyết, xung đột" aria-label="Tìm thuật ngữ">
+  <div class="terms" id="terms"></div>
+ </div>
+
+ <div class="block card">
+  <h2>Ôn nhanh 6 câu</h2>
+  <div id="quiz"></div>
+ </div>
+</section>
+
+<!-- HỎI BÀI GIẢNG -->
+<section id="hoi-bai">
+ <div class="grid2">
+  <div>
+   <h2>Hỏi trợ lý bài giảng</h2>
+   <div class="card" style="margin:16px 0">
+    <b>Link notebook của lớp:</b> <span class="muted">cô sẽ cập nhật tại đây trước buổi 1</span>
+   </div>
+   <h3>Quy tắc dùng AI trong môn</h3>
+   <ul>
+    <li>AI giúp hiểu bài và luyện tập. Bài nộp là bài của các em.</li>
+    <li>Khi dùng AI cho bài tập, nộp kèm đường link hoặc ảnh chụp đoạn hội thoại.</li>
+    <li>Đối chiếu lại với bài giảng. Khi AI và bài giảng khác nhau, theo bài giảng và hỏi cô.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>Câu hỏi mẫu, bấm để sao chép</h3>
+   <div id="asks"></div>
+   <p class="fb" id="askfb"></p>
+  </div>
+ </div>
+</section>
+
+<!-- TRẠM THỰC HÀNH -->
+<section id="thuc-hanh">
+ <h2>Trạm thực hành</h2>
+
+ <div class="card" style="margin-top:20px">
+  <span class="tag">Túi mù tình huống</span>
+  <h3>Quay để nhận tình huống cho nhóm</h3>
+  <div class="wheelbox" style="margin-top:12px">
+   <div>
+    <div class="wheel"><div class="pin"></div><svg id="wh" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px">
+     <select id="wg" aria-label="Nhóm quay"></select>
+     <button class="btn" id="spin">Quay túi mù</button>
+    </div>
+   </div>
+   <div>
+    <div class="bag" id="bag"><p class="muted" style="margin:0">Bấm "Quay túi mù" để nhận tình huống.</p></div>
+    <div class="hist" id="hist"></div>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px"><input type="checkbox" id="norep" checked style="width:18px;height:18px;accent-color:var(--red)"> Không lặp lại túi đã mở</label>
+    <button id="wreset" style="margin-top:8px">Làm mới vòng quay</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="grid2" style="margin-top:20px">
+  <div class="card">
+   <span class="tag">Trạm 1 · Khách hàng AI</span>
+   <h3>Bán hộp quà Tết cho khách khó tính</h3>
+   <p>Sao chép đoạn lệnh dưới đây, dán vào Claude, ChatGPT hoặc Gemini. AI sẽ đóng vai khách hàng. Em là nhân viên bán hàng, đi đủ 5 bước. Khi xong, gõ <b>CHẤM ĐIỂM</b>.</p>
+   <pre id="rp">Hãy đóng vai chị Hạnh, 38 tuổi, nhân viên văn phòng ở Hà Nội, đang vào một cửa hàng đặc sản để tìm quà Tết biếu sếp, ngân sách khoảng 1 triệu đồng. Chị hơi vội, đã xem giá trên mạng và nghĩ đồ ở cửa hàng đắt hơn.
+Tôi là nhân viên bán hàng của cửa hàng, đang giới thiệu hộp quà Tết "Xuân An" giá 1.150.000 đồng (trà sen, mứt gừng, hạt điều rang muối, hộp sơn mài, giao tận nơi trong nội thành).
+Quy tắc: chỉ trả lời như chị Hạnh, mỗi lượt 1–3 câu, đừng dễ đồng ý. Đưa ra ít nhất 2 lời phản đối thật (về giá, về việc mua online rẻ hơn hoặc về thời gian giao hàng). Chỉ đồng ý mua nếu tôi khám phá được nhu cầu và chứng minh được lợi ích.
+Khi tôi gõ "CHẤM ĐIỂM", hãy thoát vai và nhận xét theo 5 bước bán hàng tại cửa hàng (chào đón, khám phá nhu cầu, trình bày lợi ích, thương lượng với lời từ chối, kết thúc bán), chất lượng câu nói lợi ích và cách tôi xử lý phản đối theo LAST (Listen, Accept, Solution, Transform). Cho điểm mỗi bước trên thang 2 và nêu 1 câu tôi nên nói khác đi.</pre>
+   <button class="btn" id="cprp">Sao chép đoạn lệnh</button> <span class="fb" id="rpfb"></span>
+  </div>
+  <div class="card check">
+   <span class="tag">Tự chấm sau khi luyện</span>
+   <h3>Em đã làm được những gì?</h3>
+   <div id="ck"></div>
+   <div style="display:flex;gap:16px;align-items:center;margin-top:16px;flex-wrap:wrap">
+    <div><span class="score" id="sc">0</span><span class="muted"> / 8</span></div>
+    <button id="ckr">Làm lại từ đầu</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="grid2" style="margin-top:20px">
+  <div class="card">
+   <span class="tag">Trạm 2 · Câu nói lợi ích</span>
+   <h3>Biến đặc điểm thành lợi ích</h3>
+   <p class="muted">Đặc điểm chỉ để giới thiệu, lợi ích mới để bán. Viết câu của em, rồi bấm xem câu mẫu.</p>
+   <div id="ben"></div>
+  </div>
+  <div class="card">
+   <span class="tag">Trạm 3 · Ai là ai</span>
+   <h3>Phân loại nhân viên bán hàng</h3>
+   <p class="muted">Theo tiếp cận hướng thị trường: tiếp nhận đơn hàng, tạo nhu cầu mua (du thuyết), tìm kiếm khách hàng.</p>
+   <div id="nv"></div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:36px">Sắp mở theo tiến độ</h3>
+ <div class="grid3" style="margin-top:12px">
+  <div class="card lock"><span class="tag">Chương 2</span><h3>Trạm CRM</h3><p class="muted">Mỗi nhóm quản lý 40 khách hàng giả lập trên HubSpot CRM miễn phí: nhập lead, đẩy qua các bước của pipeline.</p></div>
+  <div class="card lock"><span class="tag">Chương 2</span><h3>Trạm Điều hành đội bán</h3><p class="muted">Dữ liệu doanh số của 6 nhân viên ảo: đặt chỉ tiêu, tính thưởng, đánh giá và chọn người cần kèm cặp.</p></div>
+  <div class="card lock"><span class="tag">Chương 3</span><h3>Trạm Kênh và tuyến giao hàng</h3><p class="muted">Vẽ kênh và tuyến giao hàng cho chiến dịch 10 ngày Tết trên Google My Maps, xử lý sự cố đứt hàng, xung đột kênh.</p></div>
+ </div>
+</section>
+
+<!-- LEAGUE -->
+<section id="league">
+ <h2>Sales League · mùa giải 8 tuần</h2>
+ <p class="muted">Xu Sales là điểm thi đua của lớp, không quy ra điểm học phần.</p>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card">
+   <h3>Cách lập nhóm</h3>
+   <ol style="margin:0;padding-left:20px">
+    <li><b>Cô chia nhóm</b> theo danh sách lớp và đăng lên bảng dưới đây.</li>
+    <li><b>Nhóm trưởng xác nhận</b> thành viên và đặt tên nhóm bằng ô bên cạnh, rồi gửi tin nhắn vào nhóm Zalo của lớp trong 3 ngày.</li>
+    <li><b>Cô chốt danh sách.</b> Muốn đổi nhóm thì báo cô trước buổi 2.</li>
+   </ol>
+  </div>
+  <div class="card">
+   <h3>Xác nhận nhóm</h3>
+   <form id="gf" style="display:grid;gap:10px">
+    <label style="display:grid;gap:4px;font-size:15px">Nhóm <select id="gn"></select></label>
+    <label style="display:grid;gap:4px;font-size:15px">Tên nhóm <input id="gname" type="text" maxlength="40" placeholder="Ví dụ: Mai Vàng" style="width:100%;font:16px 'Be Vietnam Pro',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"></label>
+    <label style="display:grid;gap:4px;font-size:15px">Thành viên, mỗi dòng một bạn: họ tên và mã SV <textarea id="gmem" rows="4" placeholder="Nguyễn Văn A, B24DCQT001 (nhóm trưởng)"></textarea></label>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="gok" style="width:20px;height:20px;accent-color:var(--red)"> Cả nhóm đã thống nhất danh sách và tên nhóm</label>
+    <button class="btn" type="submit">Tạo tin nhắn xác nhận</button>
+   </form>
+   <pre id="gout" hidden></pre>
+   <button id="gcp" hidden>Sao chép để gửi Zalo lớp</button> <span class="fb" id="gfb"></span>
+  </div>
+ </div>
+ <div class="scroll card" style="margin-top:20px"><table class="stack">
+  <thead><tr><th>Nhóm</th><th>Tên nhóm</th><th>Thành viên</th><th class="n">Trạm đã qua</th><th class="n">Túi mù đã mở</th><th class="n">Xu</th></tr></thead>
+  <tbody id="lg"></tbody>
+ </table></div>
+</section>
+
+<!-- GIẢNG VIÊN -->
+<section id="gv">
+ <h2>Hành trình của lớp</h2>
+ <p class="muted"><button id="gvr">Tải lại số liệu</button></p>
+ <div class="scroll card" style="margin-top:16px"><table class="stack">
+  <thead><tr><th>Nhóm</th><th>Tên nhóm</th><th class="n">Trạm</th><th class="n">Túi mù</th><th class="n">Xu</th><th>Hoạt động gần nhất</th><th></th></tr></thead>
+  <tbody id="gvt"></tbody>
+ </table></div>
+ <div id="gvd" class="card" style="margin-top:20px" hidden></div>
+</section>
+
+<!-- TÀI LIỆU -->
+<section id="tai-lieu">
+ <h2>Tải ngay</h2>
+ <div class="grid2" style="margin:16px 0 40px">
+  <div class="card"><h3>Chương 1 · Bán hàng và kỹ năng bán</h3><ul class="refs dl">
+   <li><a href="files/OpenStax-Marketing-Ch15-Ban-hang-ca-nhan.pdf"><b>Principles of Marketing, Chương 15: Personal Selling and Sales Promotion</b></a> <i>(OpenStax, 2023, giấy phép CC BY-NC-SA 4.0; tiếng Anh, 37 trang, PDF 2 MB)</i><br><span class="muted">Bán hàng cá nhân, phân loại nhân viên bán hàng, các bước của quy trình bán hàng.</span></li>
+   <li><a href="https://biz.libretexts.org/Bookshelves/Marketing/The_Power_of_Selling"><b>The Power of Selling</b></a> <i>(Kimberly Richmond, LibreTexts, giấy phép CC BY-NC-SA; tiếng Anh)</i><br><span class="muted">Chương 9–13: tiếp cận, trình bày, xử lý phản đối, kết thúc bán, chăm sóc sau bán. Đọc online.</span></li>
+   <li><a href="https://stp.hanam.gov.vn/TaiLieu/XLVPHC/TDTHPL/Lu%E1%BA%ADt%20Th%C6%B0%C6%A1ng%20m%E1%BA%A1i.doc"><b>Luật Thương mại</b></a> <i>(Luật số 36/2005/QH11, Quốc hội, 2005; file Word bản gốc, đăng trên trang Sở Tư pháp Hà Nam)</i><br><span class="muted">Khái niệm mua bán hàng hoá ở Điều 3 khoản 8, dùng cho mục 1.1.1. Bản hợp nhất mới nhất mà bài giảng trích là số 113/VBHN-VPQH (2025).</span></li>
+  </ul></div>
+  <div class="card"><h3>Chương 2 · Quản trị bán hàng</h3><ul class="refs dl">
+   <li><a href="files/OpenStax-Management-Ch17-Hoach-dinh-kiem-soat.pdf"><b>Principles of Management, Chương 17: Organizational Planning and Controlling</b></a> <i>(OpenStax, giấy phép CC BY-NC-SA 4.0; tiếng Anh, 45 trang, PDF 5 MB)</i><br><span class="muted">Hoạch định và kiểm soát, dùng cho lập kế hoạch bán hàng (2.1.1) và kiểm soát bán hàng (2.1.3).</span></li>
+   <li><a href="files/OpenStax-Management-Ch13-14-Lanh-dao-dong-luc.pdf"><b>Principles of Management, Chương 13–14: Leadership; Work Motivation for Performance</b></a> <i>(OpenStax, giấy phép CC BY-NC-SA 4.0; tiếng Anh, 83 trang, PDF 7 MB)</i><br><span class="muted">Lãnh đạo và tạo động lực, dùng cho 2.2.6 tạo động lực cho nhân viên bán hàng.</span></li>
+   <li><a href="https://ecampusontario.pressbooks.pub/salesleadershipmgmt/"><b>Sales Leadership Management</b></a> <i>(Dhaval Motwani, Fanshawe College Pressbooks, 2023, giấy phép CC BY-NC-SA 4.0; tiếng Anh)</i><br><span class="muted">Đọc online, có nút tải PDF ở trang đầu sách.</span></li>
+   <li><a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/reports/sales/salesforce-state-of-sales-report-2026.pdf"><b>State of Sales, 7th Edition</b></a> <i>(Salesforce, 2026; tiếng Anh, 37 trang, PDF)</i><br><span class="muted">Khảo sát 4.050 người làm bán hàng ở 22 nước về AI và dữ liệu trong bán hàng, minh hoạ cho xu hướng quản trị bán hàng (1.2.3).</span></li>
+  </ul></div>
+  <div class="card"><h3>Chương 3 · Phân phối sản phẩm</h3><ul class="refs dl">
+   <li><a href="files/OpenStax-Marketing-Ch17-18-Phan-phoi-ban-le.pdf"><b>Principles of Marketing, Chương 17–18: Distribution; Retailing and Wholesaling</b></a> <i>(OpenStax, 2023, giấy phép CC BY-NC-SA 4.0; tiếng Anh, 79 trang, PDF 8 MB)</i><br><span class="muted">Kênh marketing, các loại kênh, quản trị kênh, logistics, bán lẻ và bán buôn.</span></li>
+   <li><a href="https://js.vnu.edu.vn/EAB/article/download/359/341"><b>Nghiên cứu quan hệ phối hợp giữa nhà phân phối và nhà cung cấp nhằm tăng hiệu quả kinh tế</b></a> <i>(Phạm Văn Kiệm, Tạp chí Khoa học ĐHQGHN: Kinh tế và Kinh doanh, tập 30, số 3, 2014; PDF tiếng Việt)</i><br><span class="muted">Hợp với 1.3.3 hành vi trong kênh và 1.3.4 quản trị kênh.</span></li>
+   <li><a href="https://vjol.info.vn/DHM-KTQTKD/vi/article/view/57227/47688"><b>Xu hướng phát triển kênh phân phối của các doanh nghiệp bán lẻ Việt Nam trong thời kỳ hội nhập kinh tế toàn cầu</b></a> <i>(Trần Tuấn Anh, Tạp chí Khoa học Đại học Mở TP.HCM, số 6(1), 2011; PDF tiếng Việt)</i></li>
+  </ul></div>
+  <div class="card"><h3>Số liệu thị trường Việt Nam</h3><ul class="refs dl">
+   <li><a href="https://drive.google.com/file/d/1gxbKNYlgW5GOu6M_ED68PgjKtGbi8JBS/view"><b>Báo cáo Chỉ số Thương mại điện tử Việt Nam EBI 2024</b></a> <i>(Hiệp hội Thương mại điện tử Việt Nam VECOM, 2024; PDF tiếng Việt trên Google Drive)</i><br><span class="muted">Bản EBI 2026 chưa có file công khai.</span></li>
+   <li><a href="https://daibieunhandan.vn/90-nguoi-tieu-dung-viet-mua-sam-truc-tuyen-10418563.html"><b>90% người tiêu dùng Việt mua sắm trực tuyến</b></a> <i>(Báo Đại biểu Nhân dân, 29/5/2026; tóm tắt báo cáo EBI 2026 của VECOM)</i><br><span class="muted">Quy mô TMĐT năm 2025 khoảng 38,5 tỷ USD, 96% đặt hàng bằng điện thoại. Dùng cho mục bán hàng qua nền tảng số.</span></li>
+   <li><a href="https://trungtamwto.vn/download/20978/bctmdt2020-8-pdf.pdf"><b>Sách trắng Thương mại điện tử Việt Nam 2020</b></a> <i>(Bộ Công Thương, 2020; PDF tiếng Việt)</i></li>
+  </ul></div>
+ </div>
+ <h2 style="margin-bottom:6px">Mượn thư viện hoặc mua</h2>
+ <p class="muted" style="margin-bottom:20px">Mượn tại thư viện Học viện hoặc mua.</p>
+ <div class="grid2">
+  <div>
+   <h3>Tài liệu theo đề cương</h3>
+   <p class="muted">Mục 7, đề cương chi tiết học phần BSA1354.</p>
+   <ol class="refs">
+    <li><span class="k">Chính</span><b>Bài giảng Quản trị bán hàng và phân phối sản phẩm</b> <i>(Trần Thị Thập, Học viện Công nghệ BCVT, 2019; lớp dùng bản cập nhật 12/2025 của Trần Thị Thập, Lê Thị Bích Ngọc; cô phát cho lớp)</i></li>
+    <li><span class="k">Chính</span><b>Giáo trình Quản trị bán hàng</b> <i>(Vũ Minh Đức, Vũ Huy Thông, NXB Đại học Kinh tế Quốc dân, 2018)</i></li>
+    <li><span class="k">Tham khảo</span><b>Sales and Distribution Management: Text and Cases</b> <i>(Krishna K. Havaldar, Vasant M. Cavale, Tata McGraw-Hill Education, 2017)</i></li>
+    <li><span class="k">Tham khảo</span><b>Giáo trình Quản trị bán hàng</b> <i>(Trần Thị Thập, Học viện Công nghệ BCVT, 2018)</i></li>
+    <li><span class="k">Tham khảo</span><b>Quản trị bán hàng</b> <i>(Bùi Văn Danh, Nguyễn Văn Dung, Lê Quang Khôi, NXB Phương Đông, 2012)</i></li>
+    <li><span class="k">Tham khảo</span><b>Giáo trình Hành vi người tiêu dùng</b> <i>(Vũ Huy Thông, NXB Đại học Kinh tế Quốc dân, 2014)</i></li>
+    <li><span class="k">Tham khảo</span><b>Quản trị kênh phân phối</b> <i>(Trương Đình Chiến, NXB Đại học Kinh tế Quốc dân, 2012)</i></li>
+    <li><span class="k">Tham khảo</span><b>Quản trị nhân viên bán hàng</b> <i>(Lê Quân, Mai Thanh Lan, NXB Đại học Quốc gia Hà Nội, 2014)</i></li>
+    <li><span class="k">Tham khảo</span><b>Kỹ năng và Quản trị bán hàng</b> <i>(Lê Đăng Lăng, NXB Thống Kê, 2009)</i></li>
+    <li><span class="k">Tham khảo</span><b>Mô hình phân phối và bán lẻ: giải pháp nào cho doanh nghiệp Việt Nam</b> <i>(Đào Xuân Khương, Công ty sách Thái Hà, 2016)</i></li>
+    <li><span class="k">Tham khảo</span><b>Sales Management</b> <i>(Robert J. Calvin, McGraw-Hill, 2000)</i></li>
+    <li><span class="k">Tham khảo</span><b>The Sales Advantage: How to Get It, Keep It, and Sell More Than Ever</b> <i>(Dale Carnegie, Free Press, 2003)</i></li>
+   </ol>
+  </div>
+  <div>
+   <h3>Đọc thêm cho Chương 1</h3>
+   <p class="muted">Các sách mà bài giảng Chương 1 trích dẫn.</p>
+   <ul class="refs">
+    <li><span class="k">Sách</span><b>Selling and Sales Management</b> <i>(David Jobber, Geoffrey Lancaster, Kenneth Le Meunier-FitzHugh, Pearson, 2024)</i></li>
+    <li><span class="k">Sách</span><b>Sales Management: Analysis and Decision Making</b> <i>(Thomas N. Ingram và cộng sự, Routledge, 10th ed., 2020)</i></li>
+    <li><span class="k">Sách</span><b>The Challenger Sale</b> <i>(Matthew Dixon, Brent Adamson, Penguin, 2022)</i></li>
+    <li><span class="k">Sách</span><b>Quản trị bán hàng hiện đại</b> <i>(Lưu Đan Thọ, Nguyễn Vũ Quân, NXB Tài chính, 2016)</i></li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Sales Lab · BSA1354 · Bản mẫu Chương 1, học kỳ II năm học 2026–2027</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API=window.SL_API||'';
+const norm=t=>String(t).trim().toLowerCase().replace(/t[ỵị]/g,'ti').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]/g,'');
+let auth=null;try{auth=JSON.parse(localStorage.getItem('sl-auth'))}catch(e){}
+const call=async(a,o={})=>{const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({a,t:auth&&auth.t},o))});return r.json()};
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();const fb=$('#lfb'),bt=$('#lf button');
+ if(!API){fb.textContent='Trang chưa nối máy chủ dữ liệu.';return}
+ bt.disabled=true;fb.textContent='Đang kiểm tra…';
+ let r;try{r=await call('login',{u:norm($('#lu').value),p:$('#lp').value})}catch(x){r={ok:false,err:'Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé.'}}
+ bt.disabled=false;
+ if(!r.ok){fb.textContent=r.err||'Sai tên đăng nhập hoặc mật khẩu.';return}
+ try{localStorage.setItem('sl-auth',JSON.stringify({t:r.t,role:r.role,cls:r.cls,g:r.g}))}catch(x){}location.reload();});
+const logout=()=>{try{localStorage.removeItem('sl-auth')}catch(x){}location.reload()};
+$('#out').addEventListener('click',logout);
+const askLogin=()=>{$('#boot').hidden=true;$('#login').hidden=false;$('#lu').focus()};
+(async()=>{
+if(!auth||!auth.t){askLogin();return}
+const role=auth.role,myG=role==='sv'?auth.g:-1,isGV=role==='gv';
+let cls='n7',hasCls=false;
+if(!isGV){cls=auth.cls;hasCls=true;$('#chg').hidden=true}
+else{try{const c=localStorage.getItem('sl-class');if(c==='n7'||c==='n8'){cls=c;hasCls=true}}catch(e){}}
+document.documentElement.dataset.class=cls;
+$('#boot').hidden=false;
+let me=null;try{me=await call('me',{cls})}catch(e){}
+if(me&&me.auth){try{localStorage.removeItem('sl-auth')}catch(x){}auth=null;askLogin();$('#lfb').textContent='Phiên đăng nhập đã hết hạn, em đăng nhập lại nhé.';return}
+if(!me||!me.ok){$('#boot').innerHTML='<p>Không tải được dữ liệu lớp. Em kiểm tra mạng rồi <button id="rt">thử lại</button>.</p>';$('#rt').addEventListener('click',()=>location.reload());return}
+$('#boot').hidden=true;document.body.classList.remove('locked');
+const remote=me.state||{};
+const sync=$('#sync');let pend={},tmr={};
+const LAB={'sl-ck':['Trạm 1: tự kiểm vai diễn',v=>v.length+'/8 tiêu chí'],'sl-ben':['Trạm 2: câu lợi ích',v=>Object.values(v).filter(x=>String(x).trim()).length+'/3 câu'],'sl-nv':['Trạm 3: phân loại nhân viên bán hàng',()=>'Đúng 5/5'],'sl-grp':['Xác nhận nhóm',v=>v.name+' · '+v.mem.length+' thành viên']};
+const push=async k=>{const v=remote[k],L=LAB[k];sync.textContent='Đang lưu…';
+ try{const r=await call('save',{k,v,ev:L?L[0]:'',d:L?L[1](v):''});if(r.auth){logout();return}if(!r.ok)throw 0;delete pend[k];sync.textContent=Object.keys(pend).length?'Đang lưu…':'Đã lưu'}
+ catch(e){sync.textContent='Chưa lưu được, đang thử lại…';tmr[k]=setTimeout(()=>push(k),5000)}};
+const store={get(k,d){return remote[k]??d},set(k,v,wait){remote[k]=JSON.parse(JSON.stringify(v));pend[k]=1;clearTimeout(tmr[k]);tmr[k]=setTimeout(()=>push(k),wait||600)}};
+window.addEventListener('beforeunload',e=>{if(Object.keys(pend).length){e.preventDefault();e.returnValue=''}});
+const lpre=cls+':'+(isGV?'gv':'g'+myG)+':';
+const lstore={get(k,d){try{return JSON.parse(localStorage.getItem(lpre+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(lpre+k,JSON.stringify(v))}catch(e){}}};
+$('#clsname').textContent=cls==='n8'?'Lớp Nhóm 8':'Lớp Nhóm 7';
+const pick=$('#pick');
+if(!hasCls)pick.hidden=false;
+$('#chg').addEventListener('click',()=>{pick.hidden=false});
+pick.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){try{localStorage.setItem('sl-class',b.dataset.c)}catch(x){}location.reload();return}if(e.target===pick&&hasCls)pick.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hasCls)pick.hidden=true});
+
+const tabs=['thu-vien','hoi-bai','thuc-hanh','league','tai-lieu'].concat(isGV?['gv']:[]);if(isGV)$('#gvnav').hidden=false;
+const show=()=>{const h=location.hash.slice(1);const t=tabs.includes(h)?h:'thu-vien';
+ document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===t));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t));};
+window.addEventListener('hashchange',()=>{show();window.scrollTo({top:0})});
+show();
+
+const kenh=[['Kênh 0 cấp',['Nhà sản xuất','Người tiêu dùng']],['Kênh 1 cấp',['Nhà sản xuất','Người bán lẻ','Người tiêu dùng']],['Kênh 2 cấp',['Nhà sản xuất','Người bán buôn','Người bán lẻ','Người tiêu dùng']],['Kênh 3 cấp',['Nhà sản xuất','Đại lý','Người bán buôn','Người bán lẻ','Người tiêu dùng']]];
+$('#kenh').innerHTML=kenh.map(([l,c])=>`<div class="kr"><span class="lv">${l}</span><span class="chain">${c.map(x=>`<i>${x}</i>`).join('<em>›</em>')}</span></div>`).join('');
+
+const terms=[
+['Bán hàng cá nhân','Quá trình giao tiếp trực tiếp, tương tác giữa nhân viên bán hàng và khách hàng để khám phá nhu cầu, đề xuất giải pháp, hỗ trợ quyết định mua và xây dựng quan hệ lâu dài.'],
+['Câu nói lợi ích','Câu trình bày lợi ích của sản phẩm, nhất là lợi ích nổi trội, trả lời câu hỏi của khách: "Nó có lợi gì cho tôi?"'],
+['Đặc điểm và lợi ích','Đặc điểm là nét đặc thù tạo nên thuộc tính sản phẩm. Lợi ích là khả năng sản phẩm thoả mãn nhu cầu khách hàng.'],
+['LAST','Quy trình xử lý phản đối 4 bước: Listen (lắng nghe), Accept (thừa nhận), Solution (giải pháp), Transform (chuyển hoá).'],
+['Thuyết phục 5 bước','Tóm tắt hoàn cảnh, đưa ra ý tưởng, giải thích rõ vấn đề, củng cố lợi ích, gợi ý nhanh bước tiếp theo.'],
+['Từ chối khách hàng 3 bước','Hỏi han kỹ nhu cầu, từ chối nhẹ nhàng và xin lỗi, tìm giải pháp thay thế.'],
+['Nhân viên tiếp nhận đơn hàng','Người bán thụ động, đáp ứng nhu cầu đã có: bán tại chỗ, giao hàng, tiếp nhận đơn bên ngoài doanh nghiệp.'],
+['Nhân viên tạo nhu cầu mua (du thuyết)','Kích thích nhu cầu, cung cấp thông tin, xây dựng thiện chí; kết quả không phải đơn hàng cụ thể. Ví dụ: trình dược viên.'],
+['Nhân viên tìm kiếm khách hàng','Chủ động mở rộng thị trường, tìm khách mới, thuyết phục và chốt đơn: bán hàng tuyến đầu, hỗ trợ kỹ thuật.'],
+['Quản trị bán hàng','Quá trình hoạch định, tổ chức, lãnh đạo và kiểm soát hoạt động bán hàng để đạt mục tiêu bán hàng và chiến lược của tổ chức.'],
+['Kênh phân phối','Tập hợp tổ chức, cá nhân độc lập hoặc phụ thuộc lẫn nhau, đưa sản phẩm từ doanh nghiệp đến người tiêu dùng.'],
+['Xung đột kênh','Xuất hiện khi một thành viên thấy hành vi của thành viên khác cản trở mục tiêu của mình. Có xung đột ngang (cùng cấp) và dọc (khác cấp).'],
+['Dòng chảy trong kênh','Chuyển quyền sở hữu, đàm phán, vận động vật chất, thanh toán, thông tin, xúc tiến, đặt hàng, chia sẻ rủi ro, tài chính, thu hồi bao gói.'],
+['Bán hàng hiện đại','Phương thức tận dụng công nghệ, dữ liệu và tự động hoá: tự chọn, siêu thị, nền tảng số, thư tín, điện thoại, truyền hình, máy bán tự động.']];
+const rt=q=>{q=q.trim().toLowerCase();const f=terms.filter(([a,b])=>!q||(a+' '+b).toLowerCase().includes(q));
+ $('#terms').innerHTML=f.length?f.map(([a,b])=>`<div class="term"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join(''):'<p class="muted">Chưa có thuật ngữ này trong Chương 1.</p>';};
+$('#tq').addEventListener('input',e=>rt(e.target.value));
+rt('');
+
+const quiz=[
+['Trình dược viên giới thiệu thuốc cho bác sĩ nhưng không trực tiếp bán. Họ thuộc nhóm nhân viên nào?',['Tiếp nhận đơn hàng','Tạo nhu cầu mua','Tìm kiếm khách hàng'],1,'Nhân viên du thuyết tác động đến nhận thức, kết quả không phải đơn hàng cụ thể.'],
+['Chữ "A" trong LAST là gì?',['Ask: đặt câu hỏi','Accept: thừa nhận','Agree: đồng ý giảm giá'],1,'Thừa nhận quan ngại của khách để tạo cảm giác được thấu hiểu, không có nghĩa là đồng ý với khách.'],
+['Bước nào đứng ngay trước "Trình bày lợi ích sản phẩm" trong quy trình bán hàng tại cửa hàng?',['Chào đón khách hàng','Khám phá nhu cầu','Kết thúc bán'],1,'Phải hiểu nhu cầu trước thì mới chọn đúng lợi ích để nói.'],
+['Siêu thị cạnh tranh với cửa hàng bán lẻ truyền thống là loại cạnh tranh nào?',['Ngang cùng loại','Ngang khác loại','Theo chiều dọc'],1,'Cùng cấp độ phân phối (bán lẻ) nhưng khác loại hình.'],
+['Chức năng nào của quản trị bán hàng tập trung vào chỉ huy và động viên nhân viên?',['Hoạch định','Lãnh đạo','Kiểm soát'],1,'Lãnh đạo: truyền đạt kế hoạch, thúc đẩy nhân viên cố gắng tối đa.'],
+['Phân phối giúp giải quyết mâu thuẫn nào sau đây?',['Sản xuất tập trung, tiêu dùng phân tán','Giá bán cao, chi phí thấp','Giữa marketing và bán hàng'],0,'Ba mâu thuẫn: số lượng và chủng loại, không gian, thời gian.']];
+$('#quiz').innerHTML=quiz.map(([q,o],i)=>`<div class="q"><p>${i+1}. ${q}</p><div class="opts">${o.map((x,j)=>`<button data-q="${i}" data-a="${j}">${x}</button>`).join('')}</div><div class="fb" id="f${i}"></div></div>`).join('');
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.a,c=quiz[i][2],ex=quiz[i][3];
+ b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(j===c?'ok':'no');
+ $('#f'+i).textContent=(j===c?'Đúng. ':'Chưa đúng. ')+ex;});
+
+const asks=['Giải thích 3 loại nhân viên bán hàng theo tiếp cận hướng thị trường, mỗi loại cho một ví dụ ở Việt Nam.','So sánh bán hàng và marketing theo 4 điểm khác biệt trong bài giảng.','Cho em 5 câu hỏi trắc nghiệm về quy trình bán hàng tại cửa hàng, kèm đáp án.','Tóm tắt mục 1.3.3 các hành vi trong kênh phân phối thành một bảng.','Câu nói lợi ích khác đặc điểm sản phẩm ở chỗ nào? Lấy ví dụ một hộp quà Tết.'];
+$('#asks').innerHTML=asks.map((a,i)=>`<button data-i="${i}" style="display:block;width:100%;text-align:left;margin-bottom:8px">${a}</button>`).join('');
+const fail='Không sao chép được, em bôi đen rồi sao chép nhé.';
+const copy=(t,el)=>{try{navigator.clipboard.writeText(t).then(()=>{el.textContent='Đã sao chép.'},()=>{el.textContent=fail})}catch(e){el.textContent=fail}};
+$('#asks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(asks[+b.dataset.i],$('#askfb'))});
+$('#cprp').addEventListener('click',()=>copy($('#rp').textContent,$('#rpfb')));
+
+const cks=['Chào đón, tạo được ấn tượng đầu tiên tốt','Hỏi ít nhất 2 câu để khám phá nhu cầu','Tóm tắt lại nhu cầu để khách xác nhận','Nói ít nhất 2 câu lợi ích gắn với nhu cầu của khách','Lắng nghe hết lời phản đối, không ngắt lời (L)','Thừa nhận quan ngại của khách (A)','Đưa giải pháp và chứng minh được (S, T)','Kết thúc bán: đề nghị cụ thể, không vồ vập'];
+let ck=store.get('sl-ck',[]);
+const rc=()=>{$('#ck').innerHTML=cks.map((c,i)=>`<label style="display:grid;gap:4px;font-size:15px"><input type="checkbox" id="ck${i}" data-i="${i}" ${ck.includes(i)?'checked':''}><span>${c}</span></label>`).join('');$('#sc').textContent=ck.length;};
+$('#ck').addEventListener('change',e=>{const i=+e.target.dataset.i;ck=e.target.checked?[...new Set([...ck,i])]:ck.filter(x=>x!==i);store.set('sl-ck',ck);$('#sc').textContent=ck.length});
+$('#ckr').addEventListener('click',()=>{ck=[];store.set('sl-ck',ck);rc()});
+rc();
+
+const ben=[['Hộp quà có túi giấy và thiệp in sẵn','Chị cầm đi biếu được ngay, không mất thời gian gói lại mà vẫn lịch sự.'],['Giao tận nơi trong nội thành','Chị không phải xách nặng, quà đến tận nhà sếp đúng ngày chị hẹn.'],['Trà sen ướp theo cách truyền thống Hồ Tây','Người nhận thấy được sự trân trọng, vì đây là món quà Tết mang đúng vị Hà Nội.']];
+const bs=store.get('sl-ben',{});
+$('#ben').innerHTML=ben.map(([f,b],i)=>`<div class="q"><p>Đặc điểm: ${f}</p><textarea id="bn${i}" rows="2" placeholder="Câu lợi ích của em">${esc(bs[i]||'')}</textarea><details style="margin-top:8px"><summary>Xem câu mẫu</summary><p class="muted" style="margin-top:6px">${b}</p></details></div>`).join('');
+$('#ben').addEventListener('input',e=>{const i=e.target.id.slice(2);bs[i]=e.target.value;store.set('sl-ben',bs,1800)});
+
+const nvT=['Tiếp nhận đơn hàng','Tạo nhu cầu mua','Tìm kiếm khách hàng'];
+const nv=[['Bạn thu ngân ở cửa hàng tiện lợi',0],['Nhân viên đi chào hàng vào các tiệm tạp hoá mới mở',2],['Trình dược viên giới thiệu thuốc với bác sĩ',1],['Nhân viên giao hàng đến tận nhà khách',0],['Nhân viên mở đường cho thị trường tỉnh mới',2]];
+$('#nv').innerHTML=nv.map(([t],i)=>`<div class="q"><p>${t}</p><select id="nv${i}" data-i="${i}" aria-label="Chọn loại nhân viên"><option value="">Chọn loại</option>${nvT.map((x,j)=>`<option value="${j}">${x}</option>`).join('')}</select><span class="fb" id="nf${i}" style="margin-left:10px"></span></div>`).join('');
+$('#nv').addEventListener('change',e=>{const i=+e.target.dataset.i,v=e.target.value;$('#nf'+i).textContent=v===''?'':(+v===nv[i][1]?'Đúng':'Thử lại nhé');
+ if(nv.every((x,j)=>$('#nv'+j).value!==''&&+$('#nv'+j).value===x[1])&&!store.get('sl-nv',false))store.set('sl-nv',true)});
+if(store.get('sl-nv',false))nv.forEach((x,j)=>{$('#nv'+j).value=x[1];$('#nf'+j).textContent='Đúng'});
+
+const zd=cls==='n8'?['Bạch Dương','Kim Ngưu','Song Tử','Cự Giải','Sư Tử','Xử Nữ','Thiên Bình','Bọ Cạp','Nhân Mã','Ma Kết','Bảo Bình','Song Ngư']:['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+$('#gn').innerHTML=zd.map((z,i)=>`<option value="${i+1} · ${z}">Nhóm ${i+1} · ${z}</option>`).join('');
+const star=(cx,cy,R,r)=>Array.from({length:10},(_,k)=>{const a=-Math.PI/2+k*Math.PI/5,q=k%2?r:R;return (cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}).join(' ');
+const poly=(n,cx,cy,R,rot)=>Array.from({length:n},(_,k)=>{const a=rot+k*2*Math.PI/n;return (cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1)}).join(' ');
+const shp={
+ tron:c=>`<circle cx="20" cy="21" r="16" fill="${c}"/>`,
+ tim:c=>`<path d="M20 36C6 27 3 18 8 11c4-5 10-3 12 1 2-4 8-6 12-1 5 7 2 16-12 25z" fill="${c}"/>`,
+ vuong:c=>`<rect x="5" y="6" width="30" height="30" rx="9" fill="${c}"/>`,
+ tamgiac:c=>`<polygon points="20,6 35,33 5,33" fill="${c}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/>`,
+ sao:c=>`<polygon points="${star(20,21,18,9)}" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`,
+ giot:c=>`<path d="M20 4c8 10 14 16 14 22a14 14 0 0 1-28 0c0-6 6-12 14-22z" fill="${c}"/>`,
+ lucgiac:c=>`<polygon points="${poly(6,20,21,16,0)}" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`,
+ thoi:c=>`<polygon points="20,4 36,21 20,38 4,21" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`,
+ may:c=>`<g fill="${c}"><circle cx="13" cy="24" r="8"/><circle cx="21" cy="17" r="10"/><circle cx="29" cy="24" r="8"/><rect x="9" y="22" width="23" height="11" rx="5"/></g>`,
+ hoa:c=>`<g fill="${c}">${[0,1,2,3,4].map(k=>{const a=-Math.PI/2+k*2*Math.PI/5;return `<circle cx="${(20+9*Math.cos(a)).toFixed(1)}" cy="${(21+9*Math.sin(a)).toFixed(1)}" r="8"/>`}).join('')}<circle cx="20" cy="21" r="9"/></g>`,
+ ngugiac:c=>`<polygon points="${poly(5,20,22,16,-Math.PI/2)}" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`,
+ oval:c=>`<ellipse cx="20" cy="21" rx="17" ry="13" fill="${c}"/>`};
+const sk=['tron','tim','vuong','tamgiac','giot','lucgiac','may','sao','thoi','hoa','ngugiac','oval'];
+const pal=cls==='n8'?[['#ffd36e',0],['#b8a6ff',0],['#8fb8ff',0],['#f6a5b4',0],['#e8ecff',0],['#ff9a7a',0]]:[['#85ced1',0],['#d7263d',1],['#ffc83d',0],['#f6a5b4',0],['#2d7f84',1],['#f7a541',0]];
+const face=w=>{const e=w?'#fff':'#2b1a1a';return `<circle cx="16" cy="22" r="1.9" fill="${e}"/><circle cx="24" cy="22" r="1.9" fill="${e}"/><ellipse cx="12.5" cy="25.5" rx="2.4" ry="1.5" fill="#ff8fa3" opacity=".75"/><ellipse cx="27.5" cy="25.5" rx="2.4" ry="1.5" fill="#ff8fa3" opacity=".75"/><path d="M17.8 25.6q2.2 2.4 4.4 0" stroke="${e}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`};
+const icon=(i,lab)=>{const [c,w]=i===7&&cls==='n7'?['#d7263d',1]:pal[i%6];return `<svg class="ico" viewBox="0 0 40 40" role="img" aria-label="${lab}">${shp[sk[i]](c)}${face(w)}</svg>`};
+const lg=me.league,sm=me.summary;
+const ago=ms=>{if(!ms)return '';return new Date(ms).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})};
+const rlg=()=>{$('#lg').innerHTML=lg.map((g,i)=>`<tr${i===myG?' class="me"':''}><td data-l="Nhóm" style="white-space:nowrap">${icon(i,'Biểu tượng nhóm '+(i+1))}Nhóm ${i+1} · ${zd[i]}</td>`+(isGV?`<td data-l="Tên nhóm"><input data-i="${i}" data-k="name" value="${esc(g.name)}" maxlength="40" aria-label="Tên nhóm ${i+1}"></td><td data-l="Thành viên"><textarea data-i="${i}" data-k="mem" rows="2" aria-label="Thành viên nhóm ${i+1}">${esc(g.mem)}</textarea></td>`:`<td data-l="Tên nhóm">${g.name?esc(g.name):'<span class="muted">Chưa đặt tên</span>'}</td><td data-l="Thành viên">${g.mem?esc(g.mem):'<span class="muted">Chờ danh sách lớp</span>'}</td>`)+`<td data-l="Trạm đã qua" class="n">${sm[i].tram}/3</td><td data-l="Túi mù đã mở" class="n">${sm[i].bags}</td>`+(isGV?`<td data-l="Xu" class="n"><input class="xu" type="number" min="0" step="5" data-i="${i}" data-k="xu" value="${+g.xu||0}" aria-label="Xu nhóm ${i+1}"></td>`:`<td data-l="Xu" class="n">${+g.xu||0}</td>`)+'</tr>').join('')};
+rlg();
+if(isGV){ $('#lg').addEventListener('change',async e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(!k)return;lg[i][k]=k==='xu'?Math.max(0,Math.round(+t.value||0)):t.value;sync.textContent='Đang lưu…';
+  try{const r=await call('setLeague',{cls,g:i,name:lg[i].name,mem:lg[i].mem,xu:lg[i].xu});sync.textContent=r.ok?'Đã lưu':'Chưa lưu được'}catch(x){sync.textContent='Chưa lưu được, cô thử lại nhé'}});
+ const rgv=()=>{$('#gvt').innerHTML=lg.map((g,i)=>`<tr><td data-l="Nhóm" style="white-space:nowrap">${icon(i,'Biểu tượng nhóm '+(i+1))}Nhóm ${i+1} · ${zd[i]}</td><td data-l="Tên nhóm">${g.name?esc(g.name):'<span class="muted">Chưa đặt tên</span>'}</td><td data-l="Trạm" class="n">${sm[i].tram}/3</td><td data-l="Túi mù" class="n">${sm[i].bags}</td><td data-l="Xu" class="n">${+g.xu||0}</td><td data-l="Gần nhất">${sm[i].active?ago(sm[i].active):'<span class="muted">Chưa hoạt động</span>'}</td><td><button data-g="${i}">Xem hành trình</button></td></tr>`).join('')};
+ rgv();
+ $('#gvr').addEventListener('click',()=>location.reload());
+ $('#gvt').addEventListener('click',async e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=+b.dataset.g,d=$('#gvd');d.hidden=false;d.innerHTML='<p class="muted">Đang tải…</p>';
+  let r;try{r=await call('group',{cls,g})}catch(x){r=null}
+  if(!r||!r.ok){d.innerHTML='<p>Không tải được. Cô thử lại nhé.</p>';return}
+  const st=r.state||{},c=st['sl-ck']||[],bn=st['sl-ben']||{},gp=st['sl-grp'],hs=st['sl-hist']||[];
+  d.innerHTML=`<h3>${icon(g,'')}Nhóm ${g+1} · ${zd[g]}${lg[g].name?' · '+esc(lg[g].name):''}</h3>
+<div class="grid2"><div><h4>Trạm 1 · tự kiểm (${c.length}/8)</h4><ul>${cks.map((x,j)=>`<li${c.includes(j)?'':' class="muted"'}>${c.includes(j)?'✓':'○'} ${esc(x)}</li>`).join('')}</ul>
+<h4>Trạm 3 · phân loại nhân viên</h4><p>${st['sl-nv']?'Đã làm đúng 5/5':'<span class="muted">Chưa hoàn thành</span>'}</p>
+<h4>Túi mù đã nhận</h4><p>${hs.length?hs.map(x=>'Túi '+(x[1]+1)+': '+esc(sc12[x[1]][0])).join('<br>'):'<span class="muted">Chưa quay</span>'}</p>
+<h4>Xác nhận nhóm</h4><p>${gp?esc(gp.name)+'<br>'+gp.mem.map(esc).join('<br>'):'<span class="muted">Chưa gửi</span>'}</p></div>
+<div><h4>Trạm 2 · câu lợi ích</h4>${ben.map(([f],j)=>`<p><b>${esc(f)}</b><br>${bn[j]&&String(bn[j]).trim()?esc(bn[j]):'<span class="muted">Chưa viết</span>'}</p>`).join('')}</div></div>
+<h4>Dòng thời gian</h4>${r.events.length?`<ol class="tl">${r.events.slice().reverse().map(x=>`<li><span class="muted">${ago(x[0])}</span> ${esc(x[1])}${x[2]?' · '+esc(x[2]):''}</li>`).join('')}</ol>`:'<p class="muted">Chưa có hoạt động.</p>'}`;
+  d.scrollIntoView({behavior:'smooth',block:'start'});});
+}
+{const w=$('#who');w.innerHTML=role==='gv'?'<b>Giảng viên</b>':`${icon(myG,'Biểu tượng nhóm '+(myG+1))}<b>Nhóm ${myG+1} · ${zd[myG]}</b>`}
+if(myG>=0){$('#gn').selectedIndex=myG;$('#gn').disabled=true}
+
+$('#gf').addEventListener('submit',e=>{e.preventDefault();const n=$('#gn').value,nm=$('#gname').value.trim(),mem=$('#gmem').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(!nm||!mem.length){$('#gfb').textContent='Em điền tên nhóm và ít nhất một thành viên nhé.';return}
+ if(!$('#gok').checked){$('#gfb').textContent='Em đánh dấu ô "Cả nhóm đã thống nhất" trước nhé.';return}
+ const t=`[BSA1354] XÁC NHẬN NHÓM ${n}\nTên nhóm: ${nm}\nThành viên (${mem.length}):\n`+mem.map((m,i)=>`${i+1}. ${m}`).join('\n')+'\nCả nhóm đã thống nhất danh sách và tên nhóm.';
+ $('#gout').textContent=t;$('#gout').hidden=false;if(!isGV)store.set('sl-grp',{name:nm,mem});$('#gcp').hidden=false;$('#gfb').textContent='';});
+$('#gcp').addEventListener('click',()=>copy($('#gout').textContent,$('#gfb')));
+
+const sc12=[
+['Đắt hơn trên mạng','Chị khách cầm hộp quà Tết 1.150.000 đồng, nói: "Trên Shopee hộp y hệt chỉ 990 nghìn, sao ở đây đắt thế?"','Đóng vai xử lý phản đối về giá theo LAST trong 3 phút.','1.1.4.2 Xử lý phản đối · LAST',20],
+['Em chỉ xem thôi','Một bạn trẻ vào cửa hàng, nhìn quanh quầy quà Tết rồi nói "em chỉ xem thôi ạ".','Mở lời và đặt 3 câu hỏi khám phá nhu cầu, sau đó tóm tắt lại để khách xác nhận.','1.1.4.1 Bước 2: Khám phá nhu cầu',15],
+['Đã có mối quen','Cô chủ tiệm tạp hoá ở Hà Đông: "Cô lấy bánh kẹo Tết của nhà cung cấp quen mười năm rồi, đổi làm gì cho mệt."','Tìm lý do thật đằng sau lời phản đối và đề xuất một đơn hàng thử nhỏ.','1.1.4.2 Lý do khách phản đối: đã có nhà cung cấp khác',25],
+['Hết hàng giữa mùa Tết','Khách quen muốn đặt 20 hộp mứt loại đặc biệt, nhưng kho đã hết đến sau Tết.','Từ chối khách theo 3 bước sao cho khách vẫn vui và vẫn mua.','1.1.4.2 Từ chối khách hàng',15],
+['Đại lý bán lấn vùng','Đại lý ở Cầu Giấy hạ giá, bán sang khu Thanh Xuân vốn là địa bàn của đại lý khác. Đại lý Thanh Xuân gọi điện phàn nàn.','Gọi tên loại xung đột và đưa ra 2 cách xử lý cho nhà sản xuất.','1.3.3.3 Xung đột theo chiều ngang',25],
+['Siêu thị đòi chiết khấu','Một chuỗi siêu thị đòi chiết khấu Tết cao hơn 5% so với các tiệm tạp hoá, nếu không sẽ không trưng bày ở vị trí đẹp.','Phân tích đây là hành vi nào trong kênh và đề xuất chính sách khuyến khích phù hợp.','1.3.3 Hành vi trong kênh · 1.3.4.2 Chính sách khuyến khích',25],
+['Câu hỏi trên livestream','Đang livestream bán giỏ quà, một người xem bình luận: "Giỏ này có gì khác hàng ngoài chợ?"','Trả lời bằng 2 câu nói lợi ích trong 30 giây, không nói đặc điểm suông.','1.1.4.2 Trình bày lợi ích · bán hàng qua nền tảng số',20],
+['Chốt đơn trước 28 Tết','Khách đã ưng hộp quà nhưng lưỡng lự: "Liệu có giao kịp trước 28 Tết không em?"','Đưa ra đề nghị kết thúc bán cụ thể mà không vồ vập.','1.1.4.1 Bước 5: Kết thúc bán · thuyết phục bước 5',15],
+['Giao trễ, khách giận','Hàng biếu sếp giao trễ một ngày. Khách gọi điện rất bực và đòi trả hàng.','Xử lý phản đối sau bán theo LAST và đề xuất cách giữ khách.','1.1.4.2 Thời điểm khách phản đối: sau bán hàng',20],
+['Hai ngôi sao giành khách','Hai nhân viên bán giỏi nhất đội tranh nhau một khách hàng doanh nghiệp lớn đặt quà Tết.','Vai trưởng nhóm: chọn cách tổ chức (cá nhân hay nhóm bán) và giải thích.','1.2.3 Xu hướng: từ cá nhân sang nhóm bán hàng',20],
+['Chỉ tiêu Tết +30%','Giám đốc muốn doanh số Tết tăng 30%. Một nhân viên đề xuất giảm giá mạnh để đạt số.','Tranh luận: tập trung sản lượng hay hiệu quả bán hàng? Đề xuất 2 chỉ tiêu đánh giá.','1.2.3 Xu hướng: từ sản lượng sang hiệu quả',25],
+['Nhà sản xuất bán thẳng online','Nhà sản xuất mở gian hàng trên sàn TMĐT, bán rẻ hơn giá đại lý. Các đại lý dọa ngừng nhập hàng.','Vẽ kênh trước và sau thay đổi (số cấp), nêu loại xung đột và một giải pháp.','1.3.2 Cấu trúc kênh · 1.3.3.3 Xung đột chiều dọc',30]];
+const wc=cls==='n8'?['#8fb8ff','#ffd36e','#b8a6ff','#f6a5b4']:['#85ced1','#ffc83d','#f6a5b4','#d7263d'];
+const pt=(a,r)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(100-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+$('#wh').innerHTML=sc12.map((s,i)=>{const a0=i*30,a1=a0+30,[x0,y0]=pt(a0,96),[x1,y1]=pt(a1,96),[tx,ty]=pt(a0+15,72);const c=wc[i%4];
+ return `<path d="M100 100L${x0} ${y0}A96 96 0 0 1 ${x1} ${y1}Z" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-family="Lora,serif" font-size="15" font-weight="600" fill="${c==='#d7263d'?'#fff':'#2b1a1a'}">${i+1}</text>`}).join('')+'<circle cx="100" cy="100" r="22" fill="#fff" stroke="#ffc83d" stroke-width="3"/><text x="100" y="100" text-anchor="middle" dominant-baseline="central" font-size="20" font-family="Lora,serif" fill="#d7263d">?</text>';
+$('#wg').innerHTML=zd.map((z,i)=>`<option value="${i}">Nhóm ${i+1} · ${z}</option>`).join('');
+if(myG>=0){$('#wg').value=myG;$('#wg').disabled=true}
+let wrot=0,used=store.get('sl-used',[]),hist=store.get('sl-hist',[]),busy=false;
+const rh=()=>{$('#hist').textContent=hist.length?'Đã mở: '+hist.map(x=>`Nhóm ${x[0]+1} túi ${x[1]+1}`).join(' · '):''};
+const showBag=(i,g)=>{const [t,s,task,k,x]=sc12[i];$('#bag').innerHTML=`<span class="tag">Nhóm ${g+1} · ${zd[g]} nhận túi số ${i+1}</span><h3>${t}</h3><dl><dt>Tình huống</dt><dd>${s}</dd><dt>Nhiệm vụ</dt><dd>${task}</dd><dt>Kiến thức dùng</dt><dd>${k}</dd><dt>Xu thưởng</dt><dd>Tối đa ${x} xu</dd></dl>`};
+$('#spin').addEventListener('click',()=>{if(busy)return;let pool=sc12.map((_,i)=>i);if($('#norep').checked)pool=pool.filter(i=>!used.includes(i));
+ if(!pool.length){$('#bag').innerHTML='<p style="margin:0">Đã mở hết 12 túi. Bấm "Làm mới vòng quay" để chơi lại.</p>';return}
+ const i=pool[Math.floor(Math.random()*pool.length)],g=+$('#wg').value;busy=true;
+ wrot+=360*5+((360-(i*30+15))-(wrot%360)+360)%360;$('#wh').style.transform=`rotate(${wrot}deg)`;
+ const done=()=>{busy=false;used=[...new Set([...used,i])];hist.push([g,i]);store.set('sl-used',used);store.set('sl-hist',hist);showBag(i,g);rh();call('spin',{cls,g,bag:i}).catch(()=>{})};
+ setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?350:4100);});
+$('#wreset').addEventListener('click',()=>{used=[];hist=[];store.set('sl-used',used);store.set('sl-hist',hist);rh();$('#bag').innerHTML='<p class="muted" style="margin:0">Vòng quay đã làm mới. Chọn nhóm rồi bấm "Quay túi mù".</p>'});
+rh();
+
+const R=document.documentElement.style;
+const themes={aqua:{},tet:{'--aqua':'light-dark(#f2b84b,#e0a83a)','--aquad':'light-dark(#9a1b2b,#ffb3bd)','--aquat':'light-dark(#fbeedd,#2e1d1a)','--red':'light-dark(#c8102e,#ff5d6f)'}};
+const keys=['--aqua','--aquad','--aquat','--red'];
+const applyT=(t,c1,c2)=>{keys.forEach(k=>R.removeProperty(k));
+ if(t==='tet')Object.entries(themes.tet).forEach(([k,v])=>R.setProperty(k,v));
+ if(t==='mix'){R.setProperty('--aqua',c1);R.setProperty('--aquad',`light-dark(color-mix(in srgb,${c1} 55%,#000),color-mix(in srgb,${c1} 65%,#fff))`);R.setProperty('--aquat',cls==='n8'?`color-mix(in srgb,${c1} 22%,#0d1430)`:`light-dark(color-mix(in srgb,${c1} 18%,#fff),color-mix(in srgb,${c1} 22%,#14191a))`);if(cls==='n8')R.setProperty('--aquad',`color-mix(in srgb,${c1} 65%,#fff)`);R.setProperty('--red',c2)}
+ document.querySelectorAll('.themebar button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#mixbox').hidden=t!=='mix';};
+const tlist=cls==='n8'?[['sky','Bầu trời sao'],['mix','Tự phối']]:[['aqua','Xuân Aqua'],['tet','Tết Đỏ'],['mix','Tự phối']];
+$('#tbtn').innerHTML=tlist.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join('');
+let th=lstore.get('sl-theme',cls==='n8'?{t:'sky',c1:'#8fb8ff',c2:'#ffd36e'}:{t:'aqua',c1:'#85ced1',c2:'#d7263d'});
+$('#mc1').value=th.c1;$('#mc2').value=th.c2;applyT(th.t,th.c1,th.c2);
+document.querySelector('.themebar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th.t=b.dataset.t;lstore.set('sl-theme',th);applyT(th.t,th.c1,th.c2)});
+['#mc1','#mc2'].forEach(id=>$(id).addEventListener('input',()=>{th.c1=$('#mc1').value;th.c2=$('#mc2').value;lstore.set('sl-theme',th);applyT('mix',th.c1,th.c2)}));
+})();
+}
+</script>
+</body>
+</html>
