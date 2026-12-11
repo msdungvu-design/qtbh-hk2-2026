@@ -107,6 +107,10 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--mute);fon
 .wheelbox{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center}
 .wheel{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto}
 .wheel svg{width:100%;height:100%;transition:transform 4s cubic-bezier(.17,.67,.12,1)}
+.wheel.sm{max-width:240px}.bk{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}.bk p{margin:0 0 6px}.bk textarea{width:100%}
+.lkn{margin:6px 0 0;font-size:14px;color:var(--mute)}.lockd>*:not(.tag):not(h2):not(h3):not(.lkn){display:none}.lockd .lkn{font-size:16px;color:var(--ink);margin-top:10px}
+.plan td,.plan th{vertical-align:top}.plan li{margin:0 0 10px}.plan li.now{background:var(--aquat);border-radius:10px;padding:8px 10px}
+.glo dt{font-weight:600;margin-top:12px}.glo dd{margin:2px 0 0}
 .wheel .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid var(--ink);z-index:2}
 .bag{background:var(--aquat);border-radius:14px;padding:20px;min-height:220px}
 .bag h3{margin-top:4px}
@@ -344,7 +348,7 @@ header,main,footer{position:relative;z-index:1}
 <section id="thuc-hanh">
  <h2>Trạm thực hành</h2>
 
- <div class="card" style="margin-top:20px">
+ <div class="card" style="margin-top:20px" data-st="tm">
   <span class="tag">Túi mù tình huống</span>
   <h3>Quay để nhận tình huống cho nhóm</h3>
   <div class="gatebar" id="gatebar"></div>
@@ -366,34 +370,44 @@ header,main,footer{position:relative;z-index:1}
   <details class="rub"><summary>Tiêu chí chấm túi mù</summary><div id="rubT"></div></details>
  </div>
 
- <div class="card" style="margin-top:20px">
+ <div class="card" style="margin-top:20px" data-st="t1">
   <span class="tag">Trạm 1 · Khách hàng AI</span>
-  <h3>Bán quà Tết cho khách hàng của nhóm</h3>
+  <h3>Quay để nhận khách hàng của nhóm</h3>
+  <div class="gatebar" id="gate1"></div>
   <div class="grid2" style="margin-top:12px">
    <div>
+    <div class="wheel sm"><div class="pin"></div><svg id="wh1" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 6px">
+     <select id="wg1" aria-label="Nhóm quay" hidden></select>
+     <button class="btn" id="spin1" disabled>Quay khách hàng</button>
+    </div>
+    <p class="fb" id="sp1fb" role="status" style="text-align:center"></p>
     <div id="persona"></div>
+    <div id="t1do" hidden>
     <p>Sao chép đoạn lệnh, dán vào Claude, ChatGPT hoặc Gemini. AI đóng vai khách, nhóm đóng vai nhân viên bán hàng. Khi xong, gõ <b>KẾT THÚC</b>.</p>
     <pre id="rp"></pre>
     <button class="btn" id="cprp">Sao chép đoạn lệnh</button> <span class="fb" id="rpfb"></span>
+    </div>
    </div>
    <div id="t1box"></div>
   </div>
   <details class="rub"><summary>Tiêu chí chấm Trạm 1 (tối đa 30 xu)</summary><div id="rubA"></div></details>
  </div>
 
- <div class="grid2" style="margin-top:20px">
-  <div class="card">
-   <span class="tag">Trạm 2 · Câu nói lợi ích</span>
-   <h3>Biến đặc điểm thành lợi ích</h3>
-   <p class="muted">Đặc điểm chỉ để giới thiệu, lợi ích mới để bán. Viết câu của em, rồi bấm xem câu mẫu.</p>
-   <div id="ben"></div>
-  </div>
-  <div class="card">
-   <span class="tag">Trạm 3 · Ai là ai</span>
-   <h3>Phân loại nhân viên bán hàng</h3>
-   <p class="muted">Theo tiếp cận hướng thị trường: tiếp nhận đơn hàng, tạo nhu cầu mua (du thuyết), tìm kiếm khách hàng.</p>
-   <div id="nv"></div>
-  </div>
+ <div class="card" style="margin-top:20px" data-st="t2">
+  <span class="tag">Trạm 2 · Câu nói lợi ích</span>
+  <h3>Biến đặc điểm thành lợi ích</h3>
+  <p class="muted">Đặc điểm chỉ để giới thiệu, lợi ích mới để bán. Lợi ích phải trúng nhu cầu của đúng khách hàng đó.</p>
+  <div class="chap" id="benc" style="margin-top:12px"></div>
+  <p class="muted" id="benn" style="margin:10px 0 0"></p>
+  <div class="grid2" id="ben"></div>
+ </div>
+ <div class="card" style="margin-top:20px" data-st="t3">
+  <span class="tag">Trạm 3 · Ai là ai</span>
+  <h3>Phân loại nhân viên bán hàng</h3>
+  <div class="chap" id="nvc" style="margin-top:12px"></div>
+  <p class="muted" id="nvn" style="margin:10px 0 0"></p>
+  <div id="nv"></div>
  </div>
 
  <h3 style="margin-top:36px">Sắp mở theo tiến độ</h3>
@@ -415,7 +429,7 @@ header,main,footer{position:relative;z-index:1}
    <tr><td>Đang phát triển</td><td>55–69%</td><td>5,5–6,9</td><td>17–20</td></tr>
    <tr><td>Mới bắt đầu</td><td>40–54%</td><td>4,0–5,4</td><td>12–16</td></tr>
    <tr><td>Chưa đạt</td><td>dưới 40%</td><td>dưới 4,0</td><td>0–11</td></tr></tbody></table></div>
-  <p class="muted" style="margin-top:10px">Cuối kỳ, tổng xu của nhóm là căn cứ cho phần phát biểu, xây dựng bài trong điểm chuyên cần (10%): điểm = 10 × xu của nhóm ÷ tổng xu tối đa của các bài đã mở.</p>
+  <p class="muted" style="margin-top:10px">Xu chỉ dùng để xếp hạng Sales League. Túi mù và Trạm 1 do cô chấm; Trạm 2, Trạm 3 là phần tự luyện, tính vào số trạm đã qua. Điểm chuyên cần lấy từ điểm danh từng buổi.</p>
  </div>
  <div class="grid2" style="margin-top:16px">
   <div class="card">
@@ -448,7 +462,20 @@ header,main,footer{position:relative;z-index:1}
 
 <!-- GIẢNG VIÊN -->
 <section id="gv">
- <h2>Hành trình của lớp</h2>
+ <h2>Lịch vận hành 8 buổi</h2>
+ <div class="grid2 plan" style="margin-top:16px">
+  <div class="card"><h3>Mở trạm theo buổi</h3>
+   <form class="gr" id="planf">
+    <div class="row"><span>Buổi hiện tại</span><select id="pcur"></select></div>
+    <div id="popen"></div>
+    <div><button class="btn" type="submit">Lưu lịch</button> <span class="fb" id="pfb"></span></div>
+   </form>
+   <p class="muted" style="margin-top:10px">Trạm chưa tới buổi mở thì sinh viên chỉ thấy tên trạm và dòng "Mở ở buổi …". Vòng quay Túi mù và Trạm 1 vẫn do cô bấm mở, đóng.</p>
+  </div>
+  <div class="card"><h3>Việc trên web từng buổi</h3><ol id="pguide" style="padding-left:20px;margin:10px 0 0"></ol></div>
+ </div>
+
+ <h2 style="margin-top:44px">Hành trình của lớp</h2>
  <p class="muted"><button id="gvr">Tải lại số liệu</button></p>
  <div class="scroll card" style="margin-top:16px"><table class="stack">
   <thead><tr><th>Nhóm</th><th>Tên nhóm</th><th class="n">Trạm</th><th class="n">Túi mù</th><th class="n">Xu</th><th>Hoạt động gần nhất</th><th></th></tr></thead>
@@ -488,7 +515,7 @@ header,main,footer{position:relative;z-index:1}
 </section>
 
 <!-- ÔN TẬP -->
-<section id="on-tap">
+<section id="on-tap" data-st="ot">
  <h2>Ôn tập tự luận</h2>
  <div id="otgv"></div>
  <div class="chap" id="otch" style="margin-top:14px"></div>
@@ -634,7 +661,7 @@ if(!me||!me.ok){$('#boot').innerHTML='<p>Không tải được dữ liệu lớp
 $('#boot').hidden=true;document.body.classList.remove('locked');
 const remote=me.state||{};
 const sync=$('#sync');let pend={},tmr={};
-const LAB={'sl-ben':['Trạm 2: câu lợi ích',v=>Object.values(v).filter(x=>String(x).trim()).length+'/3 câu'],'sl-nv':['Trạm 3: phân loại nhân viên bán hàng',()=>'Đúng 5/5'],'sl-grp':['Xác nhận nhóm',v=>v.name+' · '+v.mem.length+' thành viên']};
+const LAB={'sl-ben':['Trạm 2: câu lợi ích',v=>Object.values(v).filter(x=>String(x).trim()).length+' câu'],'sl-nv':['Trạm 3: phân loại nhân viên bán hàng',()=>'Hoàn thành'],'sl-grp':['Xác nhận nhóm',v=>v.name+' · '+v.mem.length+' thành viên']};
 const evq={};const push=async k=>{const v=remote[k],L=LAB[k],E=evq[k];sync.textContent='Đang lưu…';
  try{const r=await call('save',{k,v,ev:E?E[0]:(L?L[0]:''),d:E?E[1]:(L?L[1](v):'')});delete evq[k];if(r.auth){logout();return}if(!r.ok)throw 0;delete pend[k];sync.textContent=Object.keys(pend).length?'Đang lưu…':'Đã lưu'}
  catch(e){sync.textContent='Chưa lưu được, đang thử lại…';tmr[k]=setTimeout(()=>push(k),5000)}};
@@ -698,17 +725,131 @@ const fail='Không sao chép được, em bôi đen rồi sao chép nhé.';
 const copy=(t,el)=>{try{navigator.clipboard.writeText(t).then(()=>{el.textContent='Đã sao chép.'},()=>{el.textContent=fail})}catch(e){el.textContent=fail}};
 $('#asks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(asks[+b.dataset.i],$('#askfb'))});
 
-const ben=[['Hộp quà có túi giấy và thiệp in sẵn','Chị cầm đi biếu được ngay, không mất thời gian gói lại mà vẫn lịch sự.'],['Giao tận nơi trong nội thành','Chị không phải xách nặng, quà đến tận nhà sếp đúng ngày chị hẹn.'],['Trà sen ướp theo cách truyền thống Hồ Tây','Người nhận thấy được sự trân trọng, vì đây là món quà Tết mang đúng vị Hà Nội.']];
-const bs=store.get('sl-ben',{});
-$('#ben').innerHTML=ben.map(([f,b],i)=>`<div class="q"><p>Đặc điểm: ${f}</p><textarea id="bn${i}" rows="2" placeholder="Câu lợi ích của em">${esc(bs[i]||'')}</textarea><details style="margin-top:8px"><summary>Xem câu mẫu</summary><p class="muted" style="margin-top:6px">${b}</p></details></div>`).join('');
-$('#ben').addEventListener('input',e=>{const i=e.target.id.slice(2);bs[i]=e.target.value;store.set('sl-ben',bs,1800)});
+const BEN=[
+['Quà Tết','Hộp quà Xuân An','Có túi giấy và thiệp in sẵn','Chị nhân viên văn phòng mua quà biếu sếp','Chị cầm đi biếu được ngay, không mất thời gian gói lại mà vẫn lịch sự.'],
+['Quà Tết','Hộp quà Xuân An','Giao tận nơi trong nội thành','Chị nhân viên văn phòng mua quà biếu sếp','Chị không phải xách nặng, quà đến tận nhà sếp đúng ngày chị hẹn.'],
+['Quà Tết','Trà sen Tây Hồ','Ướp theo cách truyền thống Hồ Tây','Anh mua quà cho đối tác ở miền Nam','Người nhận thấy được sự trân trọng, vì đây là món quà Tết mang đúng vị Hà Nội.'],
+['Quà Tết','Giỏ quà Phúc Lộc','Có mã QR truy xuất nguồn gốc trên từng sản phẩm','Chị mua quà biếu nhà chồng có ông bà lớn tuổi','Chị quét mã là thấy nơi sản xuất và hạn dùng, yên tâm biếu ông bà mà không lo hàng trôi nổi.'],
+['Điện thoại, công nghệ','Điện thoại','Pin 5.000 mAh','Anh shipper chạy đơn cả ngày','Anh chạy từ sáng đến tối vẫn còn pin nhận đơn, không phải mang sạc dự phòng hay lo lỡ đơn.'],
+['Điện thoại, công nghệ','Laptop','Nặng 1,2 kg','Bạn sinh viên đi học bằng xe buýt','Em bỏ vào balo đi cả ngày ở trường mà vai không mỏi, học nhóm ở đâu cũng mang theo được.'],
+['Điện thoại, công nghệ','Tai nghe','Chống ồn chủ động','Anh nhân viên làm ở văn phòng mở','Anh tập trung làm việc được ngay giữa văn phòng ồn, xong việc sớm hơn mà không phải đi tìm phòng trống.'],
+['Điện thoại, công nghệ','Phần mềm bán hàng','Đồng bộ tồn kho giữa cửa hàng và sàn TMĐT','Chị chủ shop thời trang bán cả ở cửa hàng và trên Shopee','Chị không còn cảnh bán trùng một chiếc áo cho hai khách, đỡ phải xin lỗi và hoàn tiền.'],
+['Ngân hàng, bảo hiểm','Thẻ tín dụng','Miễn lãi đến 45 ngày','Bạn mới đi làm, lương về ngày 10','Em mua đồ cần thiết đầu tháng, đến kỳ lương mới phải trả mà không mất đồng lãi nào.'],
+['Ngân hàng, bảo hiểm','Bảo hiểm sức khỏe','Bảo lãnh viện phí tại 200 bệnh viện','Vợ chồng trẻ có con nhỏ hay ốm','Khi bé phải nhập viện, anh chị không phải ứng tiền trước, chỉ cần tập trung chăm con.'],
+['Ngân hàng, bảo hiểm','Ví điện tử','Chuyển tiền miễn phí 24/7','Nhóm sinh viên ở trọ chia tiền nhà','Cả phòng chia tiền điện nước trong một phút, nửa đêm cũng chuyển được, không ai phải chờ ai.'],
+['Ngân hàng, bảo hiểm','Ứng dụng chứng khoán','Mua được lô lẻ từ 1 cổ phiếu','Người mới đầu tư, ít vốn','Anh bắt đầu với vài trăm nghìn để học dần, không phải dồn cả khoản tiết kiệm vào một lần.'],
+['Đồ ăn, đồ uống','Cà phê đóng chai','Hạn dùng 30 ngày, không cần bảo quản lạnh','Cô chủ tạp hoá ở vùng ven','Cô bày ngay trên kệ, không tốn điện tủ mát mà vẫn bán được cả tháng.'],
+['Đồ ăn, đồ uống','Suất ăn công nghiệp','Thực đơn đổi theo tuần do chuyên gia dinh dưỡng lập','Trưởng phòng nhân sự nhà máy 500 công nhân','Công nhân ăn không ngán, ít than phiền, anh giữ người dễ hơn vào mùa cao điểm.'],
+['Đồ ăn, đồ uống','Trà sữa','Chọn lượng đường từ 0 đến 100%','Bạn trẻ đang giữ dáng','Em vẫn uống món mình thích mà không lo vượt lượng đường trong ngày.'],
+['Đồ ăn, đồ uống','Nước mắm','Độ đạm 40, ủ chượp 12 tháng','Bếp trưởng nhà hàng món Việt','Nước chấm của anh dậy vị ngay, ít phải nêm thêm, khách nhớ được vị riêng của quán.'],
+['Mỹ phẩm, thời trang','Kem chống nắng','SPF50+, kết cấu mỏng không nhờn','Nữ sinh viên da dầu đi xe máy','Em thoa xong là đội mũ đi học ngay, mặt không bóng dầu mà da vẫn không bị sạm.'],
+['Mỹ phẩm, thời trang','Áo sơ mi','Vải chống nhăn','Anh nhân viên kinh doanh hay đi công tác','Anh lấy từ vali ra là mặc đi gặp khách được ngay, lúc nào cũng chỉn chu mà không cần bàn là.'],
+['Mỹ phẩm, thời trang','Giày chạy bộ','Đế đệm khí','Anh mới tập chạy, cân nặng hơi cao','Anh chạy đều mỗi sáng mà đầu gối không đau, dễ giữ được thói quen.'],
+['Mỹ phẩm, thời trang','Son môi','Chất son lì, giữ màu 8 giờ','Cô dâu trong ngày cưới','Chị ăn uống, chụp ảnh cả ngày mà môi vẫn đẹp, không phải dặm lại giữa tiệc.'],
+['Giao nhận, kho vận','Dịch vụ chuyển phát','Theo dõi đơn theo thời gian thực','Chị chủ shop online mùa Tết','Chị gửi link cho khách tự xem hàng đến đâu, bớt hàng chục cuộc gọi hỏi đơn mỗi ngày.'],
+['Giao nhận, kho vận','Kho cho thuê','Có khu kho mát 18–25°C','Nhà phân phối sô-cô-la','Hàng của anh không chảy, không biến dạng mùa nắng, giảm hẳn hàng đổi trả từ đại lý.'],
+['Giao nhận, kho vận','Xe tải nhẹ','Tải trọng 990 kg, được vào nội thành giờ cao điểm','Chủ đại lý nước giải khát','Anh giao cho các quán trong phố được cả ban ngày, không phải dồn chuyến lúc đêm.'],
+['Giao nhận, kho vận','Dịch vụ giao hàng thu hộ','Đối soát và chuyển tiền hằng ngày','Chủ shop nhỏ, vốn ít','Tiền hàng về tài khoản ngay hôm sau, chị quay vòng vốn nhập hàng mới kịp mùa Tết.'],
+['Du lịch, dịch vụ','Khách sạn','Nhận phòng sớm từ 8 giờ sáng','Gia đình đi chuyến bay đêm','Cả nhà đến nơi là nghỉ được ngay, các bé không phải ngồi chờ ở sảnh đến trưa.'],
+['Du lịch, dịch vụ','Tour du lịch','Đoàn tối đa 12 khách','Vợ chồng trung niên thích yên tĩnh','Anh chị đi thong thả, hướng dẫn viên chăm từng người, không phải chen nhau chụp ảnh.'],
+['Du lịch, dịch vụ','Phòng tập gym','Mở cửa 24/7','Anh nhân viên làm ca đêm','Anh tan ca giờ nào cũng tập được, không phải bỏ buổi vì lệch giờ.'],
+['Du lịch, dịch vụ','Spa','Đặt lịch qua Zalo trước 1 giờ','Chị văn phòng bận rộn','Chị tranh thủ giờ nghỉ trưa là có chỗ, không phải gọi điện chờ máy hay ngồi đợi.'],
+['Giáo dục','Khoá tiếng Anh giao tiếp','Lớp tối đa 8 học viên','Sinh viên năm ba ngại nói','Em được nói nhiều trong mỗi buổi, cô sửa từng câu nên tự tin hơn khi đi phỏng vấn thực tập.'],
+['Giáo dục','Khoá học trực tuyến','Xem lại bài giảng không giới hạn','Anh vừa đi làm vừa học','Anh bận đột xuất vẫn không mất buổi, tối về học bù lúc nào tiện.'],
+['Giáo dục','Ứng dụng học từ vựng','Nhắc ôn theo lịch lặp lại ngắt quãng','Học sinh chuẩn bị thi IELTS','Em chỉ cần 15 phút mỗi ngày mà nhớ từ lâu hơn, không phải học dồn trước kỳ thi.'],
+['Giáo dục','Khoá kỹ năng','Chứng chỉ có mã xác thực trực tuyến','Sinh viên sắp ra trường','Nhà tuyển dụng tra được chứng chỉ của em ngay, hồ sơ của em đáng tin hơn.'],
+['Doanh nghiệp, nông nghiệp','Máy thanh toán POS','Quét mã QR của mọi ngân hàng','Chủ quán phở','Khách không mang tiền mặt vẫn trả được, quán không mất khách và không phải lo tiền lẻ trả lại.'],
+['Doanh nghiệp, nông nghiệp','Phần mềm CRM','Tự nhắc lịch chăm sóc khách hàng','Trưởng nhóm bán hàng 6 người','Không khách nào bị bỏ quên, anh nhìn một màn hình là biết hôm nay ai cần gọi.'],
+['Doanh nghiệp, nông nghiệp','Máy lọc nước','Bảo trì định kỳ miễn phí 2 năm','Hiệu trưởng trường mầm non','Cô yên tâm nước cho các cháu luôn sạch mà không lo chi phí sửa chữa phát sinh.'],
+['Doanh nghiệp, nông nghiệp','Phân bón tan chậm','Bón một lần cho cả vụ','Bác nông dân trồng cam','Bác bớt được mấy công bón mà cây vẫn đủ dinh dưỡng cả vụ.']];
+const NVP=[
+{t:'Theo tính chất hoạt động bán hàng',o:['Nhân viên giao dịch','Nhân viên tư vấn','Nhân viên quan hệ chiến lược'],q:[
+['Nhân viên quầy vé rạp phim in vé, nhận tiền theo đúng suất khách chọn',0],
+['Nhân viên ngân hàng hỏi thu nhập, mục tiêu của khách rồi đề xuất gói vay mua nhà phù hợp',1],
+['Giám đốc khách hàng phụ trách riêng một tập đoàn bán lẻ, phối hợp phòng kỹ thuật và tài chính để ký hợp đồng 3 năm',2],
+['Nhân viên điện máy hỏi diện tích phòng, số người dùng để khuyên chọn điều hoà đúng công suất',1],
+['Nhân viên nhận đơn qua tổng đài, nhập đơn theo quy trình chuẩn',0],
+['Người giữ mối quan hệ nhiều năm với một hãng hàng không đặt suất ăn cho mọi chuyến bay',2]]},
+{t:'Theo năng lực và mức độ hoàn thành công việc',o:['Nhân viên bán hàng cao cấp','Nhân viên bán hàng chính','Nhân viên bán hàng (cấp cơ bản)','Trợ lý bán hàng'],q:[
+['Bạn mới vào nghề 3 tháng, đi cùng trưởng nhóm gặp khách, giới thiệu sản phẩm và hỗ trợ chốt đơn',2],
+['Người 8 năm kinh nghiệm, phụ trách các khách hàng quan trọng nhất, dẫn dắt dự án bán hàng lớn',0],
+['Người nhập đơn, chuẩn bị báo giá, cập nhật dữ liệu khách hàng cho cả đội',3],
+['Người tự tìm khách, trình bày, chốt đơn, chăm sóc sau bán và đạt chỉ tiêu đều đặn',1],
+['Người độc lập xử lý thị trường phức tạp, tư vấn giải pháp giá trị cao cho khách khó tính',0],
+['Bạn thực tập tổng hợp doanh số tuần và gửi tài liệu cho khách thay đội bán',3]]},
+{t:'Theo tiếp cận hướng thị trường',o:['Tiếp nhận đơn hàng · bán tại chỗ, tại quầy','Tiếp nhận đơn hàng · bán hàng từ xa','Tiếp nhận đơn hàng · giao hàng','Tiếp nhận đơn hàng · bên ngoài doanh nghiệp','Tạo nhu cầu mua (du thuyết)','Tìm kiếm khách hàng · tuyến đầu mở đường','Tìm kiếm khách hàng · tuyến đầu bán cho tổ chức','Tìm kiếm khách hàng · tuyến đầu bán cho người tiêu dùng cuối cùng','Tìm kiếm khách hàng · hỗ trợ kỹ thuật'],q:[
+['Bạn thu ngân ở cửa hàng tiện lợi',0],
+['Nhân viên tổng đài nhận đơn đặt bánh chưng qua điện thoại rồi chuyển cho kho',1],
+['Người giao bình nước tận nhà; khách đặt tiếp hay không phụ thuộc vào việc giao đúng hẹn',2],
+['Người ghé đại lý theo lịch, ghi số hàng đại lý muốn nhập, không thuyết phục thêm, không đi giao',3],
+['Trình dược viên giới thiệu thuốc mới với bác sĩ, không trực tiếp bán thuốc',4],
+['Đại diện nhà xuất bản giới thiệu bộ sách mới với giáo viên để giáo viên chọn sách cho học sinh',4],
+['Nhân viên mở thị trường tỉnh mới, đến từng tiệm tạp hoá chưa từng nhập hàng của công ty',5],
+['Nhóm bán phần mềm kế toán cho doanh nghiệp, có chuyên viên tài chính đi cùng',6],
+['Nhân viên tư vấn bán căn hộ cho các gia đình trẻ tại sự kiện mở bán',7],
+['Kỹ sư đi cùng đội bán để chạy thử và giải đáp thông số dây chuyền đóng gói cho nhà máy',8]]}];
+const NVN=NVP.reduce((a,p)=>a+p.q.length,0);
+const GLO=[
+['Nhân viên bán hàng','Người tham gia vào quá trình phân phối sản phẩm từ doanh nghiệp đến khách hàng, mục tiêu cơ bản là doanh thu bán hàng, hoạt động chính là tiếp xúc và chuyển giao giá trị cho khách hàng.'],
+['Nhân viên giao dịch','Bán hàng mang tính giao dịch ngắn hạn, đơn lẻ: xử lý đơn hàng, giới thiệu sản phẩm cơ bản, đáp ứng nhu cầu đã có theo quy trình chuẩn.'],
+['Nhân viên tư vấn','Bán hàng giải pháp: phân tích nhu cầu, đưa khuyến nghị, giải thích giá trị, giúp khách chọn phương án phù hợp nhất.'],
+['Nhân viên quan hệ chiến lược','Xây dựng và phát triển quan hệ dài hạn với khách hàng chiến lược, quy mô lớn; phối hợp nhiều phòng ban để tạo giải pháp tổng thể.'],
+['Nhân viên bán hàng cao cấp','Chuyên môn sâu, kinh nghiệm dày dặn, hiệu suất vượt trội; phụ trách khách hàng quan trọng, thị trường phức tạp, dẫn dắt dự án lớn.'],
+['Nhân viên bán hàng chính','Lực lượng nòng cốt, làm đa số hoạt động bán hàng trực tiếp từ tìm khách đến chăm sóc sau bán, hoàn thành chỉ tiêu ổn định.'],
+['Nhân viên bán hàng (cấp cơ bản)','Người mới vào nghề hoặc kinh nghiệm trung bình, làm theo quy trình, tiếp cận khách, giới thiệu sản phẩm, hỗ trợ chốt đơn dưới sự hướng dẫn của cấp trên.'],
+['Trợ lý bán hàng','Hỗ trợ đội bán về hành chính, dữ liệu, tài liệu, nhập đơn, chăm sóc khách cơ bản; thường là bước đệm trước khi thành nhân viên bán hàng chính thức.'],
+['Nhân viên tiếp nhận đơn hàng','Bán hàng theo ý khách hàng, thụ động: đáp ứng nhu cầu đã phát sinh, không chủ động tác động nhu cầu hay tìm khách mới. Gồm bán tại chỗ (tại quầy, từ xa), giao hàng, tiếp nhận đơn bên ngoài doanh nghiệp.'],
+['Bán hàng từ xa','Nhận đơn hàng qua điện thoại, fax, email hay phương tiện từ xa khác rồi chuyển cho bộ phận khác xử lý.'],
+['Nhân viên giao hàng','Giao hàng đến tận địa chỉ khách; thường không thuyết phục mua thêm, nhưng việc giữ hay mất đơn phụ thuộc nhiều vào độ tin cậy khi giao.'],
+['Nhân viên tạo nhu cầu mua (du thuyết)','Kích thích nhu cầu, giúp khách nhận ra vấn đề và lợi ích; kết quả là thông tin và thiện chí chứ không phải đơn hàng cụ thể. Ví dụ tiêu biểu: trình dược viên.'],
+['Nhân viên tìm kiếm khách hàng','Chủ động mở rộng thị trường: tìm khách mới, tiếp cận, thuyết phục, chốt đơn. Gồm nhân viên tuyến đầu và người hỗ trợ kỹ thuật.'],
+['Nhân viên tuyến đầu','Ba loại: mở đường (bán cho khách hàng mới), bán cho khách hàng là tổ chức (thường theo nhóm, có hỗ trợ tài chính, kỹ thuật), bán cho người tiêu dùng cuối cùng.'],
+['Người hỗ trợ kỹ thuật','Nhân viên kỹ thuật hoặc hậu cần hỗ trợ khi sản phẩm có tính kỹ thuật cao và thương lượng kéo dài; có thể tổ chức theo nhóm cho khách lớn hoặc nhóm tạm thời.']];
+const BI=[...new Set(BEN.map(x=>x[0]))];let bi=BI[0];const bs=store.get('sl-ben',{});
+const benN=()=>{const n=Object.values(bs).filter(x=>String(x).trim()).length;$('#benn').textContent=`Nhóm đã viết ${n} câu`+(n<3?`, cần ít nhất 3 câu để qua trạm.`:'. Đã qua trạm, viết thêm để luyện tay.')};
+const rBen=()=>{$('#benc').innerHTML=BI.map(c=>`<button class="chip${c===bi?' on':''}" data-c="${c}">${c}</button>`).join('');
+ $('#ben').innerHTML=BEN.map((x,i)=>[x,i]).filter(([x])=>x[0]===bi).map(([[,p,f,k,b],i])=>`<div class="bk"><p><b>${p}</b> · đặc điểm: ${f}</p><p class="muted">Khách hàng: ${k}</p><textarea id="bn${i}" rows="3" placeholder="Câu lợi ích của em" aria-label="Câu lợi ích cho ${esc(p)}">${esc(bs[i]||'')}</textarea><details style="margin-top:6px"><summary>Xem câu mẫu</summary><p class="muted" style="margin-top:6px">${b}</p></details></div>`).join('');benN()};
+rBen();
+$('#benc').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;bi=b.dataset.c;rBen()});
+$('#ben').addEventListener('input',e=>{if(!/^bn\d+$/.test(e.target.id))return;const i=e.target.id.slice(2);bs[i]=e.target.value;if(!isGV)store.set('sl-ben',bs,1800);benN()});
 
-const nvT=['Tiếp nhận đơn hàng','Tạo nhu cầu mua','Tìm kiếm khách hàng'];
-const nv=[['Bạn thu ngân ở cửa hàng tiện lợi',0],['Nhân viên đi chào hàng vào các tiệm tạp hoá mới mở',2],['Trình dược viên giới thiệu thuốc với bác sĩ',1],['Nhân viên giao hàng đến tận nhà khách',0],['Nhân viên mở đường cho thị trường tỉnh mới',2]];
-$('#nv').innerHTML=nv.map(([t],i)=>`<div class="q"><p>${t}</p><select id="nv${i}" data-i="${i}" aria-label="Chọn loại nhân viên"><option value="">Chọn loại</option>${nvT.map((x,j)=>`<option value="${j}">${x}</option>`).join('')}</select><span class="fb" id="nf${i}" style="margin-left:10px"></span></div>`).join('');
-$('#nv').addEventListener('change',e=>{const i=+e.target.dataset.i,v=e.target.value;$('#nf'+i).textContent=v===''?'':(+v===nv[i][1]?'Đúng':'Thử lại nhé');
- if(nv.every((x,j)=>$('#nv'+j).value!==''&&+$('#nv'+j).value===x[1])&&!store.get('sl-nv',false))store.set('sl-nv',true)});
-if(store.get('sl-nv',false))nv.forEach((x,j)=>{$('#nv'+j).value=x[1];$('#nf'+j).textContent='Đúng'});
+const nva=store.get('sl-nv3',{});let nvi=0;
+const nvOk=()=>NVP.reduce((a,p,pi)=>a+p.q.filter((x,qi)=>nva[pi+'.'+qi]===x[1]).length,0);
+const nvN=()=>{const n=nvOk();$('#nvn').textContent=nvi<NVP.length?`Đúng ${n}/${NVN} tình huống`+(n===NVN?'. Đã qua trạm.':''):''};
+const rNv=()=>{$('#nvc').innerHTML=NVP.map((p,i)=>`<button class="chip${i===nvi?' on':''}" data-i="${i}">${p.t}</button>`).join('')+`<button class="chip${nvi===NVP.length?' on':''}" data-i="${NVP.length}">Thuật ngữ</button>`;
+ if(nvi===NVP.length){$('#nv').innerHTML=`<dl class="glo">${GLO.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;nvN();return}
+ const p=NVP[nvi];$('#nv').innerHTML=p.q.map(([t,a],qi)=>{const k=nvi+'.'+qi,v=nva[k];return `<div class="q"><p>${t}</p><select data-k="${k}" aria-label="Chọn loại nhân viên"><option value="">Chọn loại</option>${p.o.map((x,j)=>`<option value="${j}"${v===j?' selected':''}>${x}</option>`).join('')}</select><span class="fb" style="margin-left:10px">${v===undefined?'':v===a?'Đúng':'Thử lại nhé'}</span></div>`}).join('');nvN()};
+rNv();
+$('#nvc').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;nvi=+b.dataset.i;rNv()});
+$('#nv').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const [pi,qi]=k.split('.').map(Number),v=e.target.value;
+ if(v==='')delete nva[k];else nva[k]=+v;e.target.nextElementSibling.textContent=v===''?'':(+v===NVP[pi].q[qi][1]?'Đúng':'Thử lại nhé');nvN();
+ if(isGV)return;store.set('sl-nv3',nva,1800,['','']);if(nvOk()===NVN&&!store.get('sl-nv',false))store.set('sl-nv',true)});
+
+const BD=[[0,12],[0,19],[0,26],[1,23],[2,2],[2,9],[2,16],[2,23]].map(([m,d])=>new Date(2027,m,d)),BDs=BD.map(d=>d.getDate()+'/'+(d.getMonth()+1));
+const STN={tm:'Túi mù',t1:'Trạm 1 · Khách hàng AI',t2:'Trạm 2 · Câu nói lợi ích',t3:'Trạm 3 · Ai là ai',ot:'Ôn tập'};
+let plan=me.plan||{cur:null,open:{tm:1,t1:2,t2:1,t3:1,ot:5}};
+const autoB=()=>{const t=Date.now();let c=0;BD.forEach((d,i)=>{if(t>=d.getTime())c=i+1});return c};
+const curB=()=>typeof plan.cur==='number'?plan.cur:autoB();
+const applyPlan=()=>{const c=curB();document.querySelectorAll('[data-st]').forEach(el=>{const o=plan.open[el.dataset.st]||1,lk=c<o;let n=el.querySelector(':scope>.lkn');
+ if(!n){n=document.createElement('p');n.className='lkn';const h=el.querySelector(':scope>h3,:scope>h2');h.after(n)}
+ el.classList.toggle('lockd',lk&&!isGV);n.textContent=isGV?(lk?`Sinh viên chưa thấy: mở ở buổi ${o} (${BDs[o-1]})`:`Sinh viên đã thấy từ buổi ${o}`):(lk?`Mở ở buổi ${o} (${BDs[o-1]})`:'');n.hidden=!isGV&&!lk})};
+applyPlan();
+if(isGV){const GU=[
+ 'Điểm danh. Học xong 1.1, các nhóm làm Trạm 2 và Trạm 3 trên máy của nhóm. Cuối buổi: Túi mù, bấm Mở lượt 1, nhóm quay, đủ 12 nhóm thì đóng vòng quay.',
+ 'Điểm danh. Trạm 1, bấm Mở vòng quay: nhóm quay ra khách hàng AI, nhập vai và nộp bằng chứng trong tuần. Chấm Túi mù lượt 1 ở mục Hành trình của lớp.',
+ 'Điểm danh. Túi mù lượt 2. Chấm Trạm 1 của các nhóm đã nộp.',
+ 'Điểm danh. Báo cáo bài tập nhóm; web dùng để chấm và xem bảng Sales League.',
+ 'Điểm danh. Thi giữa kỳ, không mở vòng quay. Tab Ôn tập mở cho sinh viên.',
+ 'Điểm danh. Túi mù lượt 3.',
+ 'Điểm danh. Túi mù lượt 4.',
+ 'Điểm danh. Báo cáo cuối kỳ; chấm nốt các bài; tải bảng tổng hợp chuyên cần.'];
+ const rPlan=()=>{const c=curB();$('#pcur').innerHTML=`<option value="auto"${typeof plan.cur!=='number'?' selected':''}>Tự động theo ngày (đang là ${autoB()?'buổi '+autoB():'trước buổi 1'})</option><option value="0"${plan.cur===0?' selected':''}>Chưa bắt đầu</option>`+BDs.map((d,i)=>`<option value="${i+1}"${plan.cur===i+1?' selected':''}>Buổi ${i+1} · ${d}</option>`).join('');
+  $('#popen').innerHTML=Object.keys(STN).map(k=>`<div class="row"><span>${STN[k]}</span><select data-o="${k}">${BDs.map((d,i)=>`<option value="${i+1}"${plan.open[k]===i+1?' selected':''}>Mở từ buổi ${i+1} · ${d}</option>`).join('')}</select></div>`).join('');
+  $('#pguide').innerHTML=GU.map((t,i)=>`<li class="${i+1===c?'now':''}"><b>Buổi ${i+1} · ${BDs[i]}</b>${i+1===c?' <span class="tag">Buổi hiện tại</span>':''}<br>${t}</li>`).join('')};
+ rPlan();
+ $('#planf').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pcur').value,open={};document.querySelectorAll('#popen [data-o]').forEach(x=>open[x.dataset.o]=+x.value);$('#pfb').textContent='Đang lưu…';
+  let r;try{r=await call('plan',{cls,cur:v==='auto'?null:+v,open})}catch(x){r=null}
+  if(r&&r.ok){plan=r.plan;rPlan();applyPlan();$('#pfb').textContent='Đã lưu.'}else $('#pfb').textContent='Chưa lưu được, cô thử lại nhé.'})}
 
 const zd=cls==='n8'?['Bạch Dương','Kim Ngưu','Song Tử','Cự Giải','Sư Tử','Xử Nữ','Thiên Bình','Bọ Cạp','Nhân Mã','Ma Kết','Bảo Bình','Song Ngư']:['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
 $('#gn').innerHTML=zd.map((z,i)=>`<option value="${i+1} · ${z}">Nhóm ${i+1} · ${z}</option>`).join('');
@@ -750,8 +891,8 @@ if(isGV){ $('#lg').addEventListener('change',async e=>{const t=e.target,i=+t.dat
 <h4>Chấm bài</h4>${items.map((it,k)=>{const done=r.grades.filter(x=>x.item===it[0]);return `<div class="card" style="margin-bottom:12px"><b>${it[0]}</b> <span class="muted">(tối đa ${it[1]} xu)</span>${it[3]}${done.length?`<div class="gradebox">${done.map(gradeLine).join('<br>')}</div>`:''}
 <form class="gr" data-k="${k}">${it[2].map((c,j)=>`<div class="row"><span>${c[0]}</span><select data-j="${j}"><option value="">Chọn mức</option>${LV.map((l,m)=>`<option value="${m}">${l[0]} (${l[1]})</option>`).join('')}</select></div>`).join('')}
 <textarea data-note rows="2" placeholder="Nhận xét cho nhóm (nhóm sẽ thấy)"></textarea><div><span class="fb" data-pv></span> <button class="btn" type="submit">Lưu và cộng xu</button></div></form></div>`}).join('')}
-<div class="grid2"><div><h4>Trạm 2 · câu lợi ích</h4>${ben.map(([f],j)=>`<p><b>${esc(f)}</b><br>${bn[j]&&String(bn[j]).trim()?esc(bn[j]):'<span class="muted">Chưa viết</span>'}</p>`).join('')}</div>
-<div><h4>Trạm 3 · phân loại nhân viên</h4><p>${st['sl-nv']?'Đã làm đúng 5/5':'<span class="muted">Chưa hoàn thành</span>'}</p>
+<div class="grid2"><div><h4>Trạm 2 · câu lợi ích</h4>${(()=>{const w=Object.keys(bn).filter(j=>BEN[j]&&String(bn[j]).trim());return w.length?w.map(j=>`<p><b>${esc(BEN[j][1])}</b> · ${esc(BEN[j][2])}<br>${esc(bn[j])}</p>`).join(''):'<p class="muted">Chưa viết</p>'})()}</div>
+<div><h4>Trạm 3 · phân loại nhân viên</h4><p>${st['sl-nv']?'Đã làm đúng '+NVN+'/'+NVN:(()=>{const a=st['sl-nv3']||{},n=NVP.reduce((s,p,pi)=>s+p.q.filter((x,qi)=>a[pi+'.'+qi]===x[1]).length,0);return '<span class="muted">Đúng '+n+'/'+NVN+'</span>'})()}</p>
 <h4>Xác nhận nhóm</h4><p>${gp?esc(gp.name)+'<br>'+gp.mem.map(esc).join('<br>'):'<span class="muted">Chưa gửi</span>'}</p></div></div>
 <h4>Dòng thời gian</h4>${r.events.length?`<ol class="tl">${r.events.slice().reverse().map(x=>`<li><span class="muted">${ago(x[0])}</span> ${esc(x[1])}${x[2]?' · '+esc(x[2]):''}</li>`).join('')}</ol>`:'<p class="muted">Chưa có hoạt động.</p>'}`;
   const calc=f=>{const it=items[+f.dataset.k],v=[...f.querySelectorAll('select')].map(x=>x.value);if(v.some(x=>x===''))return null;const pct=Math.round(v.reduce((a,m)=>a+LV[+m][2],0)/v.length);return {pct,xu:Math.round(it[1]*pct/100)}};
@@ -824,19 +965,41 @@ Quy tắc:
 2. Khi tôi nói giá hoặc đề xuất sản phẩm, đưa ra phản đối 1: ${x[4]} Sau đó đưa ra phản đối 2: ${x[5]}
 3. Chỉ đồng ý mua nếu tôi tìm ra nhu cầu bí mật, xử lý được cả 2 phản đối và đưa ra đề nghị chốt cụ thể.
 4. Khi tôi gõ "KẾT THÚC", thoát vai và nhận xét theo 4 tiêu chí: quy trình 5 bước bán hàng tại cửa hàng; khám phá nhu cầu và câu nói lợi ích; xử lý phản đối theo LAST (Listen, Accept, Solution, Transform) và kết thúc bán; tính trung thực với khách. Với mỗi tiêu chí, trích 1 câu của tôi làm dẫn chứng và gợi ý 1 câu nên nói khác.`;
-let pi=myG>=0?myG:0;
-const rP=()=>{const x=PS[pi];$('#persona').innerHTML=(isGV?`<label style="display:grid;gap:4px;font-size:14px;margin-bottom:10px">Xem khách của nhóm <select id="psel">${zd.map((z,i)=>`<option value="${i}"${i===pi?' selected':''}>Nhóm ${i+1} · ${z}: ${PS[i][0]}</option>`).join('')}</select></label>`:'')+`<div class="persona"><b>${x[0]}</b><p style="margin:4px 0 0">${x[1]}</p><p class="muted" style="margin:4px 0 0">Sản phẩm: ${x[2]}</p></div>`;$('#rp').textContent=prompt(x);
+let gate1=me.gate1||{open:false,round:0},cust=me.cust||[],wrot1=0,busy1=false;
+let pi=isGV?0:(cust[0]?cust[0].bag:-1);
+const wheelSvg=(n,lab)=>Array.from({length:n},(_,i)=>{const w=360/n,a0=i*w,a1=a0+w,[x0,y0]=pt(a0,96),[x1,y1]=pt(a1,96),[tx,ty]=pt(a0+w/2,72);const c=wc[i%4];
+ return `<path d="M100 100L${x0} ${y0}A96 96 0 0 1 ${x1} ${y1}Z" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="central" font-family="Lora,serif" font-size="15" font-weight="600" fill="${c==='#d7263d'?'#fff':'#2b1a1a'}">${lab(i)}</text>`}).join('')+'<circle cx="100" cy="100" r="22" fill="#fff" stroke="#ffc83d" stroke-width="3"/><text x="100" y="100" text-anchor="middle" dominant-baseline="central" font-size="20" font-family="Lora,serif" fill="#d7263d">?</text>';
+$('#wh1').innerHTML=wheelSvg(PS.length,i=>i+1);
+$('#wg1').innerHTML=zd.map((z,i)=>`<option value="${i}">Nhóm ${i+1} · ${z}</option>`).join('');
+const rP=()=>{if(pi<0){$('#persona').innerHTML='';$('#t1do').hidden=true;return}const x=PS[pi];
+ $('#persona').innerHTML=(isGV?`<label style="display:grid;gap:4px;font-size:14px;margin-bottom:10px">Xem trước khách hàng <select id="psel">${PS.map((y,i)=>`<option value="${i}"${i===pi?' selected':''}>Khách số ${i+1}: ${y[0]}</option>`).join('')}</select></label>`:'')+`<div class="persona"><span class="tag">Khách số ${pi+1}</span><br><b>${x[0]}</b><p style="margin:4px 0 0">${x[1]}</p><p class="muted" style="margin:4px 0 0">Sản phẩm: ${x[2]}</p></div>`;$('#rp').textContent=prompt(x);$('#t1do').hidden=false;
  if(isGV)$('#psel').addEventListener('change',e=>{pi=+e.target.value;rP()})};
 rP();
+const rGate1=()=>{const g=gate1;
+ if(isGV){$('#gate1').innerHTML=`<span class="gdot${g.open?' on':''}"></span><span>${g.open?'Đang mở. Các nhóm bấm quay trên máy của nhóm.':g.round?'Đã đóng vòng quay.':'Chưa mở vòng quay.'} Đã chia ${cust.length}/12 nhóm.</span><button id="gtb1">${g.open?'Đóng vòng quay':'Mở vòng quay'}</button>`;
+  $('#gtb1').addEventListener('click',async()=>{$('#gtb1').disabled=true;try{const r=await call('gate',{cls,k:'t1',open:!g.open});if(r.ok){gate1=r.gate;cust=r.bags||[];rGate1()}}catch(x){$('#sp1fb').textContent='Chưa kết nối được, cô thử lại nhé.'}});
+  $('#spin1').disabled=!g.round||busy1;$('#wg1').hidden=false;
+  $('#sp1fb').innerHTML=cust.length?cust.slice().sort((a,b)=>a.g-b.g).map(x=>`Nhóm ${x.g+1} · ${zd[x.g]}: khách số ${x.bag+1}`).join(' · '):'';return}
+ const c=cust[0];
+ $('#gate1').innerHTML=`<span class="gdot${g.open?' on':''}"></span><span>${c?`Nhóm đã nhận khách số ${c.bag+1}.`:g.open?'Cô đã mở vòng quay. Nhóm bấm quay để nhận khách hàng.':'Chờ cô mở vòng quay.'}</span>`;
+ $('#spin1').disabled=!g.open||!!c||busy1};
+$('#spin1').addEventListener('click',async()=>{if(busy1)return;busy1=true;$('#spin1').disabled=true;$('#sp1fb').textContent='';const g=isGV?+$('#wg1').value:myG;
+ let r;try{r=await call('spin',{cls,g,k:'t1'})}catch(x){r={ok:false,err:'Chưa kết nối được máy chủ, thử lại nhé.'}}
+ if(!r.ok){busy1=false;$('#sp1fb').textContent=r.err||'Chưa quay được.';rGate1();return}
+ const n=PS.length,w=360/n;wrot1+=360*5+((360-(r.bag*w+w/2))-(wrot1%360)+360)%360;$('#wh1').style.transform=`rotate(${wrot1}deg)`;
+ setTimeout(()=>{busy1=false;if(!cust.some(x=>x.g===g))cust.push({round:1,g,bag:r.bag});pi=r.bag;rP();rGate1();if(r.again)$('#sp1fb').textContent='Nhóm này đã nhận khách số '+(r.bag+1)+'.';if(!isGV)renderT1()},matchMedia('(prefers-reduced-motion: reduce)').matches?350:4100)});
+rGate1();
+if(!isGV)setInterval(async()=>{if(location.hash!=='#thuc-hanh'||busy1||document.hidden||cust.length)return;try{const r=await call('gate',{cls,k:'t1'});if(r.ok&&r.gate.open!==gate1.open){gate1=r.gate;rGate1()}}catch(x){}},15000);
 $('#cprp').addEventListener('click',()=>copy($('#rp').textContent,$('#rpfb')));
 const grades=me.grades||[];
 if(isGV){$('#t1box').innerHTML='<h4 style="margin-top:0">Phiếu nộp của các nhóm</h4><p class="muted">Cô xem và chấm từng nhóm trong tab Giảng viên.</p>'}
-else{const t1=store.get('sl-t1',{});const F=[['link','Link hoặc ảnh chụp đoạn hội thoại với AI','input'],['vai','Phân vai: ai đóng vai người bán, ai ghi chép, ai quan sát','textarea']].concat(RA.map((r,i)=>['e'+i,`Bằng chứng cho tiêu chí "${r[0]}": dán câu trong hội thoại`,'textarea'])).concat([['hoc','Một điều nhóm rút ra và sẽ làm khác ở lần sau','textarea']]);
+else renderT1();
+function renderT1(){if(pi<0){$('#t1box').innerHTML='<p class="muted">Phiếu nộp bằng chứng hiện ra sau khi nhóm quay được khách hàng.</p>';return}const t1=store.get('sl-t1',{});const F=[['link','Link hoặc ảnh chụp đoạn hội thoại với AI','input'],['vai','Phân vai: ai đóng vai người bán, ai ghi chép, ai quan sát','textarea']].concat(RA.map((r,i)=>['e'+i,`Bằng chứng cho tiêu chí "${r[0]}": dán câu trong hội thoại`,'textarea'])).concat([['hoc','Một điều nhóm rút ra và sẽ làm khác ở lần sau','textarea']]);
  const g1=grades.filter(x=>x.item.startsWith('Trạm 1'));
  $('#t1box').innerHTML=`<h4 style="margin-top:0">Phiếu nộp bằng chứng</h4><form class="fm" id="t1f">${F.map(([k,l,t])=>`<label>${l}${t==='input'?`<input data-k="${k}" value="${esc(t1[k]||'')}" maxlength="400">`:`<textarea data-k="${k}" rows="2" maxlength="1500">${esc(t1[k]||'')}</textarea>`}</label>`).join('')}<button class="btn" type="submit">${t1.sent?'Nộp lại cho cô':'Nộp cho cô'}</button><span class="fb" id="t1fb">${t1.sent?'Nhóm đã nộp. Sửa xong bấm nộp lại.':''}</span></form>`+(g1.length?`<div class="gradebox">${g1.map(gradeLine).join('<br>')}</div>`:'');
  $('#t1f').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;t1[k]=e.target.value;store.set('sl-t1',t1,1800,['',''])});
  $('#t1f').addEventListener('submit',e=>{e.preventDefault();if(!String(t1.link||'').trim()||RA.some((r,i)=>!String(t1['e'+i]||'').trim())){$('#t1fb').textContent='Nhóm điền link hội thoại và đủ bằng chứng cho 4 tiêu chí nhé.';return}
-  t1.sent=true;t1.at=Date.now();store.set('sl-t1',t1,10,['Nộp Trạm 1',PS[myG][0]]);$('#t1fb').textContent='Đã nộp cho cô.';e.target.querySelector('button').textContent='Nộp lại cho cô'});}
+  t1.sent=true;t1.at=Date.now();store.set('sl-t1',t1,10,['Nộp Trạm 1','Khách số '+(pi+1)+': '+PS[pi][0]]);$('#t1fb').textContent='Đã nộp cho cô.';e.target.querySelector('button').textContent='Nộp lại cho cô'});}
 let gate=me.gate||{open:false,round:0},bags=me.bags||[],wrot=0,busy=false;
 const tm=store.get('sl-tm',{});
 const showBag=(i,g,round)=>{const [t,s0,task,k,x]=sc12[i];$('#bag').innerHTML=`<span class="tag">Lượt ${round} · Nhóm ${g+1} · ${zd[g]} · túi số ${i+1}</span><h3>${t}</h3><dl><dt>Tình huống</dt><dd>${s0}</dd><dt>Nhiệm vụ</dt><dd>${task}</dd><dt>Kiến thức dùng</dt><dd>${k}</dd><dt>Xu tối đa</dt><dd>${x} xu</dd></dl>`};
