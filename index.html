@@ -209,7 +209,7 @@ header,main,footer{position:relative;z-index:1}
 .qa textarea{width:100%;font:15px 'Be Vietnam Pro',sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .tl{padding-left:20px;margin:0}.tl li{margin-bottom:6px}#gvd h3 .ico{width:30px;height:30px}
 
-/* Lớp Nhóm 7: phối màu Tết, mỗi tab, mỗi trạm, mỗi con giáp một màu */
+/* Lớp con giáp (Nhóm 8): phối màu Tết, mỗi tab, mỗi trạm, mỗi con giáp một màu */
 :root[data-class=n7]{--red:#c8202f;--jade:#2b6f74;--bronze:#8a5a2b;--indigo:#2c5d8f;--leaf:#4f7f3f;--plum:#6d3f86;--mai:#e3a500;--maid:#8a6200}
 :root[data-class=n7] header{background:linear-gradient(120deg,#dff1f1 0%,#f6efe1 55%,#fbe1d5 100%);border-bottom:0;box-shadow:inset 0 -4px 0 var(--red),inset 0 -8px 0 var(--mai)}
 :root[data-class=n7] .ttl{color:#7a1c22}
@@ -328,14 +328,14 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 <div id="pick" hidden role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="pk">
  <h2 id="pkt">Chọn lớp của em</h2>
  <div class="opts2">
-  <button class="c7" data-c="n7"><b>Lớp Nhóm 7</b><span>12 nhóm theo 12 con giáp</span></button>
-  <button class="c8" data-c="n8"><b>Lớp Nhóm 8</b><span>12 nhóm theo 12 cung hoàng đạo</span></button>
+  <button class="c8" data-c="n8"><b>Lớp Nhóm 7</b><span>12 nhóm theo 12 cung hoàng đạo</span></button>
+  <button class="c7" data-c="n7"><b>Lớp Nhóm 8</b><span>12 nhóm theo 12 con giáp</span></button>
  </div>
 </div></div>
 <header>
  <div class="wrap top">
   <div>
-   <div class="course clsw"><span>BSA1354 · Quản trị bán hàng và phân phối sản phẩm · <span id="clsname">Lớp Nhóm 7</span></span><button id="chg">Đổi lớp</button><span class="who"><span id="who"></span><button id="out">Đăng xuất</button><span class="muted" id="sync" role="status" style="font-size:13px"></span></span></div>
+   <div class="course clsw"><span>BSA1354 · Quản trị bán hàng và phân phối sản phẩm · <span id="clsname"></span></span><button id="chg">Đổi lớp</button><span class="who"><span id="who"></span><button id="out">Đăng xuất</button><span class="muted" id="sync" role="status" style="font-size:13px"></span></span></div>
    <h1 class="ttl"><span class="lg"><img src="logo-ptit.png" alt="Logo PTIT"></span>Sales Lab</h1>
   </div>
  <div class="hc" id="hc" aria-hidden="true"></div>
@@ -769,7 +769,7 @@ const store={get(k,d){return remote[k]??d},set(k,v,wait,ev){remote[k]=JSON.parse
 window.addEventListener('beforeunload',e=>{if(Object.keys(pend).length){e.preventDefault();e.returnValue=''}});
 const lpre=cls+':'+(isGV?'gv':'g'+myG)+':';
 const lstore={get(k,d){try{return JSON.parse(localStorage.getItem(lpre+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(lpre+k,JSON.stringify(v))}catch(e){}}};
-$('#clsname').textContent=cls==='n8'?'Lớp Nhóm 8':'Lớp Nhóm 7';
+$('#clsname').textContent=cls==='n8'?'Lớp Nhóm 7':'Lớp Nhóm 8';
 const pick=$('#pick');
 if(!hasCls)pick.hidden=false;
 $('#chg').addEventListener('click',()=>{pick.hidden=false});
@@ -1228,7 +1228,7 @@ if(isGV){
  const rSum=()=>{$('#ctab').innerHTML=R.length?`<thead><tr><th>Nhóm</th><th>Họ và tên</th><th>Mã SV</th>${[1,2,3,4,5,6,7,8].map(b=>`<th>B${b}</th>`).join('')}<th>Số +1</th><th>Trừ</th><th>Điểm CC</th><th>+BT nhóm</th></tr></thead><tbody>${sumRows().map(r=>`<tr>${r.map((v,i)=>`<td>${i===13?'<b>'+fmt(v)+'</b>':esc(typeof v==='number'?fmt(v):v)}</td>`).join('')}</tr>`).join('')}</tbody>`:'<tr><td class="muted">Chưa có danh sách lớp.</td></tr>'};
  $('#ccsv').addEventListener('click',()=>{const head=['Nhóm','Họ và tên','Mã SV','B1','B2','B3','B4','B5','B6','B7','B8','Số +1','Trừ','Điểm CC','+BT nhóm'];
   const csv='﻿'+[head,...sumRows()].map(r=>r.map(v=>'"'+String(typeof v==='number'?fmt(v):v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`chuyen-can-${cls==='n8'?'nhom8':'nhom7'}.csv`;a.click()});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`chuyen-can-${cls==='n8'?'nhom7':'nhom8'}.csv`;a.click()});
  // Sinh viên, nhóm, tài khoản
  let PL=[],ACC=[];
  const gName=g=>g>=0?`${g+1} · ${zd[g]}`:'Chưa có nhóm';
@@ -1256,7 +1256,7 @@ if(isGV){
   $('#gcards').innerHTML=n?by.map((L,g)=>{L.sort((a,b)=>(b.tr-a.tr)||vSort(a,b));const off=L.length<lo||L.length>hi;
    return `<div class="card gcard" style="--zc:${zc(g)}"><div class="cn-top">${icon(g,'')}<b>Nhóm ${g+1} · ${zd[g]}</b><span class="gcnt${off?' off':''}">${L.length} bạn</span></div><ol>${L.map(x=>`<li>${esc(x.ten)}${x.tr?' <span class="ntb">Nhóm trưởng</span>':''}<small>${esc(x.ma)}${x.lop?' · '+esc(x.lop):''}</small></li>`).join('')||'<li class="muted">Chưa có thành viên</li>'}</ol></div>`}).join('')+(none.length?`<div class="card gcard"><div class="cn-top"><b>Chưa có nhóm</b><span class="gcnt off">${none.length} bạn</span></div><ol>${none.sort(vSort).map(x=>`<li>${esc(x.ten)}<small>${esc(x.ma)}${x.lop?' · '+esc(x.lop):''}</small></li>`).join('')}</ol></div>`:''):'<p class="muted">Chưa có danh sách lớp.</p>'};
  const csvDl=(rows,name)=>{const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;a.click()};
- const clsTag=cls==='n8'?'nhom8':'nhom7',clsName=cls==='n8'?'Lớp Nhóm 8':'Lớp Nhóm 7';
+ const clsTag=cls==='n8'?'nhom7':'nhom8',clsName=cls==='n8'?'Lớp Nhóm 7':'Lớp Nhóm 8';
  $('#sq').addEventListener('input',sFilter);$('#sflt').addEventListener('change',sFilter);
  $('#stab').addEventListener('change',e=>{if(e.target.matches('[data-g],[data-tr]')){gDirty=true;rG();$('#gsave2').hidden=false}});
  $('#gsave2').addEventListener('click',async()=>{$('#gsave').click();$('#gsave2').hidden=true;$('#sfb').textContent='Đang lưu nhóm…';setTimeout(()=>{$('#sfb').textContent=$('#gfb').textContent},1500)});
@@ -1280,7 +1280,7 @@ if(isGV){
   $('#accout').innerHTML=made.length?`<div class="gradebox"><p style="margin:0 0 6px"><b>Đã tạo ${made.length} tài khoản</b>, gửi email cho ${mailed} bạn.${errs.length?' '+errs.length+' bạn chưa gửi được: '+errs.map(x=>esc(x.ten)+' ('+esc(x.err)+')').join(', ')+'.':''}${made.length-mailed-errs.length>0?' '+(made.length-mailed-errs.length)+' bạn không có email, cô phát tay.':''}${quota!=null?' Còn '+quota+' lượt gửi email hôm nay.':''}</p><p class="muted" style="margin:0 0 8px">Mật khẩu chỉ hiện lần này. Cô tải bảng và lưu lại.</p><button class="btn" id="acsv">Tải bảng tài khoản (CSV)</button></div>`:'<p class="muted">Không có tài khoản mới nào được tạo.</p>';
   if(made.length)$('#acsv').addEventListener('click',()=>{const head=['Họ và tên','Mã SV','Tên đăng nhập','Mật khẩu','Email','Đã gửi email'];
    const csv='﻿'+[head,...ACC.map(x=>[x.ten,x.ma,x.login,x.pw,x.email||'',x.mailed?'Có':'Chưa'])].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
-   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`tai-khoan-${cls==='n8'?'nhom8':'nhom7'}.csv`;a.click()})};
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`tai-khoan-${cls==='n8'?'nhom7':'nhom8'}.csv`;a.click()})};
  const site=location.origin+location.pathname;
  $('#amk').addEventListener('click',async()=>{const mas=PL.filter(x=>!x.acc).map(x=>x.ma);if(!mas.length){$('#sfb').textContent='Bạn nào cũng đã có tài khoản.';return}
   const ne=PL.filter(x=>!x.acc&&x.email).length;if(!confirm(`Tạo tài khoản cho ${mas.length} bạn và gửi email cho ${ne} bạn có email?`))return;
@@ -1310,7 +1310,7 @@ if(isGV){
     if(!ma||!ten||!/^[A-Za-z0-9]+$/.test(ma)||g===-2){err.push(`Dòng ${hi+i+2}: ${!ten?'thiếu họ tên':!ma?'thiếu mã SV':g===-2?'nhóm "'+r[cG]+'" không hợp lệ':'mã SV chỉ gồm chữ và số'}`);return}
     list.push({g:g>=0?g:'',ma,ten,tr:cR>=0&&String(r[cR]).trim()!=='',email:cE>=0?String(r[cE]).trim():'',sdt:cP>=0?String(r[cP]).trim():'',lop:cLop>=0?String(r[cLop]).trim():'',hl:cH>=0?String(r[cH]).trim():'',tn:cH>=0?String(r[cT]).trim():'',tenlop:cTL>=0?String(r[cTL]).trim():'',ns:cNS>=0?String(r[cNS]).trim():''})});
    pending=list;const ng=list.filter(x=>x.g==='').length,ne=list.filter(x=>x.email).length;
-   pv.innerHTML=`<p style="margin-top:12px">Đọc được <b>${list.length}</b> sinh viên của ${cls==='n8'?'Lớp Nhóm 8':'Lớp Nhóm 7'}: ${ne} bạn có email${ng?', '+ng+' bạn chưa có nhóm (giữ nhóm cũ nếu đã có)':''}.</p>${err.length?`<p class="fb">${err.slice(0,8).map(esc).join('<br>')}${err.length>8?'<br>…':''}</p>`:''}${list.length?'<button class="btn" id="rsave">Lưu danh sách (thay danh sách cũ của lớp này)</button> <span class="fb" id="rfb"></span>':''}`;
+   pv.innerHTML=`<p style="margin-top:12px">Đọc được <b>${list.length}</b> sinh viên của ${cls==='n8'?'Lớp Nhóm 7':'Lớp Nhóm 8'}: ${ne} bạn có email${ng?', '+ng+' bạn chưa có nhóm (giữ nhóm cũ nếu đã có)':''}.</p>${err.length?`<p class="fb">${err.slice(0,8).map(esc).join('<br>')}${err.length>8?'<br>…':''}</p>`:''}${list.length?'<button class="btn" id="rsave">Lưu danh sách (thay danh sách cũ của lớp này)</button> <span class="fb" id="rfb"></span>':''}`;
    if(list.length)$('#rsave').addEventListener('click',async()=>{$('#rfb').textContent='Đang lưu…';try{const r=await call('roster',{cls,list:pending});if(!r.ok)throw 0;await Promise.all([loadAtt(),loadPL()]);$('#rfb').textContent=`Đã lưu ${r.n} sinh viên.`;
     const me2=await call('me',{cls});if(me2.ok){me2.league.forEach((x,i)=>lg[i]=x);me2.summary.forEach((x,i)=>sm[i]=x);rlg();window.__rgv&&window.__rgv()}}catch(x){$('#rfb').textContent='Chưa lưu được, cô thử lại nhé.'}});
   }catch(x){pv.innerHTML=`<p class="fb">Không đọc được file. ${esc(x&&x.message||'')}</p>`}e.target.value=''});
