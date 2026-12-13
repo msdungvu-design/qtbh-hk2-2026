@@ -293,6 +293,10 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 .cn-id,.cn-g{box-shadow:inset 5px 0 0 var(--zc,transparent)}
 :root[data-class=n7] #ca-nhan{--acc:var(--red);--acct:var(--red);--on:#fff}
 .docs .refs,.docs li,.docs p{font-size:14.5px}
+.dstack{display:grid;gap:20px;align-content:start}
+#tai-lieu .grid2.docs{align-items:start}
+#tai-lieu .docs ol.refs{columns:2;column-gap:32px}#tai-lieu .docs ol.refs li{break-inside:avoid}
+@media(max-width:800px){#tai-lieu .docs ol.refs{columns:1}}
 @media(max-width:600px){.cn-mem{columns:1}}
 </style>
 <script src="config.js"></script>
@@ -618,50 +622,46 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
  <h2>Tài liệu</h2>
  <div class="grid2 docs" style="margin-top:16px">
   <div class="card"><h3>Giáo trình</h3><ul class="refs dl">
-   <li><span class="k">Chương 1</span><a href="files/OpenStax-Marketing-Ch15-Ban-hang-ca-nhan.pdf"><b>Principles of Marketing, Chương 15: Personal Selling and Sales Promotion</b></a> <i>(OpenStax, 2023, giấy phép CC BY-NC-SA 4.0; tiếng Anh, 37 trang, PDF 2 MB)</i><br><span class="muted">Bán hàng cá nhân, phân loại nhân viên bán hàng, các bước của quy trình bán hàng.</span></li>
-   <li><span class="k">Chương 1</span><a href="files/Power-of-Selling-Ch9-13-Tiep-can-den-cham-soc-sau-ban.pdf"><b>The Power of Selling, Chương 9–13: The Approach; The Presentation; Handling Objections; Closing the Sale; Follow-Up</b></a> <i>(Kimberly Richmond, Saylor Academy, giấy phép CC BY-NC-SA 3.0; tiếng Anh, 207 trang, PDF 3 MB)</i><br><span class="muted">Tiếp cận, trình bày, xử lý phản đối, kết thúc bán, chăm sóc sau bán.</span></li>
-   <li><span class="k">Chương 2</span><a href="files/OpenStax-Management-Ch17-Hoach-dinh-kiem-soat.pdf"><b>Principles of Management, Chương 17: Organizational Planning and Controlling</b></a> <i>(OpenStax, giấy phép CC BY-NC-SA 4.0; tiếng Anh, 45 trang, PDF 5 MB)</i><br><span class="muted">Hoạch định và kiểm soát, dùng cho lập kế hoạch bán hàng (2.1.1) và kiểm soát bán hàng (2.1.3).</span></li>
-   <li><span class="k">Chương 2</span><a href="files/OpenStax-Management-Ch13-14-Lanh-dao-dong-luc.pdf"><b>Principles of Management, Chương 13–14: Leadership; Work Motivation for Performance</b></a> <i>(OpenStax, giấy phép CC BY-NC-SA 4.0; tiếng Anh, 83 trang, PDF 7 MB)</i><br><span class="muted">Lãnh đạo và tạo động lực, dùng cho 2.2.6 tạo động lực cho nhân viên bán hàng.</span></li>
-   <li><span class="k">Chương 2</span><a href="files/Sales-Leadership-Management-Motwani-2023.pdf"><b>Sales Leadership Management</b></a> <i>(Dhaval Motwani, Fanshawe College Pressbooks, 2023, giấy phép CC BY-NC-SA 4.0; tiếng Anh, bản chữ không kèm hình, PDF 1,4 MB)</i><br><span class="muted">Tuyển dụng, đào tạo, tạo động lực, ngân sách và dự báo bán hàng, đối tác kênh.</span></li>
-   <li><span class="k">Chương 3</span><a href="files/OpenStax-Marketing-Ch17-18-Phan-phoi-ban-le.pdf"><b>Principles of Marketing, Chương 17–18: Distribution; Retailing and Wholesaling</b></a> <i>(OpenStax, 2023, giấy phép CC BY-NC-SA 4.0; tiếng Anh, 79 trang, PDF 8 MB)</i><br><span class="muted">Kênh marketing, các loại kênh, quản trị kênh, logistics, bán lẻ và bán buôn.</span></li>
+   <li><span class="k">Chính</span><b>Bài giảng Quản trị bán hàng và phân phối sản phẩm</b> <i>(Trần Thị Thập, Lê Thị Bích Ngọc, Học viện Công nghệ Bưu chính Viễn thông, 12/2025)</i><br><span class="muted">Chương 1 tổng quan, Chương 2 quản trị bán hàng, Chương 3 phân phối sản phẩm.</span></li>
+   <li><span class="k">Chương 1</span><a href="files/OpenStax-Marketing-Ch15-Ban-hang-ca-nhan.pdf"><b>Principles of Marketing, Chương 15: Personal Selling and Sales Promotion</b></a> <i>(OpenStax, 2023, CC BY-NC-SA 4.0; tiếng Anh, 37 trang, PDF 2 MB)</i><br><span class="muted">Bán hàng cá nhân, phân loại nhân viên bán hàng, quy trình bán hàng.</span></li>
+   <li><span class="k">Chương 1</span><a href="files/Power-of-Selling-Ch9-13-Tiep-can-den-cham-soc-sau-ban.pdf"><b>The Power of Selling, Chương 9–13: The Approach; The Presentation; Handling Objections; Closing the Sale; Follow-Up</b></a> <i>(Kimberly Richmond, Saylor Academy, CC BY-NC-SA 3.0; tiếng Anh, 207 trang, PDF 3 MB)</i><br><span class="muted">Tiếp cận, trình bày, xử lý phản đối, kết thúc bán, chăm sóc sau bán.</span></li>
+   <li><span class="k">Chương 2</span><a href="files/OpenStax-Management-Ch17-Hoach-dinh-kiem-soat.pdf"><b>Principles of Management, Chương 17: Organizational Planning and Controlling</b></a> <i>(OpenStax, CC BY-NC-SA 4.0; tiếng Anh, 45 trang, PDF 5 MB)</i><br><span class="muted">Hoạch định và kiểm soát.</span></li>
+   <li><span class="k">Chương 2</span><a href="files/OpenStax-Management-Ch13-14-Lanh-dao-dong-luc.pdf"><b>Principles of Management, Chương 13–14: Leadership; Work Motivation for Performance</b></a> <i>(OpenStax, CC BY-NC-SA 4.0; tiếng Anh, 83 trang, PDF 7 MB)</i><br><span class="muted">Lãnh đạo và tạo động lực.</span></li>
+   <li><span class="k">Chương 2</span><a href="files/Sales-Leadership-Management-Motwani-2023.pdf"><b>Sales Leadership Management</b></a> <i>(Dhaval Motwani, Fanshawe College Pressbooks, 2023, CC BY-NC-SA 4.0; tiếng Anh, PDF 1,4 MB)</i><br><span class="muted">Tuyển dụng, đào tạo, tạo động lực, ngân sách và dự báo bán hàng.</span></li>
+   <li><span class="k">Chương 3</span><a href="files/OpenStax-Marketing-Ch17-18-Phan-phoi-ban-le.pdf"><b>Principles of Marketing, Chương 17–18: Distribution; Retailing and Wholesaling</b></a> <i>(OpenStax, 2023, CC BY-NC-SA 4.0; tiếng Anh, 79 trang, PDF 8 MB)</i><br><span class="muted">Kênh marketing, quản trị kênh, logistics, bán lẻ và bán buôn.</span></li>
   </ul></div>
-  <div class="card"><h3>Bài báo, báo cáo</h3><ul class="refs dl">
-   <li><span class="k">Chương 3</span><a href="https://js.vnu.edu.vn/EAB/article/download/359/341"><b>Nghiên cứu quan hệ phối hợp giữa nhà phân phối và nhà cung cấp nhằm tăng hiệu quả kinh tế</b></a> <i>(Phạm Văn Kiệm, Tạp chí Khoa học ĐHQGHN: Kinh tế và Kinh doanh, tập 30, số 3, 2014; PDF tiếng Việt)</i><br><span class="muted">Hợp với 1.3.3 hành vi trong kênh và 1.3.4 quản trị kênh.</span></li>
-   <li><span class="k">Chương 3</span><a href="https://vjol.info.vn/DHM-KTQTKD/vi/article/download/57227/47688/161679"><b>Xu hướng phát triển kênh phân phối của các doanh nghiệp bán lẻ Việt Nam trong thời kỳ hội nhập kinh tế toàn cầu</b></a> <i>(Trần Tuấn Anh, Tạp chí Khoa học Đại học Mở TP.HCM, số 6(1), 2011; PDF tiếng Việt)</i></li>
-   <li><span class="k">Số liệu</span><a href="https://daibieunhandan.vn/90-nguoi-tieu-dung-viet-mua-sam-truc-tuyen-10418563.html"><b>90% người tiêu dùng Việt mua sắm trực tuyến</b></a> <i>(Báo Đại biểu Nhân dân, 29/5/2026; tóm tắt báo cáo EBI 2026 của VECOM)</i><br><span class="muted">Quy mô TMĐT năm 2025 khoảng 38,5 tỷ USD, 96% đặt hàng bằng điện thoại. Dùng cho mục bán hàng qua nền tảng số.</span></li>
-   <li><span class="k">Số liệu</span><a href="https://drive.google.com/file/d/1gxbKNYlgW5GOu6M_ED68PgjKtGbi8JBS/view"><b>Báo cáo Chỉ số Thương mại điện tử Việt Nam EBI 2024</b></a> <i>(Hiệp hội Thương mại điện tử Việt Nam VECOM, 2024; PDF tiếng Việt trên Google Drive)</i><br><span class="muted">Bản EBI 2026 chưa có file công khai.</span></li>
-   <li><span class="k">Số liệu</span><a href="https://trungtamwto.vn/download/20978/bctmdt2020-8-pdf.pdf"><b>Sách trắng Thương mại điện tử Việt Nam 2020</b></a> <i>(Bộ Công Thương, 2020; PDF tiếng Việt)</i></li>
-   <li><span class="k">Chương 2</span><a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/reports/sales/salesforce-state-of-sales-report-2026.pdf"><b>State of Sales, 7th Edition</b></a> <i>(Salesforce, 2026; tiếng Anh, 37 trang, PDF)</i><br><span class="muted">Khảo sát 4.050 người làm bán hàng ở 22 nước về AI và dữ liệu trong bán hàng, minh hoạ cho xu hướng quản trị bán hàng (1.2.3).</span></li>
-  </ul></div>
-  <div class="card"><h3>Văn bản pháp luật</h3><ul class="refs dl">
-   <li><span class="k">Chương 1</span><a href="files/Luat-Thuong-mai-Dieu-3-trich-VBHN-113-2025.pdf"><b>Luật Thương mại, trích Điều 3: Giải thích từ ngữ</b></a> <i>(Luật số 36/2005/QH11, trích theo Văn bản hợp nhất số 113/VBHN-VPQH năm 2025 của Văn phòng Quốc hội; PDF 2 trang)</i><br><span class="muted">Khái niệm mua bán hàng hoá tại khoản 8, dùng cho mục 1.1.1.</span></li>
-   <li><span class="k">Chương 1</span><a href="files/Luat-Thuong-mai-VBHN-113-VBHN-VPQH-2025.pdf"><b>Luật Thương mại, toàn văn hợp nhất</b></a> <i>(Văn bản hợp nhất số 113/VBHN-VPQH năm 2025, Văn phòng Quốc hội; bản có xác thực, 82 trang, PDF 1,2 MB)</i></li>
-  </ul></div>
+  <div class="dstack">
+   <div class="card"><h3>Văn bản pháp luật</h3><ul class="refs dl">
+    <li><span class="k">Chương 1</span><a href="files/Luat-Thuong-mai-Dieu-3-trich-VBHN-113-2025.pdf"><b>Luật Thương mại, trích Điều 3: Giải thích từ ngữ</b></a> <i>(Luật số 36/2005/QH11, theo Văn bản hợp nhất số 113/VBHN-VPQH năm 2025; PDF 2 trang)</i></li>
+    <li><span class="k">Chương 1</span><a href="files/Luat-Thuong-mai-VBHN-113-VBHN-VPQH-2025.pdf"><b>Luật Thương mại, toàn văn hợp nhất</b></a> <i>(Văn bản hợp nhất số 113/VBHN-VPQH năm 2025, Văn phòng Quốc hội; 82 trang, PDF 1,2 MB)</i></li>
+   </ul></div>
+   <div class="card"><h3>Báo chí</h3><ul class="refs dl">
+    <li><span class="k">Chương 3</span><a href="https://js.vnu.edu.vn/EAB/article/download/359/341"><b>Nghiên cứu quan hệ phối hợp giữa nhà phân phối và nhà cung cấp nhằm tăng hiệu quả kinh tế</b></a> <i>(Phạm Văn Kiệm, Tạp chí Khoa học ĐHQGHN: Kinh tế và Kinh doanh, tập 30, số 3, 2014; PDF)</i></li>
+    <li><span class="k">Chương 3</span><a href="https://vjol.info.vn/DHM-KTQTKD/vi/article/download/57227/47688/161679"><b>Xu hướng phát triển kênh phân phối của các doanh nghiệp bán lẻ Việt Nam trong thời kỳ hội nhập kinh tế toàn cầu</b></a> <i>(Trần Tuấn Anh, Tạp chí Khoa học Đại học Mở TP.HCM, số 6(1), 2011; PDF)</i></li>
+    <li><span class="k">Chương 1</span><a href="https://daibieunhandan.vn/90-nguoi-tieu-dung-viet-mua-sam-truc-tuyen-10418563.html"><b>90% người tiêu dùng Việt mua sắm trực tuyến</b></a> <i>(Báo Đại biểu Nhân dân, 29/5/2026)</i></li>
+   </ul></div>
+   <div class="card"><h3>Tài liệu khác</h3><ul class="refs dl">
+    <li><span class="k">Số liệu</span><a href="https://drive.google.com/file/d/1gxbKNYlgW5GOu6M_ED68PgjKtGbi8JBS/view"><b>Báo cáo Chỉ số Thương mại điện tử Việt Nam EBI 2024</b></a> <i>(Hiệp hội Thương mại điện tử Việt Nam, 2024; PDF)</i></li>
+    <li><span class="k">Số liệu</span><a href="https://trungtamwto.vn/download/20978/bctmdt2020-8-pdf.pdf"><b>Sách trắng Thương mại điện tử Việt Nam 2020</b></a> <i>(Bộ Công Thương, 2020; PDF)</i></li>
+    <li><span class="k">Chương 2</span><a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/reports/sales/salesforce-state-of-sales-report-2026.pdf"><b>State of Sales, 7th Edition</b></a> <i>(Salesforce, 2026; tiếng Anh, 37 trang, PDF)</i></li>
+   </ul></div>
+  </div>
  </div>
  <div class="card docs" style="margin-top:20px">
-  <h3>Tài liệu theo đề cương, chưa có bản điện tử</h3>
-  <p class="muted">Mục 7, đề cương chi tiết học phần BSA1354.</p>
+  <h3>Tìm đọc thêm</h3>
   <ol class="refs">
-    <li><span class="k">Chính</span><b>Bài giảng Quản trị bán hàng và phân phối sản phẩm</b> <i>(Trần Thị Thập, Học viện Công nghệ BCVT, 2019; lớp dùng bản cập nhật 12/2025 của Trần Thị Thập, Lê Thị Bích Ngọc, cô phát cho lớp)</i></li>
-    <li><span class="k">Chính</span><b>Giáo trình Quản trị bán hàng</b> <i>(Vũ Minh Đức, Vũ Huy Thông, NXB Đại học Kinh tế Quốc dân, 2018)</i></li>
-    <li><span class="k">Tham khảo</span><b>Sales and Distribution Management: Text and Cases</b> <i>(Krishna K. Havaldar, Vasant M. Cavale, Tata McGraw-Hill Education, 2017)</i></li>
-    <li><span class="k">Tham khảo</span><b>Giáo trình Quản trị bán hàng</b> <i>(Trần Thị Thập, Học viện Công nghệ BCVT, 2018)</i></li>
-    <li><span class="k">Tham khảo</span><b>Quản trị bán hàng</b> <i>(Bùi Văn Danh, Nguyễn Văn Dung, Lê Quang Khôi, NXB Phương Đông, 2012)</i></li>
-    <li><span class="k">Tham khảo</span><b>Giáo trình Hành vi người tiêu dùng</b> <i>(Vũ Huy Thông, NXB Đại học Kinh tế Quốc dân, 2014)</i></li>
-    <li><span class="k">Tham khảo</span><b>Quản trị kênh phân phối</b> <i>(Trương Đình Chiến, NXB Đại học Kinh tế Quốc dân, 2012)</i></li>
-    <li><span class="k">Tham khảo</span><b>Quản trị nhân viên bán hàng</b> <i>(Lê Quân, Mai Thanh Lan, NXB Đại học Quốc gia Hà Nội, 2014)</i></li>
-    <li><span class="k">Tham khảo</span><b>Kỹ năng và Quản trị bán hàng</b> <i>(Lê Đăng Lăng, NXB Thống Kê, 2009)</i></li>
-    <li><span class="k">Tham khảo</span><b>Mô hình phân phối và bán lẻ: giải pháp nào cho doanh nghiệp Việt Nam</b> <i>(Đào Xuân Khương, Công ty sách Thái Hà, 2016)</i></li>
-    <li><span class="k">Tham khảo</span><b>Sales Management</b> <i>(Robert J. Calvin, McGraw-Hill, 2000)</i></li>
-    <li><span class="k">Tham khảo</span><b>The Sales Advantage: How to Get It, Keep It, and Sell More Than Ever</b> <i>(Dale Carnegie, Free Press, 2003)</i></li>
+    <li><b>Giáo trình Quản trị bán hàng</b> <i>(Vũ Minh Đức, Vũ Huy Thông, NXB Đại học Kinh tế Quốc dân, 2018)</i></li>
+    <li><b>Sales and Distribution Management: Text and Cases</b> <i>(Krishna K. Havaldar, Vasant M. Cavale, Tata McGraw-Hill Education, 2017)</i></li>
+    <li><b>Giáo trình Quản trị bán hàng</b> <i>(Trần Thị Thập, Học viện Công nghệ Bưu chính Viễn thông, 2018)</i></li>
+    <li><b>Quản trị bán hàng</b> <i>(Bùi Văn Danh, Nguyễn Văn Dung, Lê Quang Khôi, NXB Phương Đông, 2012)</i></li>
+    <li><b>Giáo trình Hành vi người tiêu dùng</b> <i>(Vũ Huy Thông, NXB Đại học Kinh tế Quốc dân, 2014)</i></li>
+    <li><b>Quản trị kênh phân phối</b> <i>(Trương Đình Chiến, NXB Đại học Kinh tế Quốc dân, 2012)</i></li>
+    <li><b>Quản trị nhân viên bán hàng</b> <i>(Lê Quân, Mai Thanh Lan, NXB Đại học Quốc gia Hà Nội, 2014)</i></li>
+    <li><b>Kỹ năng và Quản trị bán hàng</b> <i>(Lê Đăng Lăng, NXB Thống Kê, 2009)</i></li>
+    <li><b>Mô hình phân phối và bán lẻ: giải pháp nào cho doanh nghiệp Việt Nam</b> <i>(Đào Xuân Khương, Công ty sách Thái Hà, 2016)</i></li>
+    <li><b>Sales Management</b> <i>(Robert J. Calvin, McGraw-Hill, 2000)</i></li>
+    <li><b>The Sales Advantage: How to Get It, Keep It, and Sell More Than Ever</b> <i>(Dale Carnegie, Free Press, 2003)</i></li>
   </ol>
-  <h3 style="margin-top:18px">Sách bài giảng Chương 1 trích dẫn</h3>
-  <ul class="refs">
-    <li><span class="k">Sách</span><b>Selling and Sales Management</b> <i>(David Jobber, Geoffrey Lancaster, Kenneth Le Meunier-FitzHugh, Pearson, 2024)</i></li>
-    <li><span class="k">Sách</span><b>Sales Management: Analysis and Decision Making</b> <i>(Thomas N. Ingram và cộng sự, Routledge, 10th ed., 2020)</i></li>
-    <li><span class="k">Sách</span><b>The Challenger Sale</b> <i>(Matthew Dixon, Brent Adamson, Penguin, 2022)</i></li>
-    <li><span class="k">Sách</span><b>Quản trị bán hàng hiện đại</b> <i>(Lưu Đan Thọ, Nguyễn Vũ Quân, NXB Tài chính, 2016)</i></li>
-  </ul>
  </div>
 </section>
 </main>
