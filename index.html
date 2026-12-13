@@ -291,6 +291,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 .cn-st a{display:block;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--zc) 10%,var(--paper));text-decoration:none;color:inherit}
 .cn-st span{display:block;font-size:13px;color:var(--mute)}.cn-st b{font-size:18px}
 .en{font-style:italic;font-weight:400;color:var(--mute);font-size:.92em}.tag .en{color:inherit;opacity:.8}
+#pwd{border:1px solid var(--line);border-radius:16px;padding:22px;max-width:360px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}#pwd::backdrop{background:rgba(20,20,30,.45)}#pwd label{display:block;margin:10px 0}#pwd input{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit}
 .lgc .lgbig{font:600 44px/1.1 'Lora',serif;margin:6px 0 10px;color:var(--acct,inherit)}.lgc .lgbig span{font-size:16px;margin-left:6px;color:var(--mute)}.lgc .cn-top{margin-bottom:4px}
 .docs .refs,.docs li,.docs p{font-size:14.5px}
 .dstack{display:grid;gap:20px;align-content:start}
@@ -324,10 +325,18 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
   <button class="c8" data-c="n8"><b>Lớp Nhóm 8</b><span>12 nhóm theo 12 cung hoàng đạo</span></button>
  </div>
 </div></div>
+<dialog id="pwd" aria-labelledby="pwdh"><form id="pwf" class="fm" method="dialog">
+ <h3 id="pwdh">Đổi mật khẩu</h3>
+ <label>Mật khẩu hiện tại<input type="password" id="pw0" autocomplete="current-password" required></label>
+ <label>Mật khẩu mới (ít nhất 6 ký tự)<input type="password" id="pw1" autocomplete="new-password" minlength="6" maxlength="40" required></label>
+ <label>Nhập lại mật khẩu mới<input type="password" id="pw2" autocomplete="new-password" minlength="6" maxlength="40" required></label>
+ <p class="fb" id="pwfb" role="status"></p>
+ <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="pwx">Đóng</button><button class="btn" id="pws">Lưu mật khẩu</button></div>
+</form></dialog>
 <header>
  <div class="wrap top">
   <div>
-   <div class="course clsw"><span>BSA1354 · Quản trị bán hàng và phân phối sản phẩm · <span id="clsname">Lớp Nhóm 7</span></span><button id="chg">Đổi lớp</button><span class="who"><span id="who"></span><button id="out">Đăng xuất</button><span class="muted" id="sync" role="status" style="font-size:13px"></span></span></div>
+   <div class="course clsw"><span>BSA1354 · Quản trị bán hàng và phân phối sản phẩm · <span id="clsname">Lớp Nhóm 7</span></span><button id="chg">Đổi lớp</button><span class="who"><span id="who"></span><button id="pwb" hidden>Đổi mật khẩu</button><button id="out">Đăng xuất</button><span class="muted" id="sync" role="status" style="font-size:13px"></span></span></div>
    <h1 class="ttl"><span class="lg"><img src="logo-ptit.png" alt="Logo PTIT"></span>Sales Lab</h1>
   </div>
  <div class="hc" id="hc" aria-hidden="true"></div>
@@ -677,6 +686,13 @@ $('#lf').addEventListener('submit',async e=>{e.preventDefault();const fb=$('#lfb
  try{localStorage.setItem('sl-auth',JSON.stringify({t:r.t,role:r.role,cls:r.cls,g:r.g}))}catch(x){}location.reload();});
 const logout=()=>{try{localStorage.removeItem('sl-auth')}catch(x){}location.reload()};
 $('#out').addEventListener('click',logout);
+{const d=$('#pwd');$('#pwb').addEventListener('click',()=>{$('#pwf').reset();$('#pwfb').textContent='';d.showModal?d.showModal():d.setAttribute('open','')});
+ $('#pwx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));
+ $('#pwf').addEventListener('submit',async e=>{e.preventDefault();const o=$('#pw0').value,n=$('#pw1').value;
+  if(n!==$('#pw2').value){$('#pwfb').textContent='Hai lần nhập mật khẩu mới chưa khớp.';return}
+  $('#pws').disabled=true;$('#pwfb').textContent='Đang lưu…';
+  try{const r=await call('chpw',{old:o,pw:n});$('#pwfb').textContent=r.ok?'Đã đổi mật khẩu. Lần sau em đăng nhập bằng mật khẩu mới.':(r.err||'Chưa đổi được, em thử lại nhé.')}catch(x){$('#pwfb').textContent='Chưa đổi được, em thử lại nhé.'}
+  $('#pws').disabled=false});}
 const sky=()=>{const W=innerWidth,H=innerHeight,sv=$('#lsky');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const C=[[[0,.2],[.2,.25],[.35,.22],[.5,.32],[.52,.62],[.8,.66],[.78,.35],[.5,.32]],[[0,.3],[.25,.7],[.5,.35],[.75,.75],[1,.3]],[[.3,0],[.7,.05],[.42,.45],[.5,.47],[.58,.5],[.25,1],[.75,.95],[.58,.5]],[[.5,0],[.5,.35],[0,.3],[.5,.35],[1,.4],[.5,.35],[.5,1]],[[0,.1],[.2,0],[.35,.15],[.3,.35],[.5,.5],[.75,.55],[1,.45],[.9,.75],[.6,.8],[.5,.5]],[[0,.5],[.3,.3],[.6,.45],[.75,.15],[1,.05]],[[.1,0],[.1,.5],[.15,1],[.1,.5],[.6,.45],[.65,.05],[.6,.45],[.7,1]]];
  const r=Math.random,used=[];let out='';
@@ -742,6 +758,7 @@ $('#chg').addEventListener('click',()=>{pick.hidden=false});
 pick.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){try{localStorage.setItem('sl-class',b.dataset.c)}catch(x){}location.reload();return}if(e.target===pick&&hasCls)pick.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hasCls)pick.hidden=true});
 
+if(!isGV)$('#pwb').hidden=false;
 const tabs=['thu-vien','hoi-bai','thuc-hanh','league','on-tap','tai-lieu'].concat(isGV?['gv']:[]);if(isGV)$('#gvnav').hidden=false;
 const show=()=>{const h=location.hash.slice(1);const t=tabs.includes(h)?h:tabs[0];
  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===t));
