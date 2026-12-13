@@ -759,7 +759,8 @@ let me=null;try{me=await call('me',{cls})}catch(e){}
 if(me&&me.auth){try{localStorage.removeItem('sl-auth')}catch(x){}auth=null;askLogin();$('#lfb').textContent='Phiên đăng nhập đã hết hạn, em đăng nhập lại nhé.';return}
 if(!me||!me.ok){$('#boot').innerHTML='<p>Không tải được dữ liệu lớp. Em kiểm tra mạng rồi <button id="rt">thử lại</button>.</p>';$('#rt').addEventListener('click',()=>location.reload());return}
 $('#boot').hidden=true;document.body.classList.remove('locked');
-const remote=me.state||{};if(!isGV)myG=typeof me.g==='number'?me.g:-1;const ME=me.me||{};
+const remote=me.state||{};if(!isGV)myG=me.me&&typeof me.g==='number'?me.g:-1;const ME=me.me||{};
+if(!isGV&&!me.me){const b=document.createElement('div');b.setAttribute('role','alert');b.style.cssText='background:#fde2e2;color:#7a1010;padding:10px 16px;text-align:center;font-weight:600';b.textContent='Máy chủ Sales Lab chưa được cập nhật bản mới. Em báo cô nhé.';document.body.prepend(b)}
 const sync=$('#sync');let pend={},tmr={};
 const LAB={'sl-ben':['Trạm 2: câu lợi ích',v=>Object.values(v).filter(x=>String(x).trim()).length+' câu'],'sl-nv':['Trạm 3: phân loại nhân viên bán hàng',()=>'Hoàn thành'],'sl-grp':['Xác nhận nhóm',v=>v.name+' · '+v.mem.length+' thành viên']};
 const evq={};const push=async k=>{const v=remote[k],L=LAB[k],E=evq[k];sync.textContent='Đang lưu…';
