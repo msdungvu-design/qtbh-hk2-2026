@@ -1040,7 +1040,7 @@ const lg=me.league,sm=me.summary;
  const own=g=>g===myG?' hc-own':'';
  const draw=i=>{hc.innerHTML=cls==='n7'?`<div class="hc-box${own(i)}">${ring(i)}<div class="hc-ico" style="--zc:${ZC[i]}">${icon(i,'')}</div></div><div class="hc-n">Nhóm ${i+1} · ${zd[i]}</div>`:`<div class="hc-box${own(i)}">${n8(i)}</div><div class="hc-n">${zd[i]}</div>`};
  let cur=myG>=0?myG:Math.floor(Math.random()*12);draw(cur);
- if(!RM)setInterval(()=>{if(document.hidden)return;cur=(cur+1)%12;draw(cur)},cls==='n7'?3200:4200);}
+ if(!RM&&(isGV||myG<0))setInterval(()=>{if(document.hidden)return;cur=(cur+1)%12;draw(cur)},cls==='n7'?3200:4200);}
 
 const ago=ms=>{if(!ms)return '';return new Date(ms).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})};
 const rlg=()=>{$('#lg').innerHTML=lg.map((g,i)=>`<tr${i===myG?' class="me"':''} style="--zc:${zc(i)}"><td data-l="Nhóm" class="zg" style="white-space:nowrap">${icon(i,'Biểu tượng nhóm '+(i+1))}Nhóm ${i+1} · ${zd[i]}</td><td data-l="Thành viên">${g.mem?esc(g.mem):'<span class="muted">Chờ cô chia nhóm</span>'}</td><td data-l="Trạm 1">${sm[i].t1?'Đã nộp':'<span class="muted">Chưa nộp</span>'}</td><td data-l="Túi mù đã mở" class="n">${sm[i].bags}</td>`+(isGV?`<td data-l="Xu" class="n"><input class="xu" type="number" min="0" step="5" data-i="${i}" data-k="xu" value="${+g.xu||0}" aria-label="Xu nhóm ${i+1}"></td>`:`<td data-l="Xu" class="n">${+g.xu||0}</td>`)+'</tr>').join('')};
