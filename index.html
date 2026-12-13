@@ -1236,9 +1236,9 @@ if(isGV){
  $('#rfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const pv=$('#rprev');pv.innerHTML='<p class="muted">Đang đọc file…</p>';
   try{await loadX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames.find(n=>nm(n)==='danhsach')||wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
    const hi=rows.findIndex(r=>r.some(c=>nm(c)==='masv'));if(hi<0)throw new Error('Không thấy cột "Mã SV".');
-   const H=rows[hi].map(c=>nm(String(c).replace(/\(.*?\)/g,''))),col=k=>H.findIndex(h=>k.includes(h));const cT=col(['hovaten','hoten','ten']),cM=col(['masv']),cL=col(['lop']),cG=col(['nhom']),cR=col(['nhomtruong']),cE=col(['email','mail','thudientu']),cP=col(['sdt','sodienthoai','dienthoai']);
+   const H=rows[hi].map(c=>nm(String(c).replace(/\(.*?\)/g,''))),col=k=>H.findIndex(h=>k.includes(h));const cH=col(['holot','hodem','ho']),cT=col(['hovaten','hoten','ten']),cM=col(['masv']),cL=col(['lop']),cG=col(['nhom']),cR=col(['nhomtruong']),cE=col(['email','mail','thudientu']),cP=col(['sdt','sodienthoai','dienthoai']);
    if(cT<0)throw new Error('File cần có cột "Họ và tên".');
-   const list=[],err=[];rows.slice(hi+1).forEach((r,i)=>{const ma=String(r[cM]).trim(),ten=String(r[cT]).trim();if(!ma&&!ten)return;if(/^vd/i.test(ma))return;
+   const list=[],err=[];rows.slice(hi+1).forEach((r,i)=>{const ma=String(r[cM]).trim(),ten=((cH>=0?String(r[cH]).trim()+' ':'')+String(r[cT]).trim()).trim();if(!ma&&!ten)return;if(/^vd/i.test(ma))return;
     const c=cL>=0?cOf(r[cL]):cls;if(c&&c!==cls)return;const g=cG>=0?gOf(r[cG]):-1;
     if(!ma||!ten||!/^[A-Za-z0-9]+$/.test(ma)||g===-2){err.push(`Dòng ${hi+i+2}: ${!ten?'thiếu họ tên':!ma?'thiếu mã SV':g===-2?'nhóm "'+r[cG]+'" không hợp lệ':'mã SV chỉ gồm chữ và số'}`);return}
     list.push({g:g>=0?g:'',ma,ten,tr:cR>=0&&String(r[cR]).trim()!=='',email:cE>=0?String(r[cE]).trim():'',sdt:cP>=0?String(r[cP]).trim():''})});
