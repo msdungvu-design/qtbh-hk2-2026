@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--mute);fon
 .wheel{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto}
 .wheel svg{width:100%;height:100%;transition:transform 4s cubic-bezier(.17,.67,.12,1)}
 .wheel.sm{max-width:240px}.bk{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}.bk p{margin:0 0 6px}.bk textarea{width:100%}
-.pubx{display:none!important}#popen h4{margin:14px 0 4px;font-size:15px}.lkn{margin:6px 0 0;font-size:14px;color:var(--mute)}.lockd>*:not(.tag):not(h2):not(h3):not(.lkn){display:none}.lockd .lkn{font-size:16px;color:var(--ink);margin-top:10px}
+.pubx{display:none!important}button.chip{cursor:pointer;font:inherit;color:inherit}#chtabs button.chip.on{color:var(--bg)}.chp[hidden]{display:none}#popen h4{margin:14px 0 4px;font-size:15px}.lkn{margin:6px 0 0;font-size:14px;color:var(--mute)}.lockd>*:not(.tag):not(h2):not(h3):not(.lkn){display:none}.lockd .lkn{font-size:16px;color:var(--ink);margin-top:10px}
 .plan td,.plan th{vertical-align:top}.plan li{margin:0 0 10px}.plan li.now{background:var(--aquat);border-radius:10px;padding:8px 10px}
 .glo dt{font-weight:600;margin-top:12px}.glo dd{margin:2px 0 0}
 .wheel .pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid var(--ink);z-index:2}
@@ -180,7 +180,7 @@ tr.me td{background:var(--aquat)}
 .kenhw{overflow-x:auto}
 .kr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;font-size:15px;padding-block:8px;border-top:1px dashed var(--line)}
 .kr:first-child{border-top:0}
-.kr .lv{color:var(--aquad);white-space:nowrap;font-weight:600}
+.kr .lv{color:var(--aquad);white-space:nowrap;font-weight:600}.kenh.w .kr{grid-template-columns:13.5em minmax(0,1fr)}@media(max-width:600px){.kenh.w .kr{grid-template-columns:minmax(0,1fr);gap:2px}}
 #cst:not(.on){display:none}
 #ds{position:fixed;z-index:0;pointer-events:none;color:#8a5a2b;opacity:.1}
 header{overflow:hidden}.hdrum{position:absolute;right:-60px;top:50%;width:440px;transform:translateY(-50%);color:#1f6f73;opacity:.16;pointer-events:none}.hdrum svg,#ds svg{display:block;width:100%;height:auto}
@@ -355,7 +355,8 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 <!-- CỦA EM -->
 <!-- THƯ VIỆN -->
 <section id="thu-vien">
- <div class="chap"><span class="chip on">Chương 1. Tổng quan về QTBH và PPSP</span><span class="chip off">Chương 2. Quản trị bán hàng (sắp mở)</span><span class="chip off">Chương 3. Quản trị phân phối sản phẩm (sắp mở)</span></div>
+ <div class="chap" id="chtabs"><button class="chip on" data-ch="1">Chương 1. Tổng quan về QTBH và PPSP</button><button class="chip" data-ch="2">Chương 2. Quản trị bán hàng</button><span class="chip off">Chương 3. Quản trị phân phối sản phẩm (sắp mở)</span></div>
+ <div class="chp" data-ch="1">
 
  <div class="route" data-pub="qt">
   <h2>Quy trình bán hàng trực tiếp tại cửa hàng</h2>
@@ -428,6 +429,134 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
   <p class="muted" id="qzs"></p>
   <div id="quiz"></div>
   <div style="margin-top:14px"><span class="fb" id="qzr" role="status"></span> <button class="btn" id="qzn">Làm lượt mới</button></div>
+ </div>
+ </div>
+ <div class="chp" data-ch="2" data-pub="ch2" hidden>
+ <div class="route" data-pub="c2qt">
+  <h2>Quy trình lập kế hoạch bán hàng</h2>
+  <p class="muted">Mục 2.1.1.4, Hình 2.1. Kế hoạch tốt cho biết bán gì, cho ai, bao nhiêu, ai làm, khi nào và tốn bao nhiêu.</p>
+  <div class="steps">
+   <div class="st"><div class="dot">1</div><div><b>Nghiên cứu nhiệm vụ, mục tiêu của doanh nghiệp</b><span>Mục tiêu doanh nghiệp vừa là định hướng, vừa là xuất phát điểm</span></div></div>
+   <div class="st"><div class="dot">2</div><div><b>Phân tích môi trường kinh doanh và năng lực bán hàng</b><span>Năng lực thị trường, doanh số ngành, năng lực bán hàng, dự báo, thị phần</span></div></div>
+   <div class="st"><div class="dot">3</div><div><b>Xác định mục tiêu và chỉ tiêu bán hàng</b><span>Mục tiêu đạt chuẩn SMART; chỉ tiêu kết quả và chỉ tiêu hành vi</span></div></div>
+   <div class="st"><div class="dot">4</div><div><b>Xác định hoạt động và chương trình bán hàng</b><span>Chiến lược bán hàng, việc phải làm, chính sách và yểm trợ bán</span></div></div>
+   <div class="st"><div class="dot">5</div><div><b>Xây dựng ngân sách bán hàng</b><span>Dòng tiền vào là doanh thu, dòng tiền ra là chi phí bán hàng</span></div></div>
+  </div>
+ </div>
+
+ <div class="grid3">
+  <div class="card" data-pub="c211"><span class="tag">2.1.1 Lập kế hoạch bán hàng · <i class="en">Sales planning</i></span><h3>Từ mục tiêu đến ngân sách</h3><ul>
+   <li>Phân loại kế hoạch theo 7 tiêu thức: nội dung nhiệm vụ, cấp độ quản lý, cấp độ sản phẩm, khu vực địa lý, nhóm khách hàng, hình thức bán, thời gian.</li>
+   <li>Mục tiêu bán hàng: doanh thu, sản lượng; thị phần; lợi nhuận; bao phủ thị trường; phát triển khách hàng mới.</li>
+   <li>Chỉ tiêu theo kết quả (doanh số, khối lượng bán, chi phí, lợi nhuận) và theo hành vi (hướng khách hàng, hướng hoạt động); mục đích: kiểm soát, khuyến khích, đánh giá.</li>
+   <li>Chiến lược theo cách tương tác: bán hàng cá nhân, theo nhóm, tư vấn, gia tăng giá trị; theo chu kỳ kinh doanh: xây dựng, duy trì, thu hoạch, loại bỏ.</li>
+   <li>Yểm trợ bán: phương thức và hình thức bán, chính sách giá, xúc tiến (tiêu dùng kéo, thương mại đẩy), quảng cáo, triển lãm, hội thảo bán hàng.</li>
+   <li>Công cụ: phân tích dữ liệu bán hàng; dự báo định tính, định lượng, qua danh sách khách hàng A chắc chắn, B có thể, C tiềm năng.</li>
+  </ul></div>
+  <div class="card" data-pub="c212"><span class="tag">2.1.2 Tổ chức bán hàng · <i class="en">Sales organization</i></span><h3>Ai bán gì, ở đâu, cho ai</h3><ul>
+   <li>Năm mô hình: theo khu vực địa lý, theo sản phẩm, theo khách hàng, theo kênh bán hàng, hỗn hợp.</li>
+   <li>Địa bàn bán hàng: khu vực có khả năng đóng góp doanh số cho doanh nghiệp.</li>
+   <li>Quản lý địa bàn cần nắm: vị trí địa lý, quy mô, số lượng khách hàng, đặc điểm khách hàng, tình hình cạnh tranh.</li>
+   <li>Phân loại khách trên địa bàn theo cường độ mua, mới hay cũ, mục đích mua, đối tượng mua.</li>
+  </ul></div>
+  <div class="card" data-pub="c213"><span class="tag">2.1.3 Kiểm soát bán hàng · <i class="en">Sales control</i></span><h3>Đo, so, điều chỉnh</h3><ul>
+   <li>Hai loại hình: kiểm soát phòng ngừa (quy định, tiêu chuẩn, thủ tục) và kiểm soát hiệu chỉnh.</li>
+   <li>Bốn giai đoạn: xác định tiêu chuẩn, đo lường kết quả, thông báo kết quả, điều chỉnh.</li>
+   <li>Tiêu chuẩn doanh thu: tổng doanh thu, doanh thu hòa vốn, doanh thu trên đơn vị diện tích, trên mỗi nhân viên.</li>
+   <li>Tiêu chuẩn chi phí: chi phí thu hút khách hàng, tỷ suất chi phí trên doanh thu, trên mỗi khách hàng.</li>
+   <li>Tiêu chuẩn khách hàng: thị phần khách hàng, giá trị vòng đời (CLTV), tỷ suất duy trì, tỷ suất tiêu hao.</li>
+   <li>Phương pháp: phân tích dữ liệu thống kê, dấu hiệu báo trước, quan sát trực tiếp và tiếp xúc cá nhân, dự báo.</li>
+  </ul></div>
+ </div>
+
+ <div class="grid3" style="margin-top:20px">
+  <div class="card" data-pub="c221"><span class="tag">2.2.1 Lực lượng bán hàng · <i class="en">Sales force</i></span><h3>Bộ mặt của doanh nghiệp</h3><ul>
+   <li>Những cá nhân hay tổ chức tham gia trực tiếp vào quá trình bán hàng; cầu nối giữa doanh nghiệp và khách hàng.</li>
+   <li>Thuộc biên chế: tại doanh nghiệp (văn phòng, điện thoại, email, mạng xã hội) và tại địa bàn.</li>
+   <li>Độc lập: đại lý bán hàng, cộng tác viên; có thể kết hợp thành mô hình hỗn hợp.</li>
+   <li>Quy mô xác định theo tỷ suất chi phí, theo doanh thu trung bình mỗi nhân viên, theo khối lượng công việc.</li>
+  </ul></div>
+  <div class="card" data-pub="c223"><span class="tag">2.2.2–2.2.3 Phân tích công việc, tuyển dụng · <i class="en">Job analysis, recruitment</i></span><h3>Đúng người cho đúng việc</h3><ul>
+   <li>Sản phẩm của phân tích công việc: bản mô tả công việc và bản tiêu chuẩn công việc.</li>
+   <li>Nhiệm vụ trong bản mô tả: bán hàng, quản lý vận hành, quản lý tài chính, marketing.</li>
+   <li>Tiêu chuẩn công việc: đạo đức, tri thức, thể chất, tâm lý.</li>
+   <li>Tuyển dụng: xác định nhu cầu, tiêu chuẩn tuyển dụng, tuyển mộ, tuyển chọn, hội nhập.</li>
+   <li>Tuyển chọn: nghiên cứu hồ sơ, thi viết, thi trên máy, trắc nghiệm tâm lý, mô phỏng tình huống bán hàng, phỏng vấn.</li>
+  </ul></div>
+  <div class="card" data-pub="c224"><span class="tag">2.2.4 Đào tạo · <i class="en">Sales training</i></span><h3>Học để bán tốt hơn</h3><ul>
+   <li>Nội dung: đào tạo ban đầu (đào tạo hội nhập) và đào tạo, huấn luyện bổ sung.</li>
+   <li>Phương pháp: qua công việc, tại lớp học, bằng vi tính và qua Internet, tự nghiên cứu.</li>
+   <li>Quy trình: xác định nhu cầu, xây dựng kế hoạch, triển khai, kiểm tra và đánh giá kết quả đào tạo.</li>
+  </ul></div>
+  <div class="card" data-pub="c225"><span class="tag">2.2.5 Đánh giá · <i class="en">Performance evaluation</i></span><h3>Năng lực và kết quả</h3><ul>
+   <li>Đánh giá năng lực theo khung năng lực, từ 1 điểm (không có năng lực) đến 5 điểm (xuất sắc).</li>
+   <li>Đánh giá thực hiện công việc bằng KPI dựa trên bản mô tả công việc; thêm doanh số trung bình mỗi cuộc gọi, tỷ suất ký kết, năng suất bán hàng, mô hình bốn yếu tố.</li>
+   <li>Phương pháp: bảng điểm, xếp hạng luân phiên, so sánh cặp, quản trị theo mục tiêu (MBO).</li>
+   <li>Quy trình bắt đầu từ xác định yêu cầu cần đánh giá, gồm tiêu chuẩn hành vi và tiêu chuẩn kết quả.</li>
+  </ul></div>
+  <div class="card" data-pub="c226"><span class="tag">2.2.6 Tạo động lực · <i class="en">Sales motivation</i></span><h3>Tài chính và phi tài chính</h3><ul>
+   <li>Công cụ tài chính: lương cơ bản, thưởng, phụ cấp, phúc lợi, trợ cấp, cổ phần; sáu hình thức trả lương.</li>
+   <li>Công cụ phi tài chính: chương trình công nhận thành tích, các cuộc thi, cơ hội thăng tiến, chia sẻ thông tin.</li>
+   <li>Yêu cầu: mục tiêu rõ ràng, có thời gian, phù hợp chiến lược, đúng lúc (thưởng ngay, phạt ngay), chính xác và công bằng.</li>
+  </ul></div>
+ </div>
+
+ <div class="grid2 block">
+  <div class="card" style="grid-column:1/-1" data-pub="c2sm">
+   <h3>Mục tiêu bán hàng theo SMART</h3>
+   <div class="kenh w">
+    <div class="kr"><span class="lv">S · Specific</span><span>Cụ thể, rõ ràng: tăng bao nhiêu, ở đâu, cho ai</span></div>
+    <div class="kr"><span class="lv">M · Measurable</span><span>Đo lường được: có đơn vị và con số để cuối kỳ biết ngay đạt hay chưa</span></div>
+    <div class="kr"><span class="lv">A · Achievable</span><span>Có thể đạt được: đủ cao để khai thác tiềm năng, không cao đến mức nhân viên bỏ cuộc</span></div>
+    <div class="kr"><span class="lv">R · Realistic</span><span>Thực tế: dựa trên số liệu, sát năng lực và trách nhiệm của nhân viên</span></div>
+    <div class="kr"><span class="lv">T · Timed</span><span>Có hạn mức thời gian: cần bao lâu để đạt mục tiêu</span></div>
+   </div>
+   <p class="muted" style="margin-top:14px">Chưa SMART: “Tăng cường phát triển số lượng khách hàng mới”. SMART: “Tăng thêm 20% số lượng khách hàng mua lần đầu tại Hà Nội, Quảng Ninh, Hải Phòng sau đợt khuyến mãi”.</p>
+  </div>
+  <div class="card" style="grid-column:1/-1" data-pub="c2mh">
+   <h3>Năm mô hình tổ chức lực lượng bán hàng</h3>
+   <div class="kenh w">
+    <div class="kr"><span class="lv">Khu vực địa lý</span><span>Trách nhiệm rõ, giảm chi phí đi lại; hợp khi bán ít loại sản phẩm giống nhau. Hạn chế: một người bán mọi sản phẩm cho mọi khách</span></div>
+    <div class="kr"><span class="lv">Sản phẩm</span><span>Hợp sản phẩm công nghệ cao, cần hiểu sâu. Hạn chế: một khách mua nhiều loại phải gặp nhiều nhân viên, tốn chi phí lương</span></div>
+    <div class="kr"><span class="lv">Khách hàng</span><span>Hiểu rõ nhu cầu từng nhóm khách, khách chỉ cần gặp một người. Hạn chế: khách ở trải rộng thì tốn đi lại, khó so sánh kết quả giữa các nhóm</span></div>
+    <div class="kr"><span class="lv">Kênh bán hàng</span><span>Chuyên sâu theo hành vi mua, chăm sóc khách tập trung. Hạn chế: bộ máy cồng kềnh, dễ xung đột giữa các kênh</span></div>
+    <div class="kr"><span class="lv">Hỗn hợp</span><span>Kết hợp sản phẩm, khu vực, khách hàng khi doanh nghiệp lớn, thị trường đa dạng</span></div>
+   </div>
+  </div>
+  <div class="card" style="grid-column:1/-1" data-pub="c2ql">
+   <h3>Ba cách xác định quy mô lực lượng bán hàng</h3>
+   <div class="kenh w">
+    <div class="kr"><span class="lv">Tỷ suất chi phí</span><span>Doanh thu dự kiến 125 tỷ × 3,2% = 4 tỷ cho lực lượng bán hàng; × 75% = 3 tỷ cho nhân viên bán hàng; : 80 triệu/người ≈ 38 người</span></div>
+    <div class="kr"><span class="lv">Doanh thu bình quân</span><span>Doanh thu dự kiến : doanh thu trung bình mỗi nhân viên. 125 tỷ : 0,185 tỷ ≈ 676 người</span></div>
+    <div class="kr"><span class="lv">Khối lượng công việc</span><span>18.000 cửa hàng × 24 lần + 2.000 siêu thị × 48 lần = 528.000 lần thăm; mỗi người 10 × 6 × 4 × 12 = 2.880 lần; cần ≈ 184 người</span></div>
+   </div>
+   <p class="muted" style="margin-top:14px">Ví dụ theo mục 2.2.1.3, làm tròn lên số người.</p>
+  </div>
+  <div class="card" style="grid-column:1/-1" data-pub="c2tl">
+   <h3>Sáu hình thức trả lương cho nhân viên bán hàng</h3>
+   <div class="kenh w">
+    <div class="kr"><span class="lv">Lương tháng</span><span>Bán theo nhóm, hỗ trợ kỹ thuật, chu trình bán dài, nhân viên học việc</span></div>
+    <div class="kr"><span class="lv">Chỉ có hoa hồng</span><span>Sản phẩm bán nhanh, số lượng lớn; lực lượng bán giàu kinh nghiệm</span></div>
+    <div class="kr"><span class="lv">Lương + hoa hồng</span><span>Cần cả bán hàng, dịch vụ, kỹ thuật; cần tìm khách hàng mới</span></div>
+    <div class="kr"><span class="lv">Lương + thưởng cá nhân</span><span>Như lương tháng, dùng thưởng để tập trung bán một sản phẩm vào một thị trường</span></div>
+    <div class="kr"><span class="lv">Lương + thưởng nhóm</span><span>Thúc đẩy doanh số chung của cả bộ phận hay khu vực</span></div>
+    <div class="kr"><span class="lv">Lương + hoa hồng + thưởng</span><span>Cần cả bán, dịch vụ, kỹ thuật, tìm khách mới; hệ thống phức tạp, khó cân đối</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="block" data-pub="c2gl">
+  <h2>Thuật ngữ Chương 2</h2>
+  <input type="search" id="tq2" placeholder="Tìm thuật ngữ, ví dụ: SMART, KPI, địa bàn" aria-label="Tìm thuật ngữ Chương 2">
+  <div class="terms" id="terms2"></div>
+ </div>
+
+ <div class="block card" data-pub="c2qz">
+  <h2>Trắc nghiệm Chương 2</h2>
+  <p class="muted" id="quiz2s"></p>
+  <div id="quiz2"></div>
+  <div style="margin-top:14px"><span class="fb" id="quiz2r" role="status"></span> <button class="btn" id="quiz2n">Làm lượt mới</button></div>
+ </div>
  </div>
 </section>
 
@@ -515,6 +644,22 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
   <div class="chap" id="nvc" style="margin-top:12px"></div>
   <p class="muted" id="nvn" style="margin:10px 0 0"></p>
   <div id="nv"></div>
+ </div>
+
+ <div class="card" style="margin-top:20px" data-st="t2" data-pub="t2c2">
+  <span class="tag">Trạm 2 · Chương 2 · Mục tiêu SMART</span>
+  <h3>Biến mục tiêu mơ hồ thành mục tiêu SMART</h3>
+  <p class="muted">Cụ thể, đo lường được, có thể đạt được, thực tế, có hạn mức thời gian.</p>
+  <div class="chap" id="smc" style="margin-top:12px"></div>
+  <p class="muted" id="smn" style="margin:10px 0 0"></p>
+  <div class="grid2" id="sm"></div>
+ </div>
+ <div class="card" style="margin-top:20px" data-st="t3" data-pub="t3c2">
+  <span class="tag">Trạm 3 · Chương 2 · Ai là ai</span>
+  <h3>Chỉ tiêu, mô hình tổ chức, trả lương, xúc tiến</h3>
+  <div class="chap" id="nv2c" style="margin-top:12px"></div>
+  <p class="muted" id="nv2n" style="margin:10px 0 0"></p>
+  <div id="nv2"></div>
  </div>
 
  <h3 style="margin-top:36px">Sắp mở theo tiến độ</h3>
@@ -972,19 +1117,62 @@ $('#nv').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;c
  if(v==='')delete nva[k];else nva[k]=+v;e.target.nextElementSibling.textContent=v===''?'':(+v===NVP[pi].q[qi][1]?'Đúng':'Thử lại nhé');nvN();
  if(isGV)return;store.set('sl-nv3',nva,1800,['','']);if(nvOk()===NVN&&!store.get('sl-nv',false))store.set('sl-nv',true)});
 
+
+const QB2=[["Kế hoạch bán hàng là gì?", ["Văn bản tổng hợp dự kiến điều kiện thực hiện và kết quả bán hàng trong một thời gian nhất định", "Danh sách khách hàng cần chăm sóc trong tháng", "Bảng giá bán áp dụng cho đại lý"], 0, "Mục 2.1.1.1."], ["Bước đầu tiên trong quy trình lập kế hoạch bán hàng là?", ["Nghiên cứu nhiệm vụ, mục tiêu của doanh nghiệp", "Xây dựng ngân sách bán hàng", "Xác định chỉ tiêu cho từng nhân viên"], 0, "Hình 2.1: mục tiêu doanh nghiệp vừa là định hướng vừa là xuất phát điểm."], ["Bước cuối cùng trong quy trình lập kế hoạch bán hàng là?", ["Xây dựng ngân sách bán hàng", "Phân tích môi trường kinh doanh", "Xác định hoạt động và chương trình bán hàng"], 0, "Năm bước: mục tiêu DN, môi trường và năng lực, mục tiêu và chỉ tiêu, hoạt động và chương trình, ngân sách."], ["\"Lượng bán cao nhất có thể đạt được của một sản phẩm trên thị trường đối với tất cả các đối thủ\" là?", ["Năng lực thị trường", "Năng lực bán hàng của công ty", "Dự báo bán hàng"], 0, "Năng lực bán hàng của công ty là phần công ty có thể đạt được từ năng lực thị trường."], ["Thị phần tương đối so sánh doanh số của doanh nghiệp với?", ["Doanh số của đối thủ dẫn đầu thị trường hoặc đối thủ cần nghiên cứu", "Tổng doanh số toàn thị trường", "Doanh số kỳ trước của chính doanh nghiệp"], 0, "So với tổng thị trường là thị phần (tuyệt đối)."], ["\"Tăng cường phát triển khách hàng mới\" chưa đạt yêu cầu nào của SMART rõ nhất?", ["Cụ thể và đo lường được", "Thực tế", "Có thể đạt được"], 0, "Bài giảng so sánh với \"Tăng thêm 20% số khách mua lần đầu tại Hà Nội, Quảng Ninh, Hải Phòng sau đợt khuyến mãi\"."], ["Chữ T trong SMART nghĩa là?", ["Có hạn mức thời gian", "Có tính đồng đội", "Có tính mục tiêu"], 0, "T · Timed: cần bao lâu để đạt mục tiêu."], ["Ba mục đích cơ bản của việc đề ra chỉ tiêu bán hàng là?", ["Kiểm soát, khuyến khích, đánh giá", "Tuyển dụng, đào tạo, đãi ngộ", "Dự báo, lập kế hoạch, ngân sách"], 0, "Mục 2.1.1.4.c."], ["\"Mỗi ngày gọi chào hàng 30 cuộc\" là loại chỉ tiêu nào?", ["Chỉ tiêu hành vi hướng hoạt động", "Chỉ tiêu kết quả", "Chỉ tiêu hướng khách hàng"], 0, "Chỉ tiêu hướng hoạt động quy định số hoạt động cần làm: cuộc gọi, trưng bày, hội thảo."], ["Khi giá bán biến động mạnh, nên ưu tiên chỉ tiêu nào hơn doanh số?", ["Khối lượng bán", "Chi phí bán hàng", "Lợi nhuận gộp"], 0, "Chỉ tiêu tính theo số lượng tốt hơn tính bằng tiền khi giá nằm ngoài kiểm soát."], ["Khi chu kỳ mua của khách dài và sản phẩm cần dịch vụ hỗ trợ, chỉ tiêu nào thích hợp hơn?", ["Chỉ tiêu hoạt động", "Chỉ tiêu doanh số tháng", "Chỉ tiêu lợi nhuận từng nhân viên"], 0, "Mục \"Lựa chọn loại chỉ tiêu để áp dụng\"."], ["Chiến lược bán hàng theo nhóm phù hợp khi nào?", ["Sản phẩm cần am hiểu kỹ thuật, đơn hàng lớn, khách là tổ chức", "Sản phẩm giá trị trung bình, bán lẻ", "Doanh nghiệp muốn cắt giảm chi phí bán"], 0, "Nhóm gồm chuyên gia giao tiếp, đàm phán, kỹ thuật, tài chính, phân phối, người điều phối."], ["Ở giai đoạn \"thu hoạch\" của chu kỳ kinh doanh, mục tiêu bán hàng cơ bản là?", ["Cắt giảm chi phí bán, tập trung khách quan trọng lợi nhuận cao", "Phát triển doanh thu, tiếp xúc khách mới", "Cắt hẳn dự trữ và dịch vụ"], 0, "Bảng 2.1: xây dựng, duy trì, thu hoạch, loại bỏ."], ["Tặng mẫu dùng thử cho người tiêu dùng cuối là hình thức?", ["Xúc tiến tiêu dùng (kéo)", "Xúc tiến thương mại (đẩy)", "Quảng cáo thể chế"], 0, "Xúc tiến thương mại nhắm vào trung gian, ví dụ thưởng trưng bày."], ["Thưởng cho cửa hàng bán lẻ trưng bày đẹp nhất là?", ["Xúc tiến thương mại (đẩy)", "Xúc tiến tiêu dùng (kéo)", "Hội thảo bán hàng"], 0, "Gia tăng lợi ích cho trung gian để tăng bao phủ và trưng bày."], ["Khoản nào là chi phí bán hàng biến đổi?", ["Hoa hồng trả cho đại lý theo doanh thu", "Tiền thuê văn phòng", "Khấu hao tài sản cố định"], 0, "Chi phí biến đổi thay đổi theo doanh thu, sản lượng."], ["Phương pháp \"hạn ngạch\" khi xác định ngân sách bán hàng là?", ["Quy định tỷ lệ chi phí tối đa so với doanh thu", "Lấy báo giá từng khoản cần chi", "Tham chiếu ngân sách của đối thủ"], 0, "Lấy báo giá từng khoản là phương pháp khả chi."], ["Dự báo qua danh sách khách hàng chia khách thành ba cấp nào?", ["A chắc chắn, B có thể, C tiềm năng", "A lớn, B vừa, C nhỏ", "A mới, B cũ, C bỏ đi"], 0, "Hình 2.3."], ["Lấy ý kiến nhân viên bán hàng để dự báo thuộc nhóm phương pháp nào?", ["Định tính", "Định lượng", "Hệ số thời vụ"], 0, "Định lượng gồm trung bình giản đơn, bình quân di động, san bằng số mũ, bình phương nhỏ nhất, hệ số thời vụ."], ["Mô hình tổ chức bán hàng theo khu vực địa lý phù hợp nhất khi?", ["Công ty bán một hoặc rất ít loại sản phẩm tương đối giống nhau", "Sản phẩm công nghệ cao cần hiểu sâu", "Các nhóm khách hàng có hành vi mua rất khác nhau"], 0, "Hạn chế: một người bán mọi sản phẩm cho mọi khách nên khó hiểu hết."], ["Hạn chế lớn nhất của tổ chức bán hàng theo sản phẩm là?", ["Một khách mua nhiều loại sản phẩm phải tiếp xúc nhiều nhân viên", "Nhân viên không hiểu sản phẩm", "Khó quy định trách nhiệm, khen thưởng"], 0, "Công ty tốn nhiều chi phí lương và khách thấy không ổn."], ["Bốn giai đoạn của quá trình kiểm soát bán hàng là?", ["Xác định tiêu chuẩn, đo lường, thông báo kết quả, điều chỉnh", "Lập kế hoạch, tổ chức, lãnh đạo, kiểm tra", "Tuyển, đào tạo, đánh giá, đãi ngộ"], 0, "Mục 2.1.3."], ["Ban hành quy định, tiêu chuẩn, thủ tục để định hướng hành vi nhân viên là?", ["Kiểm soát phòng ngừa", "Kiểm soát hiệu chỉnh", "Kiểm soát bằng dự báo"], 0, "Kiểm soát hiệu chỉnh nhằm thay đổi hành vi không mong muốn sau khi đã xảy ra."], ["CLTV là tiêu chuẩn kiểm soát thuộc nhóm nào?", ["Nhóm khách hàng", "Nhóm doanh thu", "Nhóm chi phí"], 0, "Nhóm khách hàng gồm thị phần khách hàng, CLTV, tỷ suất duy trì, tỷ suất tiêu hao."], ["Lực lượng bán hàng KHÔNG thuộc biên chế của doanh nghiệp gồm?", ["Đại lý bán hàng và cộng tác viên", "Lực lượng tại văn phòng và tại địa bàn", "Giám sát và giám đốc bán hàng khu vực"], 0, "Mục 2.2.1.2."], ["Doanh thu dự kiến 125 tỷ, chi cho lực lượng bán hàng 3,2%, 75% cho nhân viên bán hàng, mỗi người 80 triệu/năm. Cần khoảng bao nhiêu nhân viên?", ["38 người", "50 người", "30 người"], 0, "125 × 3,2% = 4 tỷ; 4 × 75% = 3 tỷ; 3 : 0,08 = 37,5 ≈ 38."], ["Sản phẩm của phân tích công việc là?", ["Bản mô tả công việc và bản tiêu chuẩn công việc", "Hợp đồng lao động và bảng lương", "Kế hoạch đào tạo và KPI"], 0, "Mục 2.2.2."], ["Bốn nhóm tiêu chuẩn công việc của nhân viên bán hàng là?", ["Đạo đức, tri thức, thể chất, tâm lý", "Doanh số, lợi nhuận, chi phí, khách hàng", "Bằng cấp, kinh nghiệm, ngoại ngữ, tin học"], 0, "Mục 2.2.2.2."], ["Cho ứng viên đóng vai bán hàng trước hội đồng là phương pháp tuyển chọn nào?", ["Mô phỏng tình huống bán hàng", "Trắc nghiệm tâm lý", "Nghiên cứu hồ sơ"], 0, "Các phương pháp: hồ sơ, thi viết, thi trên máy, trắc nghiệm tâm lý, mô phỏng tình huống, phỏng vấn."], ["Đào tạo ban đầu cho nhân viên bán hàng mới còn gọi là?", ["Đào tạo hội nhập", "Đào tạo bổ sung", "Tự nghiên cứu"], 0, "Mục 2.2.4.1."], ["Đi kèm nhân viên giỏi gặp khách để học việc là phương pháp đào tạo nào?", ["Đào tạo qua công việc", "Đào tạo tại lớp học", "Đào tạo qua Internet"], 0, "Mục 2.2.4.2."], ["Phương pháp đánh giá trong đó quản lý và nhân viên cùng thống nhất mục tiêu là?", ["Quản trị theo mục tiêu (MBO)", "So sánh cặp", "Xếp hạng luân phiên"], 0, "Mục 2.2.5.2."], ["Hình thức \"chỉ có hoa hồng\" phù hợp khi?", ["Sản phẩm bán nhanh, số lượng lớn, lực lượng bán giàu kinh nghiệm", "Bán hàng theo nhóm, chu trình bán dài", "Nhân viên học việc"], 0, "Hạn chế: không an toàn tài chính, không khuyến khích dịch vụ, thông tin phản hồi."], ["Hạn chế của \"lương + thưởng cho nhóm\" là?", ["Nhân viên kém, trung bình vẫn nhận thưởng nên khó khuyến khích cá nhân", "Không có tính an toàn tài chính", "Không xây dựng được tinh thần đồng đội"], 0, "Dùng khi cần thúc đẩy doanh số chung của một bộ phận, khu vực."], ["Tổ chức cuộc thi bán hàng là công cụ tạo động lực nào?", ["Phi tài chính", "Tài chính", "Kiểm soát hiệu chỉnh"], 0, "Phi tài chính: công nhận thành tích, cuộc thi, cơ hội thăng tiến, chia sẻ thông tin."], ["\"Sales quota\" là thuật ngữ chỉ?", ["Chỉ tiêu bán hàng", "Ngân sách bán hàng", "Địa bàn bán hàng"], 0, "Sales budget là ngân sách bán hàng, sales territory là địa bàn bán hàng."], ["\"Job description\" trong quản trị nhân viên bán hàng là?", ["Bản mô tả công việc", "Bản tiêu chuẩn công việc", "Bản đánh giá năng lực"], 0, "Job specification là bản tiêu chuẩn công việc."]];
+const TERMS2=[["Kế hoạch bán hàng", "Văn bản tổng hợp dự kiến các điều kiện thực hiện và kết quả bán hàng của doanh nghiệp trong một thời gian nhất định; là sản phẩm của quá trình hoạch định bán hàng và là cơ sở đánh giá thành tích."], ["Năng lực thị trường", "Lượng bán cao nhất có thể đạt được của một sản phẩm trên thị trường đối với tất cả các đối thủ cạnh tranh trong một giai đoạn nhất định."], ["Năng lực bán hàng của công ty", "Lượng bán cao nhất mà công ty có thể đạt đến từ năng lực thị trường nhờ các nguồn lực và khả năng sẵn có của mình."], ["Dự báo bán hàng", "Xác định lượng bán trong tương lai của công ty đối với từng mặt hàng, trong khoảng thời gian nhất định, trên từng thị trường và phân đoạn thị trường."], ["Thị phần", "Phần trăm doanh số của doanh nghiệp so với tổng doanh số trên thị trường mục tiêu của tất cả người bán."], ["Thị phần tương đối", "Hệ số so sánh doanh số của doanh nghiệp với doanh số của đối thủ cạnh tranh chính dẫn đầu thị trường hoặc đối thủ cần nghiên cứu."], ["Mục tiêu bán hàng", "Những kết quả cụ thể về bán hàng mà doanh nghiệp mong muốn đạt đến trong một thời kỳ nhất định: doanh thu, sản lượng, thị phần, lợi nhuận, bao phủ thị trường, khách hàng mới."], ["SMART", "Năm yêu cầu với mục tiêu bán hàng: cụ thể (Specific), đo lường được (Measurable), có thể đạt được (Achievable), thực tế (Realistic), có hạn mức thời gian (Timed)."], ["Chỉ tiêu bán hàng", "Con số cụ thể người quản lý giao cho nhân viên bán hàng, dùng để kiểm soát, khuyến khích và đánh giá. Gồm chỉ tiêu theo kết quả và chỉ tiêu theo hành vi."], ["Chỉ tiêu hành vi", "Quy định những hành vi bắt buộc nhân viên phải thực hiện dù chưa tạo ra doanh số ngay: chỉ tiêu hướng khách hàng (khách hiện có, khách mới) và chỉ tiêu hướng hoạt động (số cuộc gọi, số lần trưng bày, số hội thảo)."], ["Chiến lược bán hàng", "Logic của hoạt động bán hàng mà theo đó doanh nghiệp đạt mục tiêu bán hàng. Theo cách tương tác với khách hàng có bán hàng cá nhân, theo nhóm, tư vấn, gia tăng giá trị."], ["Xúc tiến tiêu dùng", "Khuyến mãi kéo (pull): gia tăng lợi ích cho người tiêu dùng cuối để họ mua, mua nhiều hơn, thường xuyên hơn. Ví dụ: tặng mẫu dùng thử, rút thăm trúng thưởng."], ["Xúc tiến thương mại", "Khuyến mãi đẩy (push): gia tăng lợi ích cho trung gian bán hàng để tăng độ bao phủ hoặc tăng trưng bày. Ví dụ: thưởng trưng bày, thưởng khi đạt doanh thu."], ["Ngân sách bán hàng", "Kế hoạch toàn diện và phối hợp, thể hiện các mối quan hệ tài chính cho hoạt động và nguồn lực bán hàng; dòng tiền vào là doanh thu, dòng tiền ra là chi phí bán hàng."], ["Chi phí cố định và chi phí biến đổi", "Chi phí cố định không hoặc ít thay đổi theo doanh thu (khấu hao, thuê địa điểm, lương cơ bản). Chi phí biến đổi thay đổi theo doanh thu, sản lượng (hoa hồng, khuyến mại, vận chuyển)."], ["Địa bàn bán hàng", "Khu vực bán hàng nhất định có khả năng đóng góp doanh số cho doanh nghiệp. Quản lý địa bàn cần nắm vị trí, quy mô, số lượng và đặc điểm khách hàng, tình hình cạnh tranh."], ["Kiểm soát bán hàng", "Quá trình áp dụng cơ chế và phương pháp để bảo đảm hoạt động, kết quả bán hàng phù hợp mục tiêu, kế hoạch và tiêu chuẩn của doanh nghiệp. Gồm kiểm soát phòng ngừa và kiểm soát hiệu chỉnh."], ["Doanh thu hòa vốn", "Mức doanh thu vừa đủ bù đắp chi phí, là một tiêu chuẩn kiểm soát nhóm doanh thu."], ["Giá trị vòng đời khách hàng", "CLTV: giá trị một khách hàng mang lại cho doanh nghiệp trong suốt thời gian quan hệ, một tiêu chuẩn kiểm soát nhóm khách hàng."], ["Tỷ suất duy trì khách hàng", "Retention rate: tỷ lệ khách hàng doanh nghiệp giữ được qua một kỳ. Ngược lại là tỷ suất tiêu hao khách hàng."], ["Lực lượng bán hàng", "Những cá nhân hay tổ chức tham gia trực tiếp vào quá trình bán hàng của doanh nghiệp; cầu nối giữa doanh nghiệp và khách hàng, được coi là bộ mặt của doanh nghiệp."], ["Đại lý bán hàng", "Thể nhân hay pháp nhân thực hiện một hay nhiều hành vi bán hàng theo ủy thác của doanh nghiệp trên cơ sở hợp đồng đại lý, hưởng hoa hồng."], ["Cộng tác viên", "Người có thỏa thuận bán hàng cho doanh nghiệp, không thuộc biên chế, hưởng hoa hồng hoặc chiết khấu khi bán hàng."], ["Bản mô tả công việc", "Sản phẩm của phân tích công việc: chức danh, trách nhiệm, báo cáo cho ai, yêu cầu kỹ thuật, địa bàn làm việc, mức độ tự quản của nhân viên bán hàng."], ["Bản tiêu chuẩn công việc", "Những yêu cầu người đảm nhận vị trí bán hàng cần có: tiêu chuẩn về đạo đức, tri thức, thể chất và tâm lý."], ["Hội nhập nhân viên bán hàng", "Giai đoạn giúp người mới được tuyển nhanh chóng tiếp cận công việc và hòa nhập tập thể; những ngày làm việc đầu tiên có ý nghĩa quyết định."], ["KPI", "Bộ chỉ số đo lường mức độ hoàn thành công việc của nhân viên bán hàng, xây dựng căn cứ vào bản mô tả công việc."], ["Tỷ suất ký kết", "Tỷ lệ giữa số thương vụ thực tế được ký kết và số thương vụ tiềm năng trong một giai đoạn."], ["Quản trị theo mục tiêu", "MBO: người quản lý và nhân viên cùng thống nhất mục tiêu, rồi đánh giá theo mức độ đạt mục tiêu đó."], ["Tạo động lực", "Dùng công cụ tài chính (lương, thưởng, hoa hồng, phụ cấp, phúc lợi, cổ phần) và phi tài chính (công nhận thành tích, cuộc thi, thăng tiến, chia sẻ thông tin) để nhân viên phát huy cao nhất nỗ lực."]];
+const SM2=[["Bán lẻ", "Cửa hàng quà Tết ở Cầu Giấy, mùa Tết 2027", "Bán thật nhiều hộp quà dịp Tết.", "Bán 1.200 hộp quà Tết tại cửa hàng Cầu Giấy từ 2/1 đến 5/2/2027, tăng 20% so với Tết năm trước."], ["Bán lẻ", "Chuỗi trà sữa 6 cửa hàng, khu vực Hà Đông", "Tăng doanh thu cho chuỗi.", "Tăng doanh thu bình quân mỗi cửa hàng từ 180 lên 210 triệu đồng/tháng trong quý I/2027."], ["Bán lẻ", "Shop thời trang bán qua livestream", "Có thêm nhiều khách mới.", "Có thêm 500 khách mua lần đầu qua livestream trong tháng 3/2027, chi phí thu hút mỗi khách không quá 40.000 đồng."], ["Bán lẻ", "Nhà sách gần trường đại học", "Giữ chân khách quen.", "Đưa tỷ suất duy trì khách hàng thành viên từ 55% lên 65% trong năm học 2026–2027."], ["Hàng tiêu dùng", "Công ty nước mắm mở thị trường Bắc Ninh", "Phủ hàng rộng ở Bắc Ninh.", "Có mặt tại 60% điểm bán tạp hóa của TP Bắc Ninh (khoảng 900 điểm) trước 31/3/2027."], ["Hàng tiêu dùng", "Hãng bánh kẹo, kênh siêu thị miền Bắc", "Tăng thị phần bánh quy.", "Tăng thị phần bánh quy tại kênh siêu thị miền Bắc từ 12% lên 14% trong năm 2027."], ["Hàng tiêu dùng", "Đội bán 8 người của nhà phân phối sữa", "Nhân viên phải đi thị trường chăm hơn.", "Mỗi nhân viên thăm 40 điểm bán mỗi ngày làm việc, ghi đủ đơn hàng và ảnh trưng bày trên ứng dụng, áp dụng từ tháng 2/2027."], ["Hàng tiêu dùng", "Công ty nước giải khát, sản phẩm mới", "Bán được nhiều sản phẩm mới.", "Bán 50.000 thùng trà chanh mới trong 3 tháng đầu ra mắt (tháng 4–6/2027) qua 3 tỉnh Hà Nam, Nam Định, Ninh Bình."], ["Dịch vụ, B2B", "Công ty phần mềm quản lý bán hàng cho cửa hàng nhỏ", "Ký thêm nhiều hợp đồng.", "Ký 120 hợp đồng mới với cửa hàng bán lẻ tại Hà Nội trong quý II/2027, tỷ suất ký kết từ 25% trở lên."], ["Dịch vụ, B2B", "Trung tâm tiếng Anh cho người đi làm", "Lấp đầy các lớp buổi tối.", "Tuyển đủ 18 học viên cho mỗi lớp buổi tối, mở 10 lớp trong tháng 3/2027."], ["Dịch vụ, B2B", "Đại lý bảo hiểm nhân thọ, nhóm 5 người", "Cả nhóm cố gắng hơn năm ngoái.", "Nhóm đạt 3 tỷ đồng phí bảo hiểm năm đầu trong năm 2027, mỗi người tối thiểu 20 hợp đồng mới."], ["Dịch vụ, B2B", "Công ty logistics, khách hàng doanh nghiệp", "Giảm chi phí bán hàng.", "Giảm tỷ suất chi phí bán hàng trên doanh thu từ 8% xuống 6,5% trong năm 2027 mà giữ nguyên doanh thu."]];
+const NVP2=[{"t": "Chỉ tiêu bán hàng", "o": ["Chỉ tiêu kết quả", "Chỉ tiêu hành vi · hướng khách hàng", "Chỉ tiêu hành vi · hướng hoạt động"], "q": [["Đạt doanh số 500 triệu đồng trong quý I", 0], ["Mỗi ngày gọi chào hàng 30 cuộc", 2], ["Mở thêm 15 khách hàng mới tại huyện Thạch Thất trong tháng", 1], ["Tăng 10% khối lượng bán cho các đại lý hiện có", 1], ["Tổ chức 2 buổi hội thảo cho nhà bán buôn mỗi quý", 2], ["Lợi nhuận gộp của khu vực đạt 18%", 0], ["Bán 2.000 thùng sữa trong tháng", 0], ["Trưng bày lại 40 điểm bán lẻ trong tuần", 2]]}, {"t": "Mô hình tổ chức bán hàng", "o": ["Theo khu vực địa lý", "Theo sản phẩm", "Theo khách hàng", "Theo kênh bán hàng", "Hỗn hợp"], "q": [["Công ty nước mắm chỉ có 3 dòng sản phẩm gần giống nhau, bán khắp miền Bắc", 0], ["Công ty thiết bị y tế bán máy siêu âm và máy xét nghiệm, cần người hiểu sâu từng loại máy", 1], ["Ngân hàng có đội riêng cho khách cá nhân và đội riêng cho khách doanh nghiệp", 2], ["Hãng bánh kẹo có đội cho siêu thị, đội cho chợ truyền thống, đội cho sàn thương mại điện tử", 3], ["Công ty dược chia theo miền, trong mỗi miền lại có đội cho bệnh viện và đội cho nhà thuốc", 4], ["Hãng phần mềm có đội bán cho trường học và đội bán cho bệnh viện vì nhu cầu hai nhóm rất khác nhau", 2]]}, {"t": "Hình thức trả lương", "o": ["Lương tháng", "Chỉ có hoa hồng", "Lương tháng + hoa hồng", "Lương + thưởng cá nhân", "Lương + thưởng cho nhóm", "Lương + hoa hồng + thưởng"], "q": [["Nhân viên học việc, chủ yếu hỗ trợ kỹ thuật cho đội bán, chu trình bán kéo dài nhiều tháng", 0], ["Đội bán giàu kinh nghiệm bán thẻ cào điện thoại, hàng bán nhanh, số lượng lớn, không cần dịch vụ sau bán", 1], ["Nhân viên vừa bán vừa lắp đặt, bảo hành, công ty cần tìm thêm khách mới", 2], ["Công ty muốn nhân viên tập trung đẩy một sản phẩm mới vào một tỉnh trong quý này, nhưng vẫn giữ an toàn thu nhập", 3], ["Cần thúc đẩy doanh số chung của cả chi nhánh Hải Phòng", 4], ["Vừa bán, vừa làm dịch vụ kỹ thuật, vừa tìm khách mới, thỉnh thoảng giao thêm việc khác; công ty chấp nhận hệ thống phức tạp", 5]]}, {"t": "Xúc tiến và dự báo", "o": ["Xúc tiến tiêu dùng (kéo)", "Xúc tiến thương mại (đẩy)", "Dự báo định tính", "Dự báo định lượng"], "q": [["Mua 2 chai dầu ăn tặng 1 chai nhỏ cho người tiêu dùng", 0], ["Thưởng 2% cho đại lý đạt doanh thu tháng", 1], ["Đổi 5 nắp chai lấy một ly thủy tinh", 0], ["Hỗ trợ kệ trưng bày cho tiệm tạp hóa nhập từ 10 thùng", 1], ["Hỏi từng nhân viên bán hàng ước lượng doanh số khu vực mình quý tới", 2], ["Dùng số liệu 3 năm để tính bình quân di động doanh số tháng", 3], ["Phát phiếu khảo sát khách về dự định mua quà Tết", 2], ["Tính hệ số thời vụ để dự báo doanh số tháng Tết", 3]]}];
+Object.assign(EN,{"Kế hoạch bán hàng": "Sales plan", "Năng lực thị trường": "Market potential", "Năng lực bán hàng của công ty": "Sales potential", "Dự báo bán hàng": "Sales forecast", "Thị phần": "Market share", "Thị phần tương đối": "Relative market share", "Mục tiêu bán hàng": "Sales objectives", "Chỉ tiêu bán hàng": "Sales quota", "Chỉ tiêu hành vi": "Activity quota", "Chiến lược bán hàng": "Sales strategy", "Xúc tiến tiêu dùng": "Consumer promotion", "Xúc tiến thương mại": "Trade promotion", "Ngân sách bán hàng": "Sales budget", "Chi phí cố định và chi phí biến đổi": "Fixed and variable costs", "Địa bàn bán hàng": "Sales territory", "Kiểm soát bán hàng": "Sales control", "Doanh thu hòa vốn": "Break-even sales volume", "Giá trị vòng đời khách hàng": "Customer lifetime value", "Tỷ suất duy trì khách hàng": "Retention rate", "Lực lượng bán hàng": "Sales force", "Đại lý bán hàng": "Sales agent", "Cộng tác viên": "Affiliate, collaborator", "Bản mô tả công việc": "Job description", "Bản tiêu chuẩn công việc": "Job specification", "Hội nhập nhân viên bán hàng": "Onboarding", "KPI": "Key performance indicators", "Tỷ suất ký kết": "Closing ratio", "Quản trị theo mục tiêu": "Management by objectives", "Tạo động lực": "Sales motivation"});
+const syncCh=()=>{document.querySelectorAll('#chtabs button[data-ch]').forEach(b=>{const pn=document.querySelector(`.chp[data-ch="${b.dataset.ch}"]`);b.hidden=!!pn&&pn.classList.contains('pubx')})};
+const showCh=c=>{document.querySelectorAll('#chtabs button[data-ch]').forEach(b=>b.classList.toggle('on',b.dataset.ch===c));document.querySelectorAll('.chp').forEach(x=>x.hidden=x.dataset.ch!==c)};
+$('#chtabs').addEventListener('click',e=>{const b=e.target.closest('button[data-ch]');if(b)showCh(b.dataset.ch)});
+const mkTerms=(lid,qid,arr,ch)=>{const r=q=>{q=q.trim().toLowerCase();const f=arr.filter(([a,b])=>!q||(a+' '+b+' '+(EN[a]||'')).toLowerCase().includes(q));
+ $(lid).innerHTML=f.length?f.map(([a,b])=>`<div class="term"><b>${esc(a)}</b>${enT(a)}<p>${esc(b)}</p></div>`).join(''):`<p class="muted">Chưa có thuật ngữ này trong Chương ${ch}.</p>`};$(qid).addEventListener('input',e=>r(e.target.value));r('')};
+const mkQuiz=(p,B,key,lab)=>{let Z=[],A={};const st=()=>{const q=store.get(key,null);$('#'+p+'s').textContent=(q?`Điểm cao nhất ${q.best}/10 · đã làm ${q.n} lượt. `:'')+`Mỗi lượt 10 câu rút ngẫu nhiên từ ${B.length} câu.`};
+ const nw=()=>{Z=shuf(B.map((_,i)=>i)).slice(0,10).map(i=>{const [q,o,a,ex]=B[i],ord=shuf(o.map((_,k)=>k));return {q,o:ord.map(k=>o[k]),a:ord.indexOf(a),ex}});A={};$('#'+p+'r').textContent='';
+  $('#'+p).innerHTML=Z.map((x,i)=>`<div class="q"><p>${i+1}. ${x.q}</p><div class="opts">${x.o.map((y,j)=>`<button data-q="${i}" data-a="${j}">${y}</button>`).join('')}</div><div class="fb" id="${p}f${i}"></div></div>`).join('');st()};
+ $('#'+p).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.a,x=Z[i];if(i in A)return;A[i]=j===x.a;
+  b.parentElement.querySelectorAll('button').forEach((y,k)=>{y.disabled=true;if(k===x.a)y.classList.add('ok')});if(j!==x.a)b.classList.add('no');
+  $('#'+p+'f'+i).textContent=(j===x.a?'Đúng. ':'Chưa đúng. ')+x.ex;
+  if(Object.keys(A).length===Z.length){const sc=Object.values(A).filter(Boolean).length;$('#'+p+'r').textContent=`Em đúng ${sc}/10 câu.`;
+   if(!isGV){const q=store.get(key,{best:0,n:0});q.best=Math.max(q.best||0,sc);q.n=(q.n||0)+1;q.last=[sc,Date.now()];store.set(key,q,500,['Làm '+lab,sc+'/10'])}st()}});
+ $('#'+p+'n').addEventListener('click',nw);nw()};
+const mkWrite=(cid,nid,lid,D,key,ph)=>{const G=[...new Set(D.map(x=>x[0]))];let gi=G[0];const bs=store.get(key,{});
+ const N=()=>{const n=Object.values(bs).filter(x=>String(x).trim()).length;$(nid).textContent=`Em đã viết ${n} câu`+(n<3?`, cần ít nhất 3 câu để qua trạm.`:'. Đã qua trạm, viết thêm để luyện tay.')};
+ const R=()=>{$(cid).innerHTML=G.map(c=>`<button class="chip${c===gi?' on':''}" data-c="${c}">${c}</button>`).join('');
+  $(lid).innerHTML=D.map((x,i)=>[x,i]).filter(([x])=>x[0]===gi).map(([[,ctx,v,b],i])=>`<div class="bk"><p><b>${ctx}</b></p><p class="muted">Mục tiêu đang viết: “${v}”</p><textarea data-i="${i}" rows="3" placeholder="${ph}" aria-label="${ph}">${esc(bs[i]||'')}</textarea><details style="margin-top:6px"><summary>Xem câu mẫu</summary><p class="muted" style="margin-top:6px">${b}</p></details></div>`).join('');N()};
+ R();$(cid).addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;gi=b.dataset.c;R()});
+ $(lid).addEventListener('input',e=>{const i=e.target.dataset.i;if(i===undefined)return;bs[i]=e.target.value;if(!isGV)store.set(key,bs,1800);N()})};
+const mkSort=(cid,nid,lid,P,G,key,done)=>{const T=P.reduce((a,p)=>a+p.q.length,0),va=store.get(key,{});let vi=0;
+ const ok=()=>P.reduce((a,p,pi)=>a+p.q.filter((x,qi)=>va[pi+'.'+qi]===x[1]).length,0);
+ const N=()=>{const n=ok();$(nid).textContent=vi<P.length?`Đúng ${n}/${T} tình huống`+(n===T?'. Đã qua trạm.':''):''};
+ const R=()=>{$(cid).innerHTML=P.map((p,i)=>`<button class="chip${i===vi?' on':''}" data-i="${i}">${p.t}</button>`).join('')+`<button class="chip${vi===P.length?' on':''}" data-i="${P.length}">Thuật ngữ</button>`;
+  if(vi===P.length){$(lid).innerHTML=`<dl class="glo">${G.map(([t,d])=>`<dt>${t}${enT(t)}</dt><dd>${d}</dd>`).join('')}</dl>`;N();return}
+  const p=P[vi];$(lid).innerHTML=p.q.map(([t,a],qi)=>{const k=vi+'.'+qi,v=va[k];return `<div class="q"><p>${t}</p><select data-k="${k}" aria-label="Chọn đáp án"><option value="">Chọn</option>${p.o.map((x,j)=>`<option value="${j}"${v===j?' selected':''}>${x}</option>`).join('')}</select><span class="fb">${v===undefined?'':(v===a?'Đúng':'Thử lại nhé')}</span></div>`}).join('');N()};
+ R();$(cid).addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;vi=+b.dataset.i;R()});
+ $(lid).addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const [pi,qi]=k.split('.').map(Number),v=e.target.value;
+  if(v==='')delete va[k];else va[k]=+v;e.target.nextElementSibling.textContent=v===''?'':(+v===P[pi].q[qi][1]?'Đúng':'Thử lại nhé');N();
+  if(isGV)return;store.set(key,va,1800,['','']);if(ok()===T&&!store.get(done,false))store.set(done,true)})};
+mkTerms('#terms2','#tq2',TERMS2,2);
+mkQuiz('quiz2',QB2,'sl-qz2','trắc nghiệm Chương 2');
+mkWrite('#smc','#smn','#sm',SM2,'sl-sm2','Mục tiêu SMART của em');
+mkSort('#nv2c','#nv2n','#nv2',NVP2,TERMS2.filter(([t])=>/Chỉ tiêu|Xúc tiến|Dự báo|Tạo động lực|Lực lượng/.test(t)),'sl-nv32','sl-nv2');
+syncCh();
+
 const NB=10,BD0=['2027-01-12','2027-01-16','2027-01-19','2027-01-23','2027-01-26','2027-02-23','2027-03-02','2027-03-09','2027-03-16','2027-03-23'],THU=['CN','T2','T3','T4','T5','T6','T7'];
 let BD=[],BDs=[],BDt=[];const setBD=a=>{const v=Array.isArray(a)&&a.length===NB&&a.every(x=>/^\d{4}-\d\d-\d\d$/.test(x))?a:BD0;BD=v.map(x=>{const [y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)});BDs=BD.map(d=>d.getDate()+'/'+(d.getMonth()+1));BDt=BD.map(d=>THU[d.getDay()])};
 const PUBG=[['Thư viện · Chương 1',{qt:'Quy trình bán hàng tại cửa hàng',c11:'1.1 Bán hàng',c12:'1.2 Quản trị bán hàng',c13:'1.3 Phân phối sản phẩm',kenh:'Kênh phân phối thị trường tiêu dùng',kenh2:'Kênh phân phối thị trường công nghiệp',last:'Xử lý phản đối LAST',gl:'Thuật ngữ Chương 1',qz:'Trắc nghiệm Chương 1'}],
- ['Trạm thực hành',{tm:'Túi mù',t1:'Trạm 1 · Khách hàng AI',t2:'Trạm 2 · Câu nói lợi ích',t3:'Trạm 3 · Ai là ai'}],
+ ['Thư viện · Chương 2',{ch2:'Cả Chương 2',c2qt:'Quy trình lập kế hoạch bán hàng',c211:'2.1.1 Lập kế hoạch bán hàng',c212:'2.1.2 Tổ chức bán hàng',c213:'2.1.3 Kiểm soát bán hàng',c221:'2.2.1 Lực lượng bán hàng',c223:'2.2.2–2.2.3 Phân tích công việc, tuyển dụng',c224:'2.2.4 Đào tạo',c225:'2.2.5 Đánh giá',c226:'2.2.6 Tạo động lực',c2sm:'Mục tiêu SMART',c2mh:'Năm mô hình tổ chức',c2ql:'Quy mô lực lượng bán hàng',c2tl:'Sáu hình thức trả lương',c2gl:'Thuật ngữ Chương 2',c2qz:'Trắc nghiệm Chương 2'}],
+ ['Trạm thực hành',{tm:'Túi mù',t1:'Trạm 1 · Khách hàng AI',t2:'Trạm 2 · Câu nói lợi ích',t3:'Trạm 3 · Ai là ai',t2c2:'Trạm 2 · Chương 2 · Mục tiêu SMART',t3c2:'Trạm 3 · Chương 2 · Ai là ai'}],
  ['Mục khác',{hb:'Hỏi bài giảng',ot:'Ôn tập',tl:'Tài liệu'}]];
-const STN=Object.assign({},...PUBG.map(x=>x[1]));
-let plan=me.plan||{cur:null,open:{tm:1,t1:2,t2:1,t3:1,ot:7}};setBD(plan.dates);const pv=k=>{const v=plan.open[k];return typeof v==='number'?v:0};
+const STN=Object.assign({},...PUBG.map(x=>x[1])),PDEF={ch2:99,t2c2:99,t3c2:99};
+let plan=me.plan||{cur:null,open:{tm:1,t1:2,t2:1,t3:1,ot:7}};setBD(plan.dates);const pv=k=>{const v=plan.open[k];return typeof v==='number'?v:(PDEF[k]??0)};
 const autoB=()=>{const t=Date.now();let c=0;BD.forEach((d,i)=>{if(t>=d.getTime())c=i+1});return c};
 const curB=()=>typeof plan.cur==='number'?plan.cur:autoB();
 const applyPlan=()=>{const c=curB();document.querySelectorAll('.card[data-st],section[data-st],[data-pub]').forEach(el=>{const k=el.dataset.pub||el.dataset.st,o=pv(k),hid=o>=99,lk=!hid&&c<o;let n=el.querySelector(':scope>.lkn');
  if(!n){n=document.createElement('p');n.className='lkn';const h=el.querySelector(':scope>h3,:scope>h2');if(h)h.after(n);else el.prepend(n)}
  el.classList.toggle('lockd',lk&&!isGV);el.classList.toggle('pubx',hid&&!isGV);
- n.textContent=isGV?(hid?'Đang ẩn với sinh viên':lk?`Sinh viên chưa thấy: mở ở buổi ${o} (${BDs[o-1]})`:o>0?`Sinh viên đã thấy từ buổi ${o}`:'Sinh viên đang thấy'):(lk?`Mở ở buổi ${o} (${BDs[o-1]})`:'');n.hidden=!isGV&&!lk})};
+ n.textContent=isGV?(hid?'Đang ẩn với sinh viên':lk?`Sinh viên chưa thấy: mở ở buổi ${o} (${BDs[o-1]})`:o>0?`Sinh viên đã thấy từ buổi ${o}`:''):(lk?`Mở ở buổi ${o} (${BDs[o-1]})`:'');n.hidden=!n.textContent});syncCh()};
 applyPlan();
 if(isGV){const GU=[
  'Điểm danh. Học xong 1.1, sinh viên tự làm Trạm 2 và Trạm 3 trên máy của mình. Cuối buổi: Túi mù, bấm Mở lượt 1, nhóm quay, đủ 12 nhóm thì đóng vòng quay.',
@@ -1081,7 +1269,7 @@ if(isGV){ $('#lg').addEventListener('change',async e=>{const t=e.target,i=+t.dat
   if(!r||!r.ok){d.innerHTML='<p>Không tải được. Cô thử lại nhé.</p>';return}
   const st=r.state||{},t1=st['sl-t1']||{},tmv=st['sl-tm']||{};
   const items=[['Trạm 1',30,RA,t1.sent?`${t1.by?`<p class="muted">Nộp bởi ${esc(t1.by)}</p>`:''}<p><b>Link:</b> ${/^https:\/\//.test(t1.link||'')?`<a href="${esc(t1.link)}" target="_blank" rel="noopener">${esc(t1.link)}</a>`:esc(t1.link||'')}</p><p><b>Phân vai:</b> ${esc(t1.vai||'')}</p>${RA.map((x,i)=>`<p><b>${x[0]}:</b> ${esc(t1['e'+i]||'')}</p>`).join('')}<p><b>Rút ra:</b> ${esc(t1.hoc||'')}</p>`:'<p class="muted">Nhóm chưa nộp.</p>']]
-   .concat(r.bags.map(x=>['Túi mù lượt '+x.round,sc12[x.bag][4],RT,`<p class="muted">Túi số ${x.bag+1}: ${esc(sc12[x.bag][0])}</p>`+((tmv[x.round]||{}).sent?`<p>${esc(tmv[x.round].text).replace(/\n/g,'<br>')}</p>`:'<p class="muted">Nhóm chưa nộp bài.</p>')]));
+   .concat(r.bags.map(x=>['Túi mù lượt '+x.round,SCr(x.round)[x.bag][4],RT,`<p class="muted">Túi số ${x.bag+1}: ${esc(SCr(x.round)[x.bag][0])}</p>`+((tmv[x.round]||{}).sent?`<p>${esc(tmv[x.round].text).replace(/\n/g,'<br>')}</p>`:'<p class="muted">Nhóm chưa nộp bài.</p>')]));
   d.innerHTML=`<h3>${icon(g,'')}Nhóm ${g+1} · ${zd[g]}${lg[g].name?' · '+esc(lg[g].name):''}</h3>
 <h4>Chấm bài</h4>${items.map((it,k)=>{const done=r.grades.filter(x=>x.item===it[0]);return `<div class="card" style="margin-bottom:12px"><b>${it[0]}</b> <span class="muted">(tối đa ${it[1]} xu)</span>${it[3]}${done.length?`<div class="gradebox">${done.map(gradeLine).join('<br>')}</div>`:''}
 <form class="gr" data-k="${k}">${it[2].map((c,j)=>`<div class="row"><span>${c[0]}</span><select data-j="${j}"><option value="">Chọn mức</option>${LV.map((l,m)=>`<option value="${m}">${l[0]} (${l[1]})</option>`).join('')}</select></div>`).join('')}
@@ -1112,6 +1300,8 @@ const sc12=[
 ['Hai ngôi sao giành khách','Hai nhân viên bán giỏi nhất đội tranh nhau một khách hàng doanh nghiệp lớn đặt quà Tết.','Vai trưởng nhóm: chọn cách tổ chức (cá nhân hay nhóm bán) và giải thích.','1.2.3 Xu hướng: từ cá nhân sang nhóm bán hàng',20],
 ['Chỉ tiêu Tết +30%','Giám đốc muốn doanh số Tết tăng 30%. Một nhân viên đề xuất giảm giá mạnh để đạt số.','Tranh luận: tập trung sản lượng hay hiệu quả bán hàng? Đề xuất 2 chỉ tiêu đánh giá.','1.2.3 Xu hướng: từ sản lượng sang hiệu quả',25],
 ['Nhà sản xuất bán thẳng online','Nhà sản xuất mở gian hàng trên sàn TMĐT, bán rẻ hơn giá đại lý. Các đại lý dọa ngừng nhập hàng.','Vẽ kênh trước và sau thay đổi (số cấp), nêu loại xung đột và một giải pháp.','1.3.2 Cấu trúc kênh · 1.3.3.3 Xung đột chiều dọc',30]];
+const SC2=[["Chỉ tiêu trên trời", "Giám đốc giao đội 6 người chỉ tiêu Tết tăng 80% so với năm trước, trong khi thị trường chỉ tăng khoảng 10%. Cả đội nản.", "Viết lại mục tiêu theo SMART và nêu căn cứ (năng lực thị trường, năng lực bán hàng của công ty).", "2.1.1.4 Mục tiêu bán hàng · SMART", 20], ["Đội chỉ chạy doanh số", "Nhân viên chỉ chạy theo doanh số tháng, bỏ qua trưng bày và chăm sóc đại lý. Sau 3 tháng, nhiều đại lý bỏ hàng.", "Đề xuất bộ chỉ tiêu gồm chỉ tiêu kết quả và chỉ tiêu hành vi cho nhân viên, giải thích vì sao.", "2.1.1.4 Xác định chỉ tiêu bán hàng", 20], ["Mở tỉnh mới", "Công ty nước mắm sắp vào Thái Bình, chưa có khách nào, ngân sách hạn chế.", "Chọn chiến lược bán hàng theo chu kỳ kinh doanh và liệt kê 5 việc phải làm (ai, khi nào, kết quả gì).", "2.1.1.4 Chiến lược và chương trình bán hàng · Bảng 2.1", 25], ["Kéo hay đẩy", "Hãng bánh kẹo có 200 triệu đồng cho chương trình Tết: hàng đã lên kệ nhưng bán chậm ở kênh tạp hóa.", "Chọn xúc tiến tiêu dùng hay xúc tiến thương mại (hoặc kết hợp), đề xuất 2 hình thức cụ thể và lý do.", "2.1.1.4 Các hoạt động xúc tiến", 20], ["Ngân sách không đủ", "Kế hoạch bán hàng quý cần 450 triệu đồng chi phí, sếp chỉ duyệt tối đa 5% doanh thu dự kiến 7 tỷ đồng.", "Tính ngân sách theo phương pháp hạn ngạch, phân chi phí thành cố định và biến đổi, đề xuất khoản cắt giảm.", "2.1.1.4.e Ngân sách bán hàng", 25], ["Một người bán tất cả", "Công ty thiết bị trường học có 1 nhân viên/tỉnh bán cả bàn ghế, máy chiếu và phần mềm. Khách phàn nàn nhân viên không trả lời được câu hỏi kỹ thuật.", "Đề xuất mô hình tổ chức bán hàng mới, vẽ sơ đồ và nêu ưu điểm, hạn chế.", "2.1.2.1 Các mô hình tổ chức bán hàng", 25], ["Địa bàn chồng lấn", "Hai nhân viên cùng chào hàng một siêu thị mini ở Hoàng Mai, khách khó chịu, hai bạn tranh nhau đơn.", "Đề xuất cách phân chia và quản lý địa bàn, nêu thông tin cần nắm về địa bàn.", "2.1.2.2 Địa bàn bán hàng", 15], ["Doanh số giảm bất thường", "Doanh số khu vực Long Biên giảm 25% trong 2 tuần trước Tết, các khu vực khác vẫn tăng.", "Chọn 3 tiêu chuẩn kiểm soát cần xem và 2 phương pháp kiểm soát phù hợp, nêu bước điều chỉnh.", "2.1.3 Kiểm soát bán hàng", 20], ["Cần bao nhiêu người", "Công ty phân phối dự kiến 6.000 cửa hàng (2 tuần thăm 1 lần) và 400 siêu thị (1 tuần 1 lần). Mỗi nhân viên thăm 10 khách/ngày, làm 6 ngày/tuần.", "Tính số nhân viên bán hàng cần có theo khối lượng công việc (năm 12 tháng, tháng 4 tuần).", "2.2.1.3 Quy mô lực lượng bán hàng", 25], ["Tuyển gấp mùa Tết", "Chuỗi cửa hàng cần tuyển 20 nhân viên bán hàng thời vụ trong 2 tuần.", "Viết tiêu chuẩn tuyển dụng ngắn (4 nhóm tiêu chuẩn) và chọn 3 phương pháp tuyển chọn, kèm một tình huống mô phỏng để thử ứng viên.", "2.2.2.2 Tiêu chuẩn công việc · 2.2.3.5 Tuyển chọn", 20], ["Người mới nghỉ việc", "5 trên 8 nhân viên mới nghỉ việc trong tháng đầu, lý do: \"không ai chỉ việc, không biết bắt đầu từ đâu\".", "Thiết kế chương trình hội nhập và đào tạo ban đầu 1 tuần, chọn phương pháp đào tạo phù hợp.", "2.2.3.6 Hội nhập · 2.2.4 Đào tạo", 20], ["Ai được thưởng", "Đội 6 người: một bạn doanh số cao nhất nhưng hay bỏ báo cáo; một bạn doanh số trung bình nhưng chăm sóc khách rất tốt. Quỹ thưởng Tết có hạn.", "Chọn phương pháp đánh giá và hình thức trả lương, thưởng phù hợp; đề xuất thêm 2 công cụ tạo động lực phi tài chính.", "2.2.5 Đánh giá · 2.2.6 Tạo động lực", 30]];
+const SCS=[sc12,SC2],SCr=r=>SCS[(plan.open['tmr'+r]||1)-1]||sc12;
 const wc=cls==='n8'?['#8fb8ff','#ffd36e','#b8a6ff','#f6a5b4']:['#85ced1','#ffc83d','#f6a5b4','#d7263d'];
 const pt=(a,r)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(100-r*Math.cos(a*Math.PI/180)).toFixed(2)];
 $('#wh').innerHTML=sc12.map((s,i)=>{const a0=i*30,a1=a0+30,[x0,y0]=pt(a0,96),[x1,y1]=pt(a1,96),[tx,ty]=pt(a0+15,72);const c=wc[i%4];
@@ -1189,14 +1379,15 @@ function renderT1(){if(pi<0){$('#t1box').innerHTML='<p class="muted">Phiếu n�
   t1.sent=true;t1.at=Date.now();t1.by=ME.ten||'';store.set('sl-t1',t1,10,['Nộp Trạm 1','Khách số '+(pi+1)+': '+PS[pi][0]]);$('#t1fb').textContent='Đã nộp cho cô.';e.target.querySelector('button').textContent='Nộp lại cho cô'});}
 let gate=me.gate||{open:false,round:0},bags=me.bags||[],wrot=0,busy=false;
 const tm=store.get('sl-tm',{});
-const showBag=(i,g,round)=>{const [t,s0,task,k,x]=sc12[i];$('#bag').innerHTML=`<span class="tag">Lượt ${round} · Nhóm ${g+1} · ${zd[g]} · túi số ${i+1}</span><h3>${t}</h3><dl><dt>Tình huống</dt><dd>${s0}</dd><dt>Nhiệm vụ</dt><dd>${task}</dd><dt>Kiến thức dùng</dt><dd>${k}</dd><dt>Xu tối đa</dt><dd>${x} xu</dd></dl>`};
+const showBag=(i,g,round)=>{const [t,s0,task,k,x]=SCr(round)[i];$('#bag').innerHTML=`<span class="tag">Lượt ${round} · Nhóm ${g+1} · ${zd[g]} · túi số ${i+1}</span><h3>${t}</h3><dl><dt>Tình huống</dt><dd>${s0}</dd><dt>Nhiệm vụ</dt><dd>${task}</dd><dt>Kiến thức dùng</dt><dd>${k}</dd><dt>Xu tối đa</dt><dd>${x} xu</dd></dl>`};
 const turn=i=>{wrot+=360*5+((360-(i*30+15))-(wrot%360)+360)%360;$('#wh').style.transform=`rotate(${wrot}deg)`};
 const tmForm=(round,bag)=>{if(isGV)return;const v=tm[round]||{};const gg=grades.filter(x=>x.item==='Túi mù lượt '+round);
  $('#tmform').innerHTML=`<form class="fm" id="tmf" style="margin-top:12px"><label>Bài làm của nhóm: tóm tắt cách xử lý, kèm link slide hoặc video nếu có<textarea rows="4" maxlength="3000" id="tmt">${esc(v.text||'')}</textarea></label><button class="btn" type="submit">${v.sent?'Nộp lại cho cô':'Nộp cho cô'}</button><span class="fb" id="tmfb"></span></form>`+(gg.length?`<div class="gradebox">${gg.map(gradeLine).join('<br>')}</div>`:'');
  $('#tmt').addEventListener('input',e=>{tm[round]=Object.assign({},tm[round],{bag,text:e.target.value});store.set('sl-tm',tm,1800,['',''])});
  $('#tmf').addEventListener('submit',e=>{e.preventDefault();const t=$('#tmt').value.trim();if(!t){$('#tmfb').textContent='Nhóm viết bài làm trước khi nộp nhé.';return}tm[round]={bag,text:t,sent:true,by:ME.ten||''};store.set('sl-tm',tm,10,['Nộp túi mù','Lượt '+round+' · túi số '+(bag+1)]);$('#tmfb').textContent='Đã nộp cho cô.'})};
 const rGate=()=>{const cur=isGV?null:bags.find(x=>x.round===gate.round);
- if(isGV){$('#gatebar').innerHTML=`<span class="gdot${gate.open?' on':''}"></span><span>${gate.open?`Đang mở lượt ${gate.round}. Các nhóm bấm quay trên máy của nhóm.`:(gate.round?`Đã đóng lượt ${gate.round}.`:'Chưa mở lượt nào.')}</span><button id="gtb">${gate.open?'Đóng vòng quay':'Mở lượt '+(gate.round+1)}</button>`;
+ if(isGV){$('#gatebar').innerHTML=`<span class="gdot${gate.open?' on':''}"></span><span>${gate.open?`Đang mở lượt ${gate.round}. Các nhóm bấm quay trên máy của nhóm.`:(gate.round?`Đã đóng lượt ${gate.round}.`:'Chưa mở lượt nào.')}</span><button id="gtb">${gate.open?'Đóng vòng quay':'Mở lượt '+(gate.round+1)}</button><label style="display:inline-flex;gap:6px;align-items:center">Bộ túi lượt ${gate.open?gate.round:gate.round+1}<select id="gts">${['Chương 1','Chương 2'].map((c,k)=>`<option value="${k+1}"${(plan.open['tmr'+(gate.open?gate.round:gate.round+1)]||1)===k+1?' selected':''}>${c}</option>`).join('')}</select></label>`;
+  $('#gts').addEventListener('change',async e=>{const r=gate.open?gate.round:gate.round+1,v=+e.target.value;try{const x=await call('plan',{cls,open:{['tmr'+r]:v}});if(x.ok){plan=x.plan;$('#spfb').textContent=`Lượt ${r} dùng bộ túi Chương ${v}.`}else $('#spfb').textContent='Chưa lưu được, cô thử lại nhé.'}catch(x){$('#spfb').textContent='Chưa kết nối được, cô thử lại nhé.'}});
   $('#gtb').addEventListener('click',async()=>{$('#gtb').disabled=true;try{const r=await call('gate',{cls,open:!gate.open});if(r.ok){gate=r.gate;bags=r.bags||[];rGate()}}catch(x){$('#spfb').textContent='Chưa kết nối được, cô thử lại nhé.'}});
   $('#spin').disabled=!gate.round;$('#wg').hidden=false;
   $('#hist').innerHTML=gate.round?`Lượt ${gate.round}: `+(bags.length?bags.map(x=>`Nhóm ${x.g+1} · ${zd[x.g]} nhận túi ${x.bag+1}`).join(' · '):'chưa nhóm nào quay'):'';return}
