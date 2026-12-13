@@ -281,7 +281,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 @media(prefers-reduced-motion:reduce){.hc *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
 .tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .tbar a.btn,.tbar label.btn{display:inline-flex;align-items:center;font:600 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid}
-#stab{font-size:14px}#stab td,#stab th{vertical-align:middle}#stab select{min-width:118px;min-height:38px;padding:4px 8px;font-size:14px}#stab button{white-space:nowrap;min-height:36px;padding:4px 10px;font-size:13.5px}#atab td{padding-top:4px;padding-bottom:4px;vertical-align:middle}#stab td:nth-child(3){min-width:130px}#stab td:nth-child(5),#stab td:nth-child(6),#stab td:nth-child(7){white-space:nowrap}#stab td:nth-child(12){min-width:118px}#stab td:nth-child(13){min-width:150px}
+#stab{font-size:14px}#stab td,#stab th{vertical-align:middle}#stab select{min-width:118px;min-height:38px;padding:4px 8px;font-size:14px}#stab button{white-space:nowrap;min-height:36px;padding:4px 10px;font-size:13.5px}#atab td{padding-top:4px;padding-bottom:4px;vertical-align:middle}#stab td:nth-child(3){min-width:130px}#stab td:nth-child(5),#stab td:nth-child(6){white-space:nowrap}#stab td:nth-child(10){min-width:118px}
 .cn-top{display:flex;align-items:center;gap:12px}.cn-top .ico{width:46px;height:46px;flex:none}
 .cn-name{font-size:19px}
 .cn-t{width:100%;border-collapse:collapse}.cn-t td{padding:8px 0;border-bottom:1px solid var(--line)}.cn-t td.n{text-align:right;white-space:nowrap}
@@ -551,7 +551,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
   <button role="tab" data-gp="ds">Danh sách lớp</button><button role="tab" data-gp="nhom">Nhóm</button><button role="tab" data-gp="dd">Điểm danh</button><button role="tab" data-gp="ht">Hành trình nhóm</button><button role="tab" data-gp="lich">Lịch vận hành</button>
  </div>
  <div class="gpane" data-gp="ds">
- <h2>Danh sách lớp</h2>
+ <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px"><h2>Danh sách lớp</h2><div class="gsub" id="dscls" role="group" aria-label="Chọn lớp" style="margin:0"><button data-c="n8">Lớp Nhóm 7</button><button data-c="n7">Lớp Nhóm 8</button></div></div>
  <div class="card" style="margin-top:16px">
   <div id="rsum" class="chips"></div>
   <div class="tbar">
@@ -565,7 +565,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
   <p class="fb" id="sfb" role="status"></p>
   <div id="rprev"></div>
   <div id="accout"></div>
-  <div class="tbar"><input id="sq" type="search" placeholder="Tìm theo tên hoặc mã SV" aria-label="Tìm sinh viên" style="min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;min-width:240px"><select id="sflt" aria-label="Lọc danh sách"></select><span class="muted" id="scount"></span><button class="btn" id="gsave2" hidden>Lưu thay đổi nhóm</button></div>
+  <div class="tbar"><input id="sq" type="search" placeholder="Tìm theo tên hoặc mã SV" aria-label="Tìm sinh viên" style="min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;min-width:240px"><select id="sflt" aria-label="Lọc danh sách" hidden></select><span class="muted" id="scount"></span><button class="btn" id="gsave2" hidden>Lưu thay đổi nhóm</button></div>
   <div class="scroll" style="margin-top:12px"><table class="rt" id="stab"></table></div>
  </div>
  </div>
@@ -1060,6 +1060,7 @@ if(isGV){ $('#lg').addEventListener('change',async e=>{const t=e.target,i=+t.dat
   try{const r=await call('setLeague',{cls,g:i,name:lg[i].name,mem:lg[i].mem,xu:lg[i].xu});sync.textContent=r.ok?'Đã lưu':'Chưa lưu được'}catch(x){sync.textContent='Chưa lưu được, cô thử lại nhé'}});
  const rgv=()=>{$('#gvt').innerHTML=lg.map((g,i)=>`<tr style="--zc:${zc(i)}"><td data-l="Nhóm" class="zg" style="white-space:nowrap">${icon(i,'Biểu tượng nhóm '+(i+1))}Nhóm ${i+1} · ${zd[i]}</td><td data-l="Số SV" class="n">${sm[i].n||0}</td><td data-l="Trạm 1">${sm[i].t1?'Đã nộp':'<span class="muted">Chưa</span>'}</td><td data-l="Xong Trạm 2–3" class="n">${sm[i].done||0}/${sm[i].n||0}</td><td data-l="Túi mù" class="n">${sm[i].bags}</td><td data-l="Xu" class="n">${+g.xu||0}</td><td data-l="Gần nhất">${sm[i].active?ago(sm[i].active):'<span class="muted">Chưa hoạt động</span>'}</td><td><button data-g="${i}">Xem hành trình</button></td></tr>`).join('')};
  rgv();window.__rgv=rgv;
+ document.querySelectorAll('#dscls button').forEach(b=>{b.classList.toggle('on',b.dataset.c===cls);b.addEventListener('click',()=>{if(b.dataset.c===cls)return;try{localStorage.setItem('sl-class',b.dataset.c);localStorage.setItem('sl-gp','ds')}catch(x){}location.reload()})});
  {const gp=k=>{document.querySelectorAll('#gv .gsub button').forEach(b=>{const on=b.dataset.gp===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.querySelectorAll('#gv .gpane').forEach(p=>p.hidden=p.dataset.gp!==k);try{localStorage.setItem('sl-gp',k)}catch(x){}};
   $('#gv .gsub').addEventListener('click',e=>{const b=e.target.closest('button[data-gp]');if(b)gp(b.dataset.gp)});
   let k0='ds';try{k0=localStorage.getItem('sl-gp')||'ds'}catch(x){}gp(['ds','nhom','dd','ht','lich'].includes(k0)?k0:'ds');}
@@ -1240,9 +1241,9 @@ if(isGV){
  const rSt=()=>{const n=PL.length,ng=PL.filter(x=>x.g<0).length,na=PL.filter(x=>!x.acc).length,lops=[...new Set(PL.map(x=>x.lop).filter(Boolean))].sort();
   $('#rsum').innerHTML=n?`<span class="chip">Sĩ số <b>${n}</b></span>${lops.map(l=>`<span class="chip">${esc(l)} <b>${PL.filter(x=>x.lop===l).length}</b></span>`).join('')}<span class="chip">Đã có nhóm <b>${n-ng}</b></span><span class="chip">Đã có tài khoản <b>${n-na}</b></span>`:'Chưa có danh sách. Cô nhập file danh sách lớp của Phòng Giáo vụ hoặc file mẫu.';
   ['grnd','gfill','gsave','amk','arst','dcsv','gcsv','gcopy'].forEach(id=>{const b=$('#'+id);if(b)b.disabled=!n});
-  const f=$('#sflt'),cur=f.value;f.innerHTML=`<option value="">Tất cả</option>${lops.map(l=>`<option value="l:${esc(l)}">Lớp ${esc(l)}</option>`).join('')}<option value="ng">Chưa có nhóm</option><option value="na">Chưa có tài khoản</option>`;f.value=[...f.options].some(o=>o.value===cur)?cur:'';
+  const f=$('#sflt'),cur=f.value;f.hidden=!n;f.innerHTML=`<option value="">Tất cả</option>${lops.map(l=>`<option value="l:${esc(l)}">Lớp ${esc(l)}</option>`).join('')}<option value="ng">Chưa có nhóm</option><option value="na">Chưa có tài khoản</option>`;f.value=[...f.options].some(o=>o.value===cur)?cur:'';
   const L=PL.slice().sort(vSort);
-  $('#stab').innerHTML=n?`<thead><tr><th class="n">STT</th><th>Mã SV</th><th>Họ lót</th><th>Tên</th><th>Mã lớp</th><th>Tên lớp</th><th>Ngày sinh</th><th>Điện thoại</th><th>Email</th><th>Nhóm</th><th>Nhóm trưởng</th><th>Tài khoản</th><th>Luyện tập</th><th>Xu cá nhân</th><th>Gần nhất</th><th></th></tr></thead><tbody>${L.map((x,k)=>`<tr data-ma="${esc(x.ma)}" data-lop="${esc(x.lop||'')}"><td class="n" data-stt>${k+1}</td><td>${esc(x.ma)}</td><td>${esc(HL(x))}</td><td>${esc(TN(x))}</td><td>${esc(x.lop||'')}</td><td>${esc(x.tenlop||'')}</td><td>${esc(x.ns||'')}</td><td>${esc(x.sdt||'')}</td><td>${esc(x.email||'')}</td><td><select data-g aria-label="Nhóm của ${esc(x.ten)}"><option value="-1">Chưa có</option>${zd.map((z,i)=>`<option value="${i}"${x.g===i?' selected':''}>${i+1} · ${z}</option>`).join('')}</select></td><td><input type="checkbox" data-tr${x.tr?' checked':''} style="width:20px;height:20px" aria-label="Nhóm trưởng"></td><td data-acc>${x.acc?(x.mailed?'Đã gửi email '+ago(x.mailed):'Đã tạo'):'<span class="muted">Chưa tạo</span>'}</td><td class="muted">T2 ${x.p.ben} câu · T3 ${nvCount(x.p)}/${NVN} · TN ${x.p.qz?x.p.qz.best+'/10':'–'} · Ôn ${x.p.ot}</td><td style="white-space:nowrap">${(x.px||{total:0,bonus:0}).total-(x.px||{bonus:0}).bonus} + <input type="number" data-xb step="1" value="${(x.px||{}).bonus||0}" style="width:62px;min-height:34px;padding:2px 6px" aria-label="Xu cô thưởng cho ${esc(x.ten)}" title="Xu cô thưởng"> = <b>${(x.px||{}).total||0}</b></td><td class="muted">${x.active?ago(x.active):''}</td><td>${x.acc?`<button data-rs>Cấp lại mật khẩu</button>`:''}</td></tr>`).join('')}</tbody>`:'';
+  $('#stab').innerHTML=n?`<thead><tr><th class="n">STT</th><th>Mã SV</th><th>Họ lót</th><th>Tên</th><th>Lớp</th><th>Ngày sinh</th><th>Email</th><th>Nhóm Sales Lab</th><th>Nhóm trưởng</th><th>Tài khoản</th><th>Xu cá nhân</th><th></th></tr></thead><tbody>${L.map((x,k)=>`<tr data-ma="${esc(x.ma)}" data-lop="${esc(x.lop||'')}"><td class="n" data-stt>${k+1}</td><td>${esc(x.ma)}</td><td>${esc(HL(x))}</td><td>${esc(TN(x))}</td><td>${esc(x.lop||x.tenlop||'')}</td><td>${esc(x.ns||'')}</td><td>${esc(x.email||'')}</td><td><select data-g aria-label="Nhóm của ${esc(x.ten)}"><option value="-1">Chưa có</option>${zd.map((z,i)=>`<option value="${i}"${x.g===i?' selected':''}>${i+1} · ${z}</option>`).join('')}</select></td><td><input type="checkbox" data-tr${x.tr?' checked':''} style="width:20px;height:20px" aria-label="Nhóm trưởng"></td><td data-acc>${x.acc?(x.mailed?'Đã gửi email '+ago(x.mailed):'Đã tạo'):'<span class="muted">Chưa tạo</span>'}</td><td style="white-space:nowrap">${(x.px||{total:0,bonus:0}).total-(x.px||{bonus:0}).bonus} + <input type="number" data-xb step="1" value="${(x.px||{}).bonus||0}" style="width:62px;min-height:34px;padding:2px 6px" aria-label="Xu cô thưởng cho ${esc(x.ten)}" title="Xu cô thưởng"> = <b>${(x.px||{}).total||0}</b></td><td>${x.acc?`<button data-rs>Cấp lại mật khẩu</button>`:''}</td></tr>`).join('')}</tbody>`:'';
   sFilter();rG()};
  const sFilter=()=>{const q=norm($('#sq').value),f=$('#sflt').value;let k=0;
   document.querySelectorAll('#stab tr[data-ma]').forEach(tr=>{const x=PL.find(y=>y.ma===tr.dataset.ma)||{},g=+tr.querySelector('[data-g]').value;
@@ -1261,7 +1262,7 @@ if(isGV){
  $('#sq').addEventListener('input',sFilter);$('#sflt').addEventListener('change',sFilter);
  $('#stab').addEventListener('change',e=>{if(e.target.matches('[data-g],[data-tr]')){gDirty=true;rG();$('#gsave2').hidden=false}});
  $('#gsave2').addEventListener('click',async()=>{$('#gsave').click();$('#gsave2').hidden=true;$('#sfb').textContent='Đang lưu nhóm…';setTimeout(()=>{$('#sfb').textContent=$('#gfb').textContent},1500)});
- $('#dcsv').addEventListener('click',()=>csvDl([['STT','Mã SV','Họ lót','Tên','Mã lớp','Tên lớp','Ngày sinh','Điện thoại','Email','Nhóm','Nhóm trưởng','Tài khoản'],...PL.slice().sort(vSort).map((x,k)=>[k+1,x.ma,HL(x),TN(x),x.lop||'',x.tenlop||'',x.ns||'',x.sdt||'',x.email||'',x.g>=0?x.g+1+' · '+zd[x.g]:'',x.tr?'x':'',x.acc?(x.mailed?'Đã gửi email':'Đã tạo'):'Chưa tạo'])],`danh-sach-lop-${clsTag}.csv`));
+ $('#dcsv').addEventListener('click',()=>csvDl([['STT','Mã SV','Họ lót','Tên','Lớp','Ngày sinh','Email','Nhóm Sales Lab','Nhóm trưởng','Tài khoản'],...PL.slice().sort(vSort).map((x,k)=>[k+1,x.ma,HL(x),TN(x),x.lop||x.tenlop||'',x.ns||'',x.email||'',x.g>=0?x.g+1+' · '+zd[x.g]:'',x.tr?'x':'',x.acc?(x.mailed?'Đã gửi email':'Đã tạo'):'Chưa tạo'])],`danh-sach-lop-${clsTag}.csv`));
  const gRows=()=>{const T=readTab(),m={};T.forEach(x=>m[x.ma]=x);return PL.map(x=>({...x,g:(m[x.ma]||x).g,tr:(m[x.ma]||x).tr})).sort((a,b)=>(a.g<0?99:a.g)-(b.g<0?99:b.g)||(b.tr-a.tr)||vSort(a,b))};
  $('#gcsv').addEventListener('click',()=>csvDl([['Nhóm','Tên nhóm','STT trong nhóm','Mã SV','Họ và tên','Lớp','Nhóm trưởng'],...(()=>{const c={};return gRows().map(x=>{c[x.g]=(c[x.g]||0)+1;return [x.g>=0?x.g+1:'',x.g>=0?zd[x.g]:'Chưa có nhóm',c[x.g],x.ma,x.ten,x.lop||'',x.tr?'x':'']})})()],`danh-sach-nhom-${clsTag}.csv`));
  $('#gcopy').addEventListener('click',async()=>{const R=gRows(),t=`DANH SÁCH NHÓM · BSA1354 · ${clsName}\n`+zd.map((z,g)=>{const L=R.filter(x=>x.g===g);return `\nNhóm ${g+1} · ${z} (${L.length} bạn)\n`+L.map((x,k)=>`${k+1}. ${x.ten}${x.tr?' (nhóm trưởng)':''}`).join('\n')}).join('\n');
@@ -1315,7 +1316,7 @@ if(isGV){
    if(list.length)$('#rsave').addEventListener('click',async()=>{$('#rfb').textContent='Đang lưu…';try{const r=await call('roster',{cls,list:pending});if(!r.ok)throw 0;await Promise.all([loadAtt(),loadPL()]);$('#rfb').textContent=`Đã lưu ${r.n} sinh viên.`;
     const me2=await call('me',{cls});if(me2.ok){me2.league.forEach((x,i)=>lg[i]=x);me2.summary.forEach((x,i)=>sm[i]=x);rlg();window.__rgv&&window.__rgv()}}catch(x){$('#rfb').textContent='Chưa lưu được, cô thử lại nhé.'}});
   }catch(x){pv.innerHTML=`<p class="fb">Không đọc được file. ${esc(x&&x.message||'')}</p>`}e.target.value=''});
- loadAtt().catch(()=>{});loadPL().catch(()=>{$('#rsum').textContent='Chưa tải được danh sách. Cô cập nhật mã máy chủ mới rồi tải lại trang nhé.'});
+ loadAtt().catch(()=>{});loadPL().catch(()=>{$('#rsum').textContent='Chưa tải được danh sách: máy chủ Apps Script vẫn đang chạy bản cũ. Cô tạo Phiên bản mới cho triển khai rồi tải lại trang nhé.'});
 }
 
 // Ôn tập
