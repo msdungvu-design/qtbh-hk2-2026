@@ -1580,11 +1580,11 @@ if(isGV){
  const gName=g=>g>=0?`${g+1} · ${zd[g]}`:'Chưa có nhóm';
  const TN=x=>x.tn||String(x.ten).trim().split(/\s+/).pop(),HL=x=>x.hl||(x.tn?'':String(x.ten).trim().split(/\s+/).slice(0,-1).join(' '));
  // Giới tính đoán theo tên (chỉ để chia nhóm), cô sửa được; lưu trên máy cô
- const GM=new Set('Dũng Đạt Hải Huy Hưng Kiên Long Mạnh Nhân Phong Quân Thành Trung Bách Chiến Duy Hoàng Hùng Nam Nhật Quang Quyền Sơn Tuấn Tùng Cường Thắng Khoa Khánh Hiếu Hiệp Lâm Lực Phát Tài Tâm_ Thái Thịnh Toàn Trí Vinh Vũ Việt Bảo Công Định Đông Đức Hậu Hòa Kiệt Lộc Luân Nghĩa Phú Quý Tiến Tín Tú_ Khải Khang Hoà Danh Đăng Đại Giáp Hào'.split(' ')),
-  GF=new Set('Ánh Hằng Hoa Mai Ngân Trang Trâm Yến Dung Giang Hân Hiền Hồng Hương Ly Quỳnh Thùy Thuỳ Thư Trúc Châm Thảo Nhung Lan Loan Liên Huyền Hạnh Hà_ Nga Nhi Như Oanh Phượng Thoa Thủy Thuỷ Tuyết Uyên Vân Vy Xuân_ Diệu Ngọc Linh Châu Nguyên Mỹ Thơ Hậu_ Hảo Diễm Duyên Hường Lệ Lụa My Nhàn Nhã Phương Quyên Thanh_ Thắm Thúy Trinh Vi'.split(' ')),
+ const GM=new Set('Dũng Đạt Hải Huy Hưng Kiên Long Mạnh Nhân Phong Quân Thành Trung Bách Chiến Duy Hoàng Hùng Nam Nhật Quang Quyền Sơn Tuấn Tùng Cường Thắng Khoa Khánh Hiếu Hiệp Lâm Lực Phát Tài Tâm_ Thái Thịnh Toàn Trí Vinh Vũ Việt Bảo Công Định Đông Đức Hậu Hòa Kiệt Lộc Luân Nghĩa Phú Quý Tiến Tín Tú_ Khải Khang Hoà Danh Đăng Đại Giáp Hào Phúc Tú'.split(' ')),
+  GF=new Set('Ánh Hằng Hoa Mai Ngân Trang Trâm Yến Dung Giang Hân Hiền Hồng Hương Ly Quỳnh Thùy Thuỳ Thư Trúc Châm Thảo Nhung Lan Loan Liên Huyền Hạnh Hà_ Nga Nhi Như Oanh Phượng Thoa Thủy Thuỷ Tuyết Uyên Vân Vy Xuân_ Diệu Ngọc Linh Châu Nguyên Mỹ Thơ Hậu_ Hảo Diễm Duyên Hường Lệ Lụa My Nhàn Nhã Phương Quyên Thanh_ Thắm Thúy Trinh Vi Diệp'.split(' ')),
   MM=new Set('Văn Tuấn Đức Quang Tiến Đình Trung Quốc Hữu Tất Trọng Huy Duy Tài Thọ Việt Hiếu Mạnh Công Bá Chí Thế Xuân'.split(' ')),
   FM=new Set('Thị Thùy Thuỳ Thu Mỹ Diệu Bích Thảo Trúc Khánh Lan Hương Mai Ngân Huyền Phương Ngọc Hồng Kim Diễm Tuyết Quỳnh Như'.split(' ')),
-  GW={Linh:'f',Ngọc:'f',Châu:'f',Hà:'f',Minh:'m',Khuê:'m'},AMB=new Set(['An','Tú','Phúc','Diệp','Hải_']),
+  GW={Linh:'f',Ngọc:'f',Châu:'f',Hà:'f',Minh:'m',Khuê:'m',Diệp:'f',Tú:'m',Phúc:'m'},AMB=new Set(['An']),
   gKey='sl-gt:'+cls,gSet=()=>{try{return JSON.parse(localStorage.getItem(gKey)||'{}')}catch(e){return {}}};
  const gGuess=x=>{const h=HL(x).split(/\s+/).filter(Boolean),t=TN(x),mid=h.slice(1);
   if(mid.includes('Thị'))return 'f';if(mid.includes('Văn'))return 'm';if(AMB.has(t))return '?';
