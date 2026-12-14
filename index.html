@@ -302,6 +302,11 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;color:var(--mute)}.chips .chip b{color:var(--ink);margin-left:4px}
 .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
 .gcard{padding:16px 18px;box-shadow:inset 5px 0 0 var(--zc,var(--line))}.gcard .cn-top{gap:10px}.gcard .cn-top .ico{width:38px;height:38px;margin:0}
+.tlfab{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;padding:5px 16px 5px 5px;border-radius:999px;background:var(--paper);border:2px solid var(--aqua);box-shadow:0 6px 22px rgba(0,0,0,.16);font:600 15px "Be Vietnam Pro",sans-serif;color:var(--aquad);cursor:pointer}.tlfab[hidden]{display:none}.tlfab img{animation:hcbob 3.2s ease-in-out infinite}
+.tlp{position:fixed;right:18px;bottom:86px;z-index:60;width:min(430px,calc(100vw - 36px));max-height:min(680px,calc(100vh - 110px));overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.22);padding:0 16px 16px}.tlp[hidden]{display:none}
+.tlhd{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;margin:0 -16px 6px;padding:10px 12px 10px 16px;background:var(--aquat);border-bottom:1px solid var(--line)}.tlhd b{font-family:Lora,serif;font-size:18px;flex:1}.tlhd button{border:0;background:none;font-size:26px;line-height:1;padding:4px 10px;cursor:pointer;color:var(--ink);min-height:40px}
+.tlp .btn{background:var(--aqua);border-color:var(--aqua);color:#123e41}.tlsec{padding:10px 0;border-bottom:1px solid var(--line)}.tlsec:last-child{border-bottom:0}.tlsec h3{font-size:17px;margin:0 0 6px}.tlsec summary{cursor:pointer;font-weight:600}.tlsec ul{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+@media(max-width:600px){.tlp{inset:0;width:auto;max-height:none;border-radius:0;border:0}.tlfab{right:12px;bottom:12px;padding:4px}.tlfab span{display:none}}
 .aiout{display:grid;gap:12px;margin-top:14px}.aiout .qa{border-top:1px solid var(--line);padding-top:10px}.aiout .qq{font-weight:600;margin:0 0 4px}.aiout .aa p{margin:4px 0}.aiout .aa ul{margin:4px 0;padding-left:20px}.mref{display:inline-block;font-size:12px;padding:0 6px;border-radius:999px;background:var(--aquat);color:var(--aquad);white-space:nowrap}
 .lkr{margin-top:12px;display:grid;gap:10px}.lkr .hit{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}.lkr .hit b{font-family:Lora,serif;font-size:16px}.lkr .hit small{display:block;color:var(--mute);font-size:12.5px}.lkr .hit p{margin:4px 0 6px;font-size:14.5px}.lkr mark{background:color-mix(in srgb,var(--aqua) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}.lkr .hit button{font-size:13.5px;padding:4px 12px;min-height:32px}.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--aqua)}100%{box-shadow:none}}
 .gsxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin-top:10px;font-size:14px}.gsxl label{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:3px 8px;border-radius:8px}.gsxl label.q{background:color-mix(in srgb,var(--aqua) 22%,var(--paper))}.gsxl select{font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}.gsex{font-size:12.5px;color:var(--mute);margin:-4px 0 6px}.gsex.off{color:#9b1c1c}
@@ -352,7 +357,6 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 </header>
 <nav><div class="wrap">
  <a href="#thu-vien">Tổng quan</a>
- <a href="#hoi-bai">Trợ lý Sales Lab</a>
  <a href="#thuc-hanh">Trạm thực hành</a>
  <a href="#league">Sales League</a>
  <a href="#on-tap">Ôn tập</a>
@@ -676,29 +680,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 </section>
 
 <!-- HỎI BÀI GIẢNG -->
-<section id="hoi-bai" data-pub="hb">
- <div class="grid2">
-  <div>
-   <h2>Trợ lý Sales Lab</h2>
-   <h3>Quy tắc dùng AI trong môn</h3>
-   <ul>
-    <li>AI giúp hiểu bài và luyện tập. Bài nộp là bài của các em.</li>
-    <li>Khi dùng AI cho bài tập, nộp kèm đường link hoặc ảnh chụp đoạn hội thoại.</li>
-    <li>Đối chiếu lại với bài giảng. Khi AI và bài giảng khác nhau, theo bài giảng và hỏi cô.</li>
-   </ul>
-  </div>
-  <div class="card">
-   <h3>Tra cứu bài giảng</h3>
-   <input id="lkq" type="search" placeholder="Gõ từ khóa, ví dụ: LAST, xung đột kênh, SMART" aria-label="Tra cứu bài giảng" autocomplete="off" style="width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)">
-   <div id="lkr" class="lkr" aria-live="polite"></div>
-  </div>
-  <div class="card" id="aibox" hidden><h3>Hỏi trợ lý</h3><p class="muted" id="aist" style="margin:4px 0 10px"></p>
-   <form id="aif"><textarea id="aiin" rows="3" maxlength="400" placeholder="Ví dụ: Phân biệt nhân viên tiếp nhận đơn hàng và nhân viên tạo nhu cầu mua" aria-label="Câu hỏi cho trợ lý" style="width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"></textarea>
-   <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn" id="aigo" type="submit">Hỏi</button><span class="fb" id="aifb" role="status"></span></div></form>
-   <div id="aigv" hidden style="margin-top:10px;font-size:14px"><label>Số câu mỗi sinh viên được hỏi trong ngày <input id="aimax" type="number" min="0" max="20" style="width:70px"></label> <button id="aisave" type="button">Lưu</button> <span class="muted">0 = tắt với sinh viên</span></div>
-   <div id="aiout" class="aiout"></div></div>
- </div>
-</section>
+
 
 <!-- TRẠM THỰC HÀNH -->
 <section id="thuc-hanh">
@@ -975,6 +957,28 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
  </div>
 </section>
 </main>
+<button id="tlfab" class="tlfab" type="button" aria-label="Mở Trợ lý Sales Lab" aria-expanded="false" hidden><img src="img/troly.svg" alt="" width="48" height="48"><span>Trợ lý Sales Lab</span></button>
+<div id="tlp" class="tlp" role="dialog" aria-label="Trợ lý Sales Lab" hidden>
+ <div class="tlhd"><img src="img/troly.svg" alt="" width="40" height="40"><b>Trợ lý Sales Lab</b><button id="tlx" type="button" aria-label="Đóng">×</button></div>
+ <div class="tlsec" id="aibox" hidden><h3>Hỏi trợ lý</h3><p class="muted" id="aist" style="margin:4px 0 10px"></p>
+   <form id="aif"><textarea id="aiin" rows="3" maxlength="400" placeholder="Ví dụ: Phân biệt nhân viên tiếp nhận đơn hàng và nhân viên tạo nhu cầu mua" aria-label="Câu hỏi cho trợ lý" style="width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"></textarea>
+   <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn" id="aigo" type="submit">Hỏi</button><span class="fb" id="aifb" role="status"></span></div></form>
+   <div id="aigv" hidden style="margin-top:10px;font-size:14px"><label>Số câu mỗi sinh viên được hỏi trong ngày <input id="aimax" type="number" min="0" max="20" style="width:70px"></label> <button id="aisave" type="button">Lưu</button> <span class="muted">0 = tắt với sinh viên</span></div>
+   <div id="aiout" class="aiout"></div></div>
+ <div class="tlsec">
+   <h3>Tra cứu bài giảng</h3>
+   <input id="lkq" type="search" placeholder="Gõ từ khóa, ví dụ: LAST, xung đột kênh, SMART" aria-label="Tra cứu bài giảng" autocomplete="off" style="width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)">
+   <div id="lkr" class="lkr" aria-live="polite"></div>
+ </div>
+ <details class="tlsec"><summary>Quy tắc dùng AI trong môn</summary>
+   <ul>
+    <li>AI giúp hiểu bài và luyện tập. Bài nộp là bài của các em.</li>
+    <li>Khi dùng AI cho bài tập, nộp kèm đường link hoặc ảnh chụp đoạn hội thoại.</li>
+    <li>Đối chiếu lại với bài giảng. Khi AI và bài giảng khác nhau, theo bài giảng và hỏi cô.</li>
+   </ul>
+ </details>
+</div>
+
 <footer><div class="wrap" style="display:flex;gap:10px;align-items:center"><img src="logo-ptit.png" alt="Logo PTIT" style="height:28px;width:auto">Học viện Công nghệ Bưu chính Viễn thông · Sales Lab · BSA1354 · Học kỳ II năm học 2026–2027</div></footer>
 
 <script>
@@ -1060,7 +1064,7 @@ $('#chg').addEventListener('click',()=>{pick.hidden=false});
 pick.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){try{localStorage.setItem('sl-class',b.dataset.c)}catch(x){}location.reload();return}if(e.target===pick&&hasCls)pick.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hasCls)pick.hidden=true});
 
-const tabs=['thu-vien','hoi-bai','thuc-hanh','league','on-tap','tai-lieu'].concat(isGV?['gv']:[]);if(isGV)$('#gvnav').hidden=false;
+const tabs=['thu-vien','thuc-hanh','league','on-tap','tai-lieu'].concat(isGV?['gv']:[]);if(isGV)$('#gvnav').hidden=false;
 const show=()=>{const h=location.hash.slice(1);const t=tabs.includes(h)?h:tabs[0];
  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===t));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t));};
@@ -1316,7 +1320,7 @@ const curB=()=>typeof plan.cur==='number'?plan.cur:autoB();
 const applyPlan=()=>{const c=curB();document.querySelectorAll('.card[data-st],section[data-st],[data-pub]').forEach(el=>{const k=el.dataset.pub||el.dataset.st,o=pv(k),hid=o>=99,lk=!hid&&c<o;let n=el.querySelector(':scope>.lkn');
  if(!n){n=document.createElement('p');n.className='lkn';const h=el.querySelector(':scope>h3,:scope>h2');if(h)h.after(n);else el.prepend(n)}
  el.classList.toggle('lockd',lk&&!isGV);el.classList.toggle('pubx',hid&&!isGV);
- n.textContent=isGV?(hid?'Đang ẩn với sinh viên':lk?`Sinh viên chưa thấy: mở ở buổi ${o} (${BDs[o-1]})`:o>0?`Sinh viên đã thấy từ buổi ${o}`:''):(lk?`Mở ở buổi ${o} (${BDs[o-1]})`:'');n.hidden=!n.textContent;if(el.matches('section[id]')){const a=document.querySelector(`nav a[href="#${el.id}"]`);if(a)a.hidden=(hid||lk)&&!isGV}});syncCh()};
+ n.textContent=isGV?(hid?'Đang ẩn với sinh viên':lk?`Sinh viên chưa thấy: mở ở buổi ${o} (${BDs[o-1]})`:o>0?`Sinh viên đã thấy từ buổi ${o}`:''):(lk?`Mở ở buổi ${o} (${BDs[o-1]})`:'');n.hidden=!n.textContent;if(el.matches('section[id]')){const a=document.querySelector(`nav a[href="#${el.id}"]`);if(a)a.hidden=(hid||lk)&&!isGV}});{const fb=$('#tlfab'),o=pv('hb');if(fb){fb.hidden=!isGV&&(o>=99||c<o);if(fb.hidden)$('#tlp').hidden=true}}syncCh()};
 applyPlan();
 
 // Tra cứu bài giảng: tìm trong nội dung tab Tổng quan và thuật ngữ, bỏ qua mục sinh viên chưa được mở
@@ -1335,6 +1339,11 @@ const lkRun=()=>{const q=$('#lkq').value.trim(),ws=fold(q).split(/\s+/).filter(B
   return {i,u,s:ws.reduce((a,w)=>a+(ft.includes(w)?5:0)+(fx.split(w).length-1),0)+(fold(u.t)===fold(q)?20:0)}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,8);
  $('#lkr').innerHTML=R.length?R.map(({i,u})=>`<div class="hit"><b>${esc(u.t||u.tag)}</b><small>Chương ${u.ch}${u.tag&&u.t?' · '+esc(u.tag):''}</small><p>${lkSnip(u.x,ws)}</p><button data-k="${i}">Xem trong Tổng quan</button></div>`).join(''):'<p class="muted">Chưa thấy nội dung khớp. Thử từ khóa ngắn hơn, hoặc hỏi cô trên lớp.</p>'};
 $('#lkq').addEventListener('input',lkRun);
+const tlOpen=v=>{$('#tlp').hidden=!v;$('#tlfab').setAttribute('aria-expanded',String(v));if(v)setTimeout(()=>($('#aibox').hidden?$('#lkq'):$('#aiin')).focus(),50)};
+$('#tlfab').addEventListener('click',()=>tlOpen($('#tlp').hidden));$('#tlx').addEventListener('click',()=>tlOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tlp').hidden)tlOpen(false)});
+if(location.hash==='#hoi-bai'&&!$('#tlfab').hidden)tlOpen(true);
+
 // Trợ lý AI: máy chủ tìm đoạn bài giảng liên quan rồi nhờ AI trả lời, kèm số mục
 const aiFmt=t=>{const L=esc(t).split('\n');let h='',ul=false;L.forEach(l=>{const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>'}else{if(ul){h+='</ul>';ul=false}if(l.trim())h+='<p>'+l+'</p>'}});if(ul)h+='</ul>';return h.replace(/\[(\d(?:\.\d+)+\.?)\]/g,'<span class="mref">$1</span>')};
 let aiLeft=0,aiMax=0;
@@ -1349,7 +1358,7 @@ $('#aif').addEventListener('submit',async e=>{e.preventDefault();const q=$('#aii
    const d=document.createElement('div');d.className='qa';d.innerHTML=`<p class="qq">${esc(q)}</p><div class="aa">${aiFmt(r.a)}</div>${r.src&&r.src.length?`<small class="muted">Đọc thêm: ${r.src.map(esc).join(' · ')}</small>`:''}`;$('#aiout').prepend(d)}}
  catch(x){$('#aifb').textContent='Chưa kết nối được, em thử lại nhé.'}$('#aigo').disabled=false});
 $('#aisave').addEventListener('click',async()=>{const v=Math.max(0,Math.min(20,+$('#aimax').value||0));try{const r=await call('att',{cls,cfg:{ai:v}});if(r.ok){aiMax=r.cfg.ai;aiSt();$('#aifb').textContent='Đã lưu.'}}catch(x){$('#aifb').textContent='Chưa lưu được.'}});
-$('#lkr').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const u=LKU[+b.dataset.k];if(!u)return;location.hash='#thu-vien';
+$('#lkr').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const u=LKU[+b.dataset.k];if(!u)return;if(innerWidth<=600)tlOpen(false);location.hash='#thu-vien';
  setTimeout(()=>{showCh(u.ch);syncCh&&syncCh();if(u.term){const q=u.el.closest('.card')?.querySelector('input[type=search]');if(q){q.value=u.term;q.dispatchEvent(new Event('input',{bubbles:true}))}}
   const el=u.term?(u.el.closest('.card')||u.el):u.el;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')},60)});
 if(isGV){const GU=[
