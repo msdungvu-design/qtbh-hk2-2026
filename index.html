@@ -796,7 +796,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 
 <!-- LEAGUE -->
 <section id="league">
- <h2>Sales League · mùa giải 10 buổi</h2>
+ <h2>Sales League</h2>
  <div class="grid2" id="lgst" style="margin-top:16px" hidden></div>
  <div class="card gvo" style="margin-top:12px"><h3>Quy đổi kết quả</h3>
   <p>Mỗi bài được chấm theo thang 5 mức của đề cương học phần. Mức đạt được quy ra điểm thang 10 và xu.</p>
@@ -1550,7 +1550,7 @@ if(!isGV){document.querySelectorAll('#league .gvo').forEach(x=>x.hidden=true);$(
  const rLS=()=>{const g=myG,wn=k=>Object.values(store.get(k,{})).filter(x=>String(x).trim()).length,W=[wn('sl-ben'),wn('sl-sm2'),wn('sl-w3')],O=['sl-nv','sl-nv2','sl-c3ok'].map(k=>!!store.get(k,false)),Q=['sl-qz','sl-qz2','sl-qz3'].map(k=>store.get(k,null)),
    t2=W.filter(n=>n>=3).length*10,t3=O.filter(Boolean).length*10,qz=Q.reduce((a,q)=>a+(q?Math.min(10,+q.best||0):0),0),b=+PX.bonus||0,tot=t2+t3+qz+b;
   const row=(a,v,n)=>`<tr><td>${a}</td><td class="n">${n?`<span class="muted">${n}</span> `:''}<b>${v}</b></td></tr>`;
-  const me1=`<div class="card lgc"><h3>Của em</h3>${myTasks().html}</div>`;
+  const me1=`<div class="card lgc"><h3>Điểm cá nhân</h3>${myTasks().html}</div>`;
   if(g<0){$('#lgst').innerHTML=me1+'<div class="card lgc"><h3>Điểm nhóm</h3><p class="muted" style="margin:0">Chờ cô chia nhóm.</p></div>';return}
   const s2=sm[g]||{},mem=me.roster||[];
   $('#lgst').innerHTML=me1+`<div class="card lgc" style="--zc:${zc(g)}"><h3>Điểm nhóm</h3><div class="cn-top">${icon(g,'Biểu tượng nhóm '+(g+1))}<b class="cn-name">Nhóm ${g+1} · ${zd[g]}</b></div><div class="lgbig">${+(lg[g]||{}).xu||0}<span>xu</span></div><table class="cn-t"><tbody>${row('Trạm 1',s2.t1?'Đã nộp':'Chưa nộp','')}${row('Túi mù đã mở',s2.bags||0,'')}</tbody></table><p style="margin:12px 0 0">${mem.map(m=>esc(m.ten)+(m.tr?' <span class="muted">(nhóm trưởng)</span>':'')).join(', ')}</p></div>`};
