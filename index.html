@@ -302,10 +302,14 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;color:var(--mute)}.chips .chip b{color:var(--ink);margin-left:4px}
 .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
 .gcard{padding:16px 18px;box-shadow:inset 5px 0 0 var(--zc,var(--line))}.gcard .cn-top{gap:10px}.gcard .cn-top .ico{width:38px;height:38px;margin:0}
+.whob{cursor:pointer}.whob:hover,.whob:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--aqua) 50%,transparent)}
+.acp{top:84px;bottom:auto;right:18px}.acdl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 4px;font-size:15px}.acdl dt{color:var(--mute)}.acdl dd{margin:0}.acg{display:inline-flex;align-items:center;gap:6px}.acg .ico{width:28px;height:28px;margin:0}
+.acp h4{margin:14px 0 6px;font-size:16px;display:flex;align-items:baseline;gap:10px}.acx{font-family:Lora,serif;font-size:20px;color:var(--aquad)}.acbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:600px){.acp{top:0}}
 .tlfab{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;padding:5px 16px 5px 5px;border-radius:999px;background:var(--paper);border:2px solid var(--aqua);box-shadow:0 6px 22px rgba(0,0,0,.16);font:600 15px "Be Vietnam Pro",sans-serif;color:var(--aquad);cursor:pointer}.tlfab[hidden]{display:none}.tlfab img{animation:hcbob 3.2s ease-in-out infinite}
 .tlp{position:fixed;right:18px;bottom:86px;z-index:60;width:min(430px,calc(100vw - 36px));max-height:min(680px,calc(100vh - 110px));overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.22);padding:0 16px 16px}.tlp[hidden]{display:none}
 .tlhd{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;margin:0 -16px 6px;padding:10px 12px 10px 16px;background:var(--aquat);border-bottom:1px solid var(--line)}.tlhd b{font-family:Lora,serif;font-size:18px;flex:1}.tlhd button{border:0;background:none;font-size:26px;line-height:1;padding:4px 10px;cursor:pointer;color:var(--ink);min-height:40px}
-.tlp .btn{background:var(--aqua);border-color:var(--aqua);color:#123e41}.tlsec{padding:10px 0;border-bottom:1px solid var(--line)}.tlsec:last-child{border-bottom:0}.tlsec h3{font-size:17px;margin:0 0 6px}.tlsec summary{cursor:pointer;font-weight:600}.tlsec ul{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+.tlp .btn{min-height:42px;background:var(--aqua);border-color:var(--aqua);color:#123e41}.tlsec{padding:10px 0;border-bottom:1px solid var(--line)}.tlsec:last-child{border-bottom:0}.tlsec h3{font-size:17px;margin:0 0 6px}.tlsec summary{cursor:pointer;font-weight:600}.tlsec ul{margin:8px 0 0;padding-left:20px;font-size:14.5px}
 @media(max-width:600px){.tlp{inset:0;width:auto;max-height:none;border-radius:0;border:0}.tlfab{right:12px;bottom:12px;padding:4px}.tlfab span{display:none}}
 .aiout{display:grid;gap:12px;margin-top:14px}.aiout .qa{border-top:1px solid var(--line);padding-top:10px}.aiout .qq{font-weight:600;margin:0 0 4px}.aiout .aa p{margin:4px 0}.aiout .aa ul{margin:4px 0;padding-left:20px}.mref{display:inline-block;font-size:12px;padding:0 6px;border-radius:999px;background:var(--aquat);color:var(--aquad);white-space:nowrap}
 .lkr{margin-top:12px;display:grid;gap:10px}.lkr .hit{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}.lkr .hit b{font-family:Lora,serif;font-size:16px}.lkr .hit small{display:block;color:var(--mute);font-size:12.5px}.lkr .hit p{margin:4px 0 6px;font-size:14.5px}.lkr mark{background:color-mix(in srgb,var(--aqua) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}.lkr .hit button{font-size:13.5px;padding:4px 12px;min-height:32px}.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--aqua)}100%{box-shadow:none}}
@@ -957,6 +961,10 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
  </div>
 </section>
 </main>
+<div id="acp" class="tlp acp" role="dialog" aria-label="Tài khoản của em" hidden>
+ <div class="tlhd"><b>Tài khoản của em</b><button id="acx" type="button" aria-label="Đóng">×</button></div>
+ <div id="acb"></div>
+</div>
 <button id="tlfab" class="tlfab" type="button" aria-label="Mở Trợ lý Sales Lab" aria-expanded="false" hidden><img src="img/troly.svg" alt="" width="48" height="48"><span>Trợ lý Sales Lab</span></button>
 <div id="tlp" class="tlp" role="dialog" aria-label="Trợ lý Sales Lab" hidden>
  <div class="tlhd"><img src="img/troly.svg" alt="" width="40" height="40"><b>Trợ lý Sales Lab</b><button id="tlx" type="button" aria-label="Đóng">×</button></div>
@@ -1473,6 +1481,25 @@ if(isGV){ $('#lg').addEventListener('change',async e=>{const t=e.target,i=+t.dat
   d.scrollIntoView({behavior:'smooth',block:'start'});});
 }
 {const w=$('#who');if(myG>=0)w.style.setProperty('--zc',zc(myG));w.innerHTML=role==='gv'?'<b>Giảng viên</b>':(myG>=0?icon(myG,'Biểu tượng nhóm '+(myG+1)):'')+`<b>${esc(ME.ten||'')}${myG>=0?' · Nhóm '+(myG+1)+' · '+zd[myG]:''}</b>`}
+// Tài khoản của em: bấm vào tên ở đầu trang
+if(!isGV){const w=$('#who');w.setAttribute('role','button');w.tabIndex=0;w.title='Xem tài khoản';w.classList.add('whob');
+ const acc=()=>{const g=myG,wn=k=>Object.values(store.get(k,{})).filter(x=>String(x).trim()).length,W=[wn('sl-ben'),wn('sl-sm2'),wn('sl-w3')],O=['sl-nv','sl-nv2','sl-c3ok'].map(k=>!!store.get(k,false)),Q=['sl-qz','sl-qz2','sl-qz3'].map(k=>store.get(k,null)),
+   b=+((me.px||{}).bonus)||0,open=[true,pv('ch2')<99&&curB()>=pv('ch2'),pv('ch3')<99&&curB()>=pv('ch3')];
+  let tot=b;const rows=[0,1,2].map(i=>{const t2=W[i]>=3?10:0,t3=O[i]?10:0,qz=Q[i]?Math.min(10,+Q[i].best||0):0;tot+=t2+t3+qz;
+   return open[i]||t2||t3||qz?`<tr><td>Chương ${i+1}</td><td>${t2?'Đã qua':'<span class="muted">Chưa</span>'}</td><td>${t3?'Đã qua':'<span class="muted">Chưa</span>'}</td><td class="n">${Q[i]?Q[i].best+'/10':'<span class="muted">–</span>'}</td></tr>`:`<tr><td>Chương ${i+1}</td><td colspan="3" class="muted">Chưa mở</td></tr>`}).join('');
+  const mem=(me.roster||[]);
+  $('#acb').innerHTML=`<dl class="acdl"><dt>Họ và tên</dt><dd>${esc(ME.ten||'')}</dd><dt>Mã sinh viên</dt><dd>${esc(ME.ma||'')} <span class="muted">(tên đăng nhập)</span></dd><dt>Lớp</dt><dd>${esc($('#clsname').textContent)}</dd>
+   <dt>Nhóm</dt><dd>${g>=0?`<span class="acg" style="--zc:${zc(g)}">${icon(g,'')}Nhóm ${g+1} · ${zd[g]}</span>${ME.tr?' <span class="ntb">Nhóm trưởng</span>':''}`:'<span class="muted">Chờ cô chia nhóm</span>'}</dd>
+   ${g>=0&&mem.length?`<dt>Thành viên</dt><dd>${mem.map(m=>esc(m.ten)+(m.tr?' <span class="muted">(nhóm trưởng)</span>':'')).join(', ')}</dd>`:''}</dl>
+   <h4>Xu cá nhân <b class="acx">${tot} xu</b></h4><div class="scroll"><table class="rt"><thead><tr><th>Chương</th><th>Trạm 2</th><th>Trạm 3</th><th>Trắc nghiệm</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <p class="muted" style="margin:8px 0 0;font-size:14px">Cô thưởng: ${b} xu. Bảng đầy đủ ở Sales League.</p>
+   <h4>Mật khẩu</h4><p style="margin:0;font-size:14.5px">Quên hoặc muốn đổi mật khẩu, em nhắn cô để được cấp lại.</p>
+   <div class="acbtn"><button class="btn" type="button" id="acl">Xem Sales League</button><button id="aco" type="button">Đăng xuất</button></div>`;
+  $('#acl').addEventListener('click',()=>{accOpen(false);location.hash='#league'});$('#aco').addEventListener('click',logout)};
+ const accOpen=v=>{if(v)acc();$('#acp').hidden=!v;w.setAttribute('aria-expanded',String(v))};
+ w.addEventListener('click',()=>accOpen($('#acp').hidden));w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();accOpen($('#acp').hidden)}});
+ $('#acx').addEventListener('click',()=>accOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#acp').hidden)accOpen(false)});
+ document.addEventListener('click',e=>{if(!$('#acp').hidden&&!e.target.closest('#acp,#who'))accOpen(false)})}
 
 
 const sc12=[
