@@ -352,7 +352,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 </header>
 <nav><div class="wrap">
  <a href="#thu-vien">Tổng quan</a>
- <a href="#hoi-bai">Hỏi bài giảng</a>
+ <a href="#hoi-bai">Trợ lý Sales Lab</a>
  <a href="#thuc-hanh">Trạm thực hành</a>
  <a href="#league">Sales League</a>
  <a href="#on-tap">Ôn tập</a>
@@ -679,7 +679,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 <section id="hoi-bai" data-pub="hb">
  <div class="grid2">
   <div>
-   <h2>Hỏi bài giảng</h2>
+   <h2>Trợ lý Sales Lab</h2>
    <h3>Quy tắc dùng AI trong môn</h3>
    <ul>
     <li>AI giúp hiểu bài và luyện tập. Bài nộp là bài của các em.</li>
@@ -692,7 +692,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
    <input id="lkq" type="search" placeholder="Gõ từ khóa, ví dụ: LAST, xung đột kênh, SMART" aria-label="Tra cứu bài giảng" autocomplete="off" style="width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)">
    <div id="lkr" class="lkr" aria-live="polite"></div>
   </div>
-  <div class="card" id="aibox" hidden><h3>Hỏi trợ lý AI</h3><p class="muted" id="aist" style="margin:4px 0 10px"></p>
+  <div class="card" id="aibox" hidden><h3>Hỏi trợ lý</h3><p class="muted" id="aist" style="margin:4px 0 10px"></p>
    <form id="aif"><textarea id="aiin" rows="3" maxlength="400" placeholder="Ví dụ: Phân biệt nhân viên tiếp nhận đơn hàng và nhân viên tạo nhu cầu mua" aria-label="Câu hỏi cho trợ lý" style="width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)"></textarea>
    <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><button class="btn" id="aigo" type="submit">Hỏi</button><span class="fb" id="aifb" role="status"></span></div></form>
    <div id="aigv" hidden style="margin-top:10px;font-size:14px"><label>Số câu mỗi sinh viên được hỏi trong ngày <input id="aimax" type="number" min="0" max="20" style="width:70px"></label> <button id="aisave" type="button">Lưu</button> <span class="muted">0 = tắt với sinh viên</span></div>
@@ -1308,7 +1308,7 @@ const PUBG=[['Tổng quan · Chương 1',{qt:'Quy trình bán hàng tại cửa 
  ['Tổng quan · Chương 2',{ch2:'Cả Chương 2',c2qt:'Quy trình lập kế hoạch bán hàng',c211:'2.1.1 Lập kế hoạch bán hàng',c212:'2.1.2 Tổ chức bán hàng',c213:'2.1.3 Kiểm soát bán hàng',c221:'2.2.1 Lực lượng bán hàng',c223:'2.2.2–2.2.3 Phân tích công việc, tuyển dụng',c224:'2.2.4 Đào tạo',c225:'2.2.5 Đánh giá',c226:'2.2.6 Tạo động lực',c2sm:'Mục tiêu SMART',c2mh:'Năm mô hình tổ chức',c2ql:'Quy mô lực lượng bán hàng',c2tl:'Sáu hình thức trả lương',c2gl:'Thuật ngữ Chương 2',c2qz:'Trắc nghiệm Chương 2'}],
  ['Tổng quan · Chương 3',{ch3:'Cả Chương 3',c3qt:'Quy trình thiết kế kênh',c31a:'3.1 Yếu tố ảnh hưởng và mục tiêu',c31b:'3.1 Cấu trúc và thành viên kênh',c321:'3.2.1 Mạng lưới kho',c322:'3.2 Cửa hàng bán lẻ và thiết bị',c331:'3.3.1 Công nghệ thông tin',c332:'3.3.2 Công nghệ khác',c3dr:'Ba chiến lược độ rộng kênh',c3tv:'Lựa chọn thành viên kênh',c3kho:'Bốn bước thiết kế mạng lưới kho',c3cn:'Công nghệ trong logistics',c3gl:'Thuật ngữ Chương 3',c3qz:'Trắc nghiệm Chương 3'}],
  ['Trạm thực hành',{tm:'Túi mù',t1:'Trạm 1 · Khách hàng AI',t2:'Trạm 2 · Câu nói lợi ích',t3:'Trạm 3 · Ai là ai',t2c2:'Trạm 2 · Chương 2 · Mục tiêu SMART',t3c2:'Trạm 3 · Chương 2 · Ai là ai',t2c3:'Trạm 2 · Chương 3 · Chọn kênh',t3c3:'Trạm 3 · Chương 3 · Ai là ai'}],
- ['Mục khác',{hb:'Hỏi bài giảng',ot:'Ôn tập',tl:'Thư viện (tài liệu)'}]];
+ ['Mục khác',{hb:'Trợ lý Sales Lab',ot:'Ôn tập',tl:'Thư viện (tài liệu)'}]];
 const STN=Object.assign({},...PUBG.map(x=>x[1])),PDEF={ch2:99,t2c2:99,t3c2:99,ch3:99,t2c3:99,t3c3:99};
 let plan=me.plan||{cur:null,open:{tm:1,t1:2,t2:1,t3:1,ot:7}};setBD(plan.dates);const pv=k=>{const v=plan.open[k];return typeof v==='number'?v:(PDEF[k]??0)};
 const autoB=()=>{const t=Date.now();let c=0;BD.forEach((d,i)=>{if(t>=d.getTime())c=i+1});return c};
