@@ -349,12 +349,12 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
  </div>
 </header>
 <nav><div class="wrap">
- <a href="#thu-vien">Thư viện</a>
+ <a href="#thu-vien">Tổng quan</a>
  <a href="#hoi-bai">Hỏi bài giảng</a>
  <a href="#thuc-hanh">Trạm thực hành</a>
  <a href="#league">Sales League</a>
  <a href="#on-tap">Ôn tập</a>
- <a href="#tai-lieu">Tài liệu</a>
+ <a href="#tai-lieu">Thư viện</a>
  <a href="#gv" id="gvnav" hidden>Giảng viên</a>
 </div></nav>
 
@@ -922,7 +922,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 
 <!-- TÀI LIỆU -->
 <section id="tai-lieu" data-pub="tl">
- <h2>Tài liệu</h2>
+ <h2>Thư viện</h2>
  <div class="grid2 docs" style="margin-top:16px">
   <div class="card"><h3>Giáo trình</h3><ul class="refs dl">
    <li><span class="k">Chính</span><a href="https://drive.google.com/file/d/1JgAf71715hLc3JS31Z1D68UBONKjbFLN/view?usp=sharing"><b>Bài giảng Quản trị bán hàng và phân phối sản phẩm</b></a> <i>(Trần Thị Thập, Lê Thị Bích Ngọc, Học viện Công nghệ Bưu chính Viễn thông, 12/2025; PDF)</i><br><span class="muted">Chương 1 tổng quan, Chương 2 quản trị bán hàng, Chương 3 phân phối sản phẩm.</span></li>
@@ -1300,11 +1300,11 @@ syncCh();
 
 const NB=10,BD0=['2027-01-12','2027-01-16','2027-01-19','2027-01-23','2027-01-26','2027-02-23','2027-03-02','2027-03-09','2027-03-16','2027-03-23'],THU=['CN','T2','T3','T4','T5','T6','T7'];
 let BD=[],BDs=[],BDt=[];const setBD=a=>{const v=Array.isArray(a)&&a.length===NB&&a.every(x=>/^\d{4}-\d\d-\d\d$/.test(x))?a:BD0;BD=v.map(x=>{const [y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)});BDs=BD.map(d=>d.getDate()+'/'+(d.getMonth()+1));BDt=BD.map(d=>THU[d.getDay()])};
-const PUBG=[['Thư viện · Chương 1',{qt:'Quy trình bán hàng tại cửa hàng',c11:'1.1 Bán hàng',c12:'1.2 Quản trị bán hàng',c13:'1.3 Phân phối sản phẩm',kenh:'Kênh phân phối thị trường tiêu dùng',kenh2:'Kênh phân phối thị trường công nghiệp',last:'Xử lý phản đối LAST',gl:'Thuật ngữ Chương 1',qz:'Trắc nghiệm Chương 1'}],
- ['Thư viện · Chương 2',{ch2:'Cả Chương 2',c2qt:'Quy trình lập kế hoạch bán hàng',c211:'2.1.1 Lập kế hoạch bán hàng',c212:'2.1.2 Tổ chức bán hàng',c213:'2.1.3 Kiểm soát bán hàng',c221:'2.2.1 Lực lượng bán hàng',c223:'2.2.2–2.2.3 Phân tích công việc, tuyển dụng',c224:'2.2.4 Đào tạo',c225:'2.2.5 Đánh giá',c226:'2.2.6 Tạo động lực',c2sm:'Mục tiêu SMART',c2mh:'Năm mô hình tổ chức',c2ql:'Quy mô lực lượng bán hàng',c2tl:'Sáu hình thức trả lương',c2gl:'Thuật ngữ Chương 2',c2qz:'Trắc nghiệm Chương 2'}],
- ['Thư viện · Chương 3',{ch3:'Cả Chương 3',c3qt:'Quy trình thiết kế kênh',c31a:'3.1 Yếu tố ảnh hưởng và mục tiêu',c31b:'3.1 Cấu trúc và thành viên kênh',c321:'3.2.1 Mạng lưới kho',c322:'3.2 Cửa hàng bán lẻ và thiết bị',c331:'3.3.1 Công nghệ thông tin',c332:'3.3.2 Công nghệ khác',c3dr:'Ba chiến lược độ rộng kênh',c3tv:'Lựa chọn thành viên kênh',c3kho:'Bốn bước thiết kế mạng lưới kho',c3cn:'Công nghệ trong logistics',c3gl:'Thuật ngữ Chương 3',c3qz:'Trắc nghiệm Chương 3'}],
+const PUBG=[['Tổng quan · Chương 1',{qt:'Quy trình bán hàng tại cửa hàng',c11:'1.1 Bán hàng',c12:'1.2 Quản trị bán hàng',c13:'1.3 Phân phối sản phẩm',kenh:'Kênh phân phối thị trường tiêu dùng',kenh2:'Kênh phân phối thị trường công nghiệp',last:'Xử lý phản đối LAST',gl:'Thuật ngữ Chương 1',qz:'Trắc nghiệm Chương 1'}],
+ ['Tổng quan · Chương 2',{ch2:'Cả Chương 2',c2qt:'Quy trình lập kế hoạch bán hàng',c211:'2.1.1 Lập kế hoạch bán hàng',c212:'2.1.2 Tổ chức bán hàng',c213:'2.1.3 Kiểm soát bán hàng',c221:'2.2.1 Lực lượng bán hàng',c223:'2.2.2–2.2.3 Phân tích công việc, tuyển dụng',c224:'2.2.4 Đào tạo',c225:'2.2.5 Đánh giá',c226:'2.2.6 Tạo động lực',c2sm:'Mục tiêu SMART',c2mh:'Năm mô hình tổ chức',c2ql:'Quy mô lực lượng bán hàng',c2tl:'Sáu hình thức trả lương',c2gl:'Thuật ngữ Chương 2',c2qz:'Trắc nghiệm Chương 2'}],
+ ['Tổng quan · Chương 3',{ch3:'Cả Chương 3',c3qt:'Quy trình thiết kế kênh',c31a:'3.1 Yếu tố ảnh hưởng và mục tiêu',c31b:'3.1 Cấu trúc và thành viên kênh',c321:'3.2.1 Mạng lưới kho',c322:'3.2 Cửa hàng bán lẻ và thiết bị',c331:'3.3.1 Công nghệ thông tin',c332:'3.3.2 Công nghệ khác',c3dr:'Ba chiến lược độ rộng kênh',c3tv:'Lựa chọn thành viên kênh',c3kho:'Bốn bước thiết kế mạng lưới kho',c3cn:'Công nghệ trong logistics',c3gl:'Thuật ngữ Chương 3',c3qz:'Trắc nghiệm Chương 3'}],
  ['Trạm thực hành',{tm:'Túi mù',t1:'Trạm 1 · Khách hàng AI',t2:'Trạm 2 · Câu nói lợi ích',t3:'Trạm 3 · Ai là ai',t2c2:'Trạm 2 · Chương 2 · Mục tiêu SMART',t3c2:'Trạm 3 · Chương 2 · Ai là ai',t2c3:'Trạm 2 · Chương 3 · Chọn kênh',t3c3:'Trạm 3 · Chương 3 · Ai là ai'}],
- ['Mục khác',{hb:'Hỏi bài giảng',ot:'Ôn tập',tl:'Tài liệu'}]];
+ ['Mục khác',{hb:'Hỏi bài giảng',ot:'Ôn tập',tl:'Thư viện (tài liệu)'}]];
 const STN=Object.assign({},...PUBG.map(x=>x[1])),PDEF={ch2:99,t2c2:99,t3c2:99,ch3:99,t2c3:99,t3c3:99};
 let plan=me.plan||{cur:null,open:{tm:1,t1:2,t2:1,t3:1,ot:7}};setBD(plan.dates);const pv=k=>{const v=plan.open[k];return typeof v==='number'?v:(PDEF[k]??0)};
 const autoB=()=>{const t=Date.now();let c=0;BD.forEach((d,i)=>{if(t>=d.getTime())c=i+1});return c};
@@ -1312,7 +1312,7 @@ const curB=()=>typeof plan.cur==='number'?plan.cur:autoB();
 const applyPlan=()=>{const c=curB();document.querySelectorAll('.card[data-st],section[data-st],[data-pub]').forEach(el=>{const k=el.dataset.pub||el.dataset.st,o=pv(k),hid=o>=99,lk=!hid&&c<o;let n=el.querySelector(':scope>.lkn');
  if(!n){n=document.createElement('p');n.className='lkn';const h=el.querySelector(':scope>h3,:scope>h2');if(h)h.after(n);else el.prepend(n)}
  el.classList.toggle('lockd',lk&&!isGV);el.classList.toggle('pubx',hid&&!isGV);
- n.textContent=isGV?(hid?'Đang ẩn với sinh viên':lk?`Sinh viên chưa thấy: mở ở buổi ${o} (${BDs[o-1]})`:o>0?`Sinh viên đã thấy từ buổi ${o}`:''):(lk?`Mở ở buổi ${o} (${BDs[o-1]})`:'');n.hidden=!n.textContent});syncCh()};
+ n.textContent=isGV?(hid?'Đang ẩn với sinh viên':lk?`Sinh viên chưa thấy: mở ở buổi ${o} (${BDs[o-1]})`:o>0?`Sinh viên đã thấy từ buổi ${o}`:''):(lk?`Mở ở buổi ${o} (${BDs[o-1]})`:'');n.hidden=!n.textContent;if(el.matches('section[id]')){const a=document.querySelector(`nav a[href="#${el.id}"]`);if(a)a.hidden=(hid||lk)&&!isGV}});syncCh()};
 applyPlan();
 if(isGV){const GU=[
  'Điểm danh. Học xong 1.1, sinh viên tự làm Trạm 2 và Trạm 3 trên máy của mình. Cuối buổi: Túi mù, bấm Mở lượt 1, nhóm quay, đủ 12 nhóm thì đóng vòng quay.',
