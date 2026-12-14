@@ -1493,9 +1493,14 @@ if(!isGV){const w=$('#who');w.setAttribute('role','button');w.tabIndex=0;w.title
    ${g>=0&&mem.length?`<dt>Thành viên</dt><dd>${mem.map(m=>esc(m.ten)+(m.tr?' <span class="muted">(nhóm trưởng)</span>':'')).join(', ')}</dd>`:''}</dl>
    <h4>Xu cá nhân <b class="acx">${tot} xu</b></h4><div class="scroll"><table class="rt"><thead><tr><th>Chương</th><th>Trạm 2</th><th>Trạm 3</th><th>Trắc nghiệm</th></tr></thead><tbody>${rows}</tbody></table></div>
    <p class="muted" style="margin:8px 0 0;font-size:14px">Cô thưởng: ${b} xu. Bảng đầy đủ ở Sales League.</p>
-   <h4>Mật khẩu</h4><p style="margin:0;font-size:14.5px">Quên hoặc muốn đổi mật khẩu, em nhắn cô để được cấp lại.</p>
+   <h4>Mật khẩu</h4><p style="margin:0;font-size:14.5px" id="pwnote">Quên hoặc muốn đổi mật khẩu, em nhắn cô để được cấp lại.</p>
+   <form id="pwf" class="fm" hidden style="margin-top:6px"><label>Mật khẩu hiện tại<input type="password" id="pwo" autocomplete="current-password" required></label><label>Mật khẩu mới (ít nhất 6 ký tự, có chữ và số)<input type="password" id="pwn" autocomplete="new-password" required></label><label>Nhập lại mật khẩu mới<input type="password" id="pwn2" autocomplete="new-password" required></label><div><button class="btn" type="submit">Đổi mật khẩu</button> <span class="fb" id="pwfb" role="status"></span></div></form>
    <div class="acbtn"><button class="btn" type="button" id="acl">Xem Sales League</button><button id="aco" type="button">Đăng xuất</button></div>`;
-  $('#acl').addEventListener('click',()=>{accOpen(false);location.hash='#league'});$('#aco').addEventListener('click',logout)};
+  $('#acl').addEventListener('click',()=>{accOpen(false);location.hash='#league'});
+  call('pass',{probe:1}).then(r=>{if(r&&r.ok){$('#pwf').hidden=false;$('#pwnote').textContent='Quên mật khẩu thì em nhắn cô để được cấp lại.'}}).catch(()=>{});
+  $('#pwf').addEventListener('submit',async e=>{e.preventDefault();const o=$('#pwo').value,n=$('#pwn').value,n2=$('#pwn2').value,fb=$('#pwfb');
+   if(n!==n2){fb.textContent='Hai lần nhập mật khẩu mới chưa khớp.';return}if(n.length<6||!/[A-Za-z]/.test(n)||!/\d/.test(n)){fb.textContent='Mật khẩu mới cần ít nhất 6 ký tự, có cả chữ và số.';return}
+   fb.textContent='Đang đổi…';try{const r=await call('pass',{old:o,nw:n});if(r.ok){fb.textContent='Đã đổi mật khẩu. Lần đăng nhập sau em dùng mật khẩu mới.';$('#pwf').reset()}else fb.textContent=r.err||'Chưa đổi được.'}catch(x){fb.textContent='Chưa kết nối được, em thử lại nhé.'}});$('#aco').addEventListener('click',logout)};
  const accOpen=v=>{if(v)acc();$('#acp').hidden=!v;w.setAttribute('aria-expanded',String(v))};
  w.addEventListener('click',()=>accOpen($('#acp').hidden));w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();accOpen($('#acp').hidden)}});
  $('#acx').addEventListener('click',()=>accOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#acp').hidden)accOpen(false)});
