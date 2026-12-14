@@ -302,6 +302,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;color:var(--mute)}.chips .chip b{color:var(--ink);margin-left:4px}
 .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
 .gcard{padding:16px 18px;box-shadow:inset 5px 0 0 var(--zc,var(--line))}.gcard .cn-top{gap:10px}.gcard .cn-top .ico{width:38px;height:38px;margin:0}
+.lkr{margin-top:12px;display:grid;gap:10px}.lkr .hit{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}.lkr .hit b{font-family:Lora,serif;font-size:16px}.lkr .hit small{display:block;color:var(--mute);font-size:12.5px}.lkr .hit p{margin:4px 0 6px;font-size:14.5px}.lkr mark{background:color-mix(in srgb,var(--aqua) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}.lkr .hit button{font-size:13.5px;padding:4px 12px;min-height:32px}.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--aqua)}100%{box-shadow:none}}
 .gsxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin-top:10px;font-size:14px}.gsxl label{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:3px 8px;border-radius:8px}.gsxl label.q{background:color-mix(in srgb,var(--aqua) 22%,var(--paper))}.gsxl select{font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}.gsex{font-size:12.5px;color:var(--mute);margin:-4px 0 6px}.gsex.off{color:#9b1c1c}
 .gcnt{margin-left:auto;font-size:13px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--zc,#888) 14%,var(--paper));white-space:nowrap}.gcnt.off{background:#fde2e2;color:#9b1c1c}
 .gcard ol{margin:10px 0 0;padding-left:20px}.gcard li{margin-bottom:4px}.gcard li small{display:block;color:var(--mute);font-size:12.5px}
@@ -677,7 +678,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 <section id="hoi-bai" data-pub="hb">
  <div class="grid2">
   <div>
-   <h2>Hỏi trợ lý bài giảng</h2>
+   <h2>Hỏi bài giảng</h2>
    <h3>Quy tắc dùng AI trong môn</h3>
    <ul>
     <li>AI giúp hiểu bài và luyện tập. Bài nộp là bài của các em.</li>
@@ -686,10 +687,11 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
    </ul>
   </div>
   <div class="card">
-   <h3>Câu hỏi mẫu, bấm để sao chép</h3>
-   <div id="asks"></div>
-   <p class="fb" id="askfb"></p>
+   <h3>Tra cứu bài giảng</h3>
+   <input id="lkq" type="search" placeholder="Gõ từ khóa, ví dụ: LAST, xung đột kênh, SMART" aria-label="Tra cứu bài giảng" autocomplete="off" style="width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--paper);color:var(--ink)">
+   <div id="lkr" class="lkr" aria-live="polite"></div>
   </div>
+  <div class="card" id="aibox" hidden><h3>Hỏi trợ lý AI theo bài giảng</h3><p class="muted" style="margin:4px 0 10px">Trợ lý chỉ trả lời dựa trên bài giảng của học phần và ghi rõ trích từ đâu.</p><a class="btn" id="ailink" target="_blank" rel="noopener">Mở trợ lý</a></div>
  </div>
 </section>
 
@@ -1140,11 +1142,8 @@ $('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#qzn').addEventListener('click',qzNew);
 qzNew();
 
-const asks=['Giải thích 3 loại nhân viên bán hàng theo tiếp cận hướng thị trường, mỗi loại cho một ví dụ ở Việt Nam.','So sánh bán hàng và marketing theo 4 điểm khác biệt trong bài giảng.','Cho em 5 câu hỏi trắc nghiệm về quy trình bán hàng tại cửa hàng, kèm đáp án.','Tóm tắt mục 1.3.3 các hành vi trong kênh phân phối thành một bảng.','Câu nói lợi ích khác đặc điểm sản phẩm ở chỗ nào? Lấy ví dụ một hộp quà Tết.'];
-$('#asks').innerHTML=asks.map((a,i)=>`<button data-i="${i}" style="display:block;width:100%;text-align:left;margin-bottom:8px">${a}</button>`).join('');
 const fail='Không sao chép được, em bôi đen rồi sao chép nhé.';
 const copy=(t,el)=>{try{navigator.clipboard.writeText(t).then(()=>{el.textContent='Đã sao chép.'},()=>{el.textContent=fail})}catch(e){el.textContent=fail}};
-$('#asks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(asks[+b.dataset.i],$('#askfb'))});
 
 const BEN=[
 ['Quà Tết','Hộp quà Xuân An','Có túi giấy và thiệp in sẵn','Chị nhân viên văn phòng mua quà biếu sếp','Chị cầm đi biếu được ngay, không mất thời gian gói lại mà vẫn lịch sự.'],
@@ -1314,6 +1313,27 @@ const applyPlan=()=>{const c=curB();document.querySelectorAll('.card[data-st],se
  el.classList.toggle('lockd',lk&&!isGV);el.classList.toggle('pubx',hid&&!isGV);
  n.textContent=isGV?(hid?'Đang ẩn với sinh viên':lk?`Sinh viên chưa thấy: mở ở buổi ${o} (${BDs[o-1]})`:o>0?`Sinh viên đã thấy từ buổi ${o}`:''):(lk?`Mở ở buổi ${o} (${BDs[o-1]})`:'');n.hidden=!n.textContent;if(el.matches('section[id]')){const a=document.querySelector(`nav a[href="#${el.id}"]`);if(a)a.hidden=(hid||lk)&&!isGV}});syncCh()};
 applyPlan();
+
+// Tra cứu bài giảng: tìm trong nội dung tab Tổng quan và thuật ngữ, bỏ qua mục sinh viên chưa được mở
+const fold=c=>c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const fmap=t=>{let f='',m=[];for(let i=0;i<t.length;i++){const x=fold(t[i]);for(const y of x){f+=y;m.push(i)}}return [f,m]};
+const lkUnits=()=>{const U=[],ok=el=>isGV||!el.closest('.pubx,.lockd');
+ document.querySelectorAll('#thu-vien .chp .card').forEach(c=>{if(!ok(c)||c.matches('[data-pub$=qz]')||c.querySelector('input,textarea,select,.terms,[data-pub$=qz]'))return;const h=c.querySelector('h3,h2'),tg=c.querySelector('.tag');
+  U.push({el:c,ch:c.closest('.chp').dataset.ch,t:(h?h.textContent:'').trim(),tag:tg?tg.textContent.trim():'',x:c.textContent.replace(/\s+/g,' ').trim()})});
+ [[typeof terms!=='undefined'?terms:[],'1','#terms'],[TERMS2,'2','#terms2'],[TERMS3,'3','#terms3']].forEach(([A,ch,id])=>{const box=document.querySelector(id);if(!box||!ok(box))return;
+  A.forEach(([a,b])=>U.push({el:box,ch,t:a,tag:'Thuật ngữ',x:a+'. '+b,term:a}))});return U};
+const lkSnip=(x,ws)=>{const [f,m]=fmap(x);let p=f.indexOf(ws[0]);if(p<0)p=0;const s0=Math.max(0,m[p]-70),e0=Math.min(x.length,(m[p]||0)+170);let t=(s0?'…':'')+x.slice(s0,e0)+(e0<x.length?'…':'');
+ let h=esc(t);ws.forEach(w=>{if(w.length<2)return;const [ft,mt]=fmap(h);let out='',last=0,k=0;while((k=ft.indexOf(w,k))>=0){const a=mt[k],b=mt[k+w.length-1]+1;if(h.slice(a,b).includes('&')||a<last){k++;continue}out+=h.slice(last,a)+'<mark>'+h.slice(a,b)+'</mark>';last=b;k+=w.length}h=out+h.slice(last)});return h};
+let LKU=[];
+const lkRun=()=>{const q=$('#lkq').value.trim(),ws=fold(q).split(/\s+/).filter(Boolean);if(!ws.length){$('#lkr').innerHTML='';return}
+ LKU=lkUnits();const R=LKU.map((u,i)=>{const ft=fold(u.t),fx=fold(u.x);if(!ws.every(w=>fx.includes(w)||ft.includes(w)))return null;
+  return {i,u,s:ws.reduce((a,w)=>a+(ft.includes(w)?5:0)+(fx.split(w).length-1),0)+(fold(u.t)===fold(q)?20:0)}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,8);
+ $('#lkr').innerHTML=R.length?R.map(({i,u})=>`<div class="hit"><b>${esc(u.t||u.tag)}</b><small>Chương ${u.ch}${u.tag&&u.t?' · '+esc(u.tag):''}</small><p>${lkSnip(u.x,ws)}</p><button data-k="${i}">Xem trong Tổng quan</button></div>`).join(''):'<p class="muted">Chưa thấy nội dung khớp. Thử từ khóa ngắn hơn, hoặc hỏi cô trên lớp.</p>'};
+$('#lkq').addEventListener('input',lkRun);
+const AI_URL='';if(/^https:\/\//.test(AI_URL)){$('#ailink').href=AI_URL;$('#aibox').hidden=false}
+$('#lkr').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const u=LKU[+b.dataset.k];if(!u)return;location.hash='#thu-vien';
+ setTimeout(()=>{showCh(u.ch);syncCh&&syncCh();if(u.term){const q=u.el.closest('.card')?.querySelector('input[type=search]');if(q){q.value=u.term;q.dispatchEvent(new Event('input',{bubbles:true}))}}
+  const el=u.term?(u.el.closest('.card')||u.el):u.el;el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')},60)});
 if(isGV){const GU=[
  'Điểm danh. Học xong 1.1, sinh viên tự làm Trạm 2 và Trạm 3 trên máy của mình. Cuối buổi: Túi mù, bấm Mở lượt 1, nhóm quay, đủ 12 nhóm thì đóng vòng quay.',
  'Điểm danh. Trạm 1, bấm Mở vòng quay: nhóm quay ra khách hàng AI, nhập vai và nộp bằng chứng trong tuần. Chấm Túi mù lượt 1 ở mục Hành trình nhóm.',
