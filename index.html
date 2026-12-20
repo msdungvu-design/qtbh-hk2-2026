@@ -864,7 +864,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
   <div style="margin-top:12px"><button class="btn" id="asave">Lưu điểm danh</button> <span class="fb" id="afb"></span></div>
  </div>
  <div class="card" style="margin-top:20px"><h3>Tổng hợp chuyên cần</h3>
-  <p class="muted">✓ có mặt · + được cộng · P vắng có phép · K vắng không phép</p>
+  <p class="muted">✓ có mặt · +5 có mặt và được 5 xu phát biểu · P vắng có phép · K vắng không phép</p>
   <div class="scroll"><table class="rt" id="ctab"></table></div>
   <div style="margin-top:12px"><button id="ccsv">Tải bảng tổng hợp (CSV mở bằng Excel)</button></div>
  </div>
@@ -873,11 +873,12 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
     <div class="row"><span>Điểm nền khi đi đủ</span><input type="number" min="0" max="10" step="0.5" data-c="base"></div>
     <div class="row"><span>Trừ mỗi buổi vắng có phép</span><input type="number" min="0" max="10" step="0.5" data-c="vcp"></div>
     <div class="row"><span>Trừ mỗi buổi vắng không phép</span><input type="number" min="0" max="10" step="0.5" data-c="vkp"></div>
-    <div class="row"><span>Số suất +1 mỗi buổi</span><input type="number" min="0" max="20" step="1" data-c="slots"></div>
+    <div class="row"><span>Số bạn được thưởng xu mỗi buổi (gợi ý)</span><input type="number" min="0" max="20" step="1" data-c="slots"></div>
+    <div class="row"><span>Số xu đổi 1 điểm</span><input type="number" min="1" max="20" step="1" data-c="xd"></div>
     <div class="row"><span>Điểm tối đa</span><input type="number" min="0" max="10" step="0.5" data-c="cap"></div>
     <div><button class="btn" type="submit">Lưu cách tính</button> <span class="fb" id="cfgfb"></span></div>
    </form>
-   <p class="muted" style="margin-top:10px">Điểm chuyên cần = điểm nền + số lần +1 − điểm trừ vắng, trong khoảng 0 đến điểm tối đa. Ba buổi liên tiếp có +1 (không chồng nhau) được +1 điểm bài tập nhóm, tối đa 2 lần.</p>
+   <p class="muted" style="margin-top:10px">Điểm chuyên cần = điểm nền − điểm trừ vắng + xu phát biểu ÷ số xu đổi 1 điểm, trong khoảng 0 đến điểm tối đa. Xu phát biểu cũng được cộng vào xu cá nhân ở Sales League.</p>
   </div></details>
  </div>
  <div class="gpane" data-gp="ht" hidden>
@@ -1730,38 +1731,39 @@ $('#spin').addEventListener('click',async()=>{if(busy)return;busy=true;$('#spin'
 rGate();
 if(!isGV)setInterval(async()=>{if(location.hash!=='#thuc-hanh'||busy||document.hidden)return;if(bags.some(x=>x.round===gate.round)&&!gate.open)return;try{const r=await call('gate',{cls});if(r.ok&&(r.gate.open!==gate.open||r.gate.round!==gate.round)){gate=r.gate;rGate()}}catch(x){}},15000);
 
-const CC=(cfg,att,ma)=>{const by={};att.filter(x=>x.ma===ma).forEach(x=>by[x.b]=x);let plus=0,pen=0,run=0,str=0;const cells=[];
- for(let b=1;b<=NB;b++){const x=by[b];if(!x){cells.push('');run=0;continue}if(x.plus){plus++;run++;if(run===3){str++;run=0}}else run=0;
-  if(x.st==='vcp')pen+=cfg.vcp;if(x.st==='vkp')pen+=cfg.vkp;cells.push(x.st==='vcp'?'P':x.st==='vkp'?'K':(x.plus?'+':'✓'))}
- const d=Math.max(0,Math.min(cfg.cap,cfg.base+plus-pen));return {cells,plus,pen,d,bt:Math.min(2,str)}};
+const CC=(cfg,att,ma)=>{const by={};att.filter(x=>x.ma===ma).forEach(x=>by[x.b]=x);let xu=0,pen=0;const cells=[];
+ for(let b=1;b<=NB;b++){const x=by[b];if(!x){cells.push('');continue}const p=x.st==='co'?(+x.plus||0):0;xu+=p;
+  if(x.st==='vcp')pen+=cfg.vcp;if(x.st==='vkp')pen+=cfg.vkp;cells.push(x.st==='vcp'?'P':x.st==='vkp'?'K':(p?'+'+p:'✓'))}
+ const xd=cfg.xd>0?cfg.xd:10,d=Math.max(0,Math.min(cfg.cap,cfg.base-pen+xu/xd));return {cells,xu,pen,d}};
 const fmt=n=>String(Math.round(n*10)/10).replace('.',',');
 if(isGV){
- let R=[],A=[],CF={base:6,vcp:1,vkp:2,slots:10,cap:10};
+ let R=[],A=[],CF={base:6,vcp:1,vkp:2,slots:10,cap:10,xd:10};
  $('#abuoi').innerHTML=BD.map((d,i)=>`<option value="${i+1}">Buổi ${i+1} · ${BDt[i]} ${BDs[i]}</option>`).join('');
- const loadAtt=async(o={})=>{const r=await call('att',Object.assign({cls},o));if(!r.ok)throw 0;R=r.roster;A=r.att;CF=r.cfg;rAll();return r};
+ const loadAtt=async(o={})=>{const r=await call('att',Object.assign({cls},o));if(!r.ok)throw 0;R=r.roster;A=r.att;CF=Object.assign({xd:10},r.cfg);rAll();return r};
  const rAll=()=>{document.querySelectorAll('#cfgf [data-c]').forEach(i=>i.value=CF[i.dataset.c]);rAtt();rSum()};
  const sorted=()=>R.slice().sort((a,b)=>{const f=t=>String(t).trim().split(/\s+/).pop();return f(a.ten).localeCompare(f(b.ten),'vi')||a.ten.localeCompare(b.ten,'vi')});
  const rAtt=()=>{const b=+$('#abuoi').value,by={};A.filter(x=>x.b===b).forEach(x=>by[x.ma]=x);
   if(!R.length){$('#atab').innerHTML='<tr><td class="muted">Chưa có danh sách lớp.</td></tr>';$('#aslot').textContent='';return}
-  $('#atab').innerHTML=`<thead><tr><th class="n">STT</th><th>Họ và tên</th><th>Mã SV</th><th>Lớp</th><th>Nhóm</th><th>Trạng thái</th><th>+1</th><th>Ghi chú</th></tr></thead><tbody>${sorted().map((x,k)=>{const v=by[x.ma]||{},prev=CC(CF,A.filter(y=>y.b<b),x.ma),full=prev.d>=CF.cap;
-   return `<tr data-ma="${esc(x.ma)}"><td class="n">${k+1}</td><td>${esc(x.ten)}</td><td>${esc(x.ma)}</td><td style="white-space:nowrap">${esc(x.lop||'')}</td><td style="white-space:nowrap">${x.g>=0?x.g+1+' · '+zd[x.g]:'—'}</td><td><select data-st style="min-height:36px;padding:4px 8px"><option value="">Chưa điểm danh</option><option value="co"${v.st==='co'?' selected':''}>Có mặt</option><option value="vcp"${v.st==='vcp'?' selected':''}>Vắng có phép</option><option value="vkp"${v.st==='vkp'?' selected':''}>Vắng không phép</option></select></td><td><input type="checkbox" data-plus${v.plus?' checked':''} style="width:20px;height:20px"></td><td class="muted">${full?'Đã đủ '+fmt(CF.cap)+' điểm, ưu tiên nhường suất':''}</td></tr>`}).join('')}</tbody>`;slot()};
- const slot=()=>{const n=document.querySelectorAll('#atab [data-plus]:checked').length,st=[...document.querySelectorAll('#atab [data-st]')].map(x=>x.value),c=v=>st.filter(x=>x===v).length;$('#aslot').textContent=`Có mặt ${c('co')} · Vắng có phép ${c('vcp')} · Vắng không phép ${c('vkp')} · Chưa điểm danh ${c('')} · Đã dùng ${n}/${CF.slots} suất +1`;
-  document.querySelectorAll('#atab [data-plus]').forEach(c=>{c.disabled=!c.checked&&n>=CF.slots})};
- $('#atab').addEventListener('change',e=>{const tr=e.target.closest('tr');if(e.target.matches('[data-plus]')){if(e.target.checked){const st=tr.querySelector('[data-st]');if(st.value!=='co')st.value='co'}slot()}
-  if(e.target.matches('[data-st]')&&e.target.value!=='co'){const c=tr.querySelector('[data-plus]');c.checked=false}slot()});
+  $('#atab').innerHTML=`<thead><tr><th class="n">STT</th><th>Họ và tên</th><th>Mã SV</th><th>Lớp</th><th>Nhóm</th><th>Trạng thái</th><th>Xu phát biểu</th><th>Ghi chú</th></tr></thead><tbody>${sorted().map((x,k)=>{const v=by[x.ma]||{},prev=CC(CF,A.filter(y=>y.b<b),x.ma),full=prev.d>=CF.cap;
+   return `<tr data-ma="${esc(x.ma)}"><td class="n">${k+1}</td><td>${esc(x.ten)}</td><td>${esc(x.ma)}</td><td style="white-space:nowrap">${esc(x.lop||'')}</td><td style="white-space:nowrap">${x.g>=0?x.g+1+' · '+zd[x.g]:'—'}</td><td><select data-st style="min-height:36px;padding:4px 8px"><option value="">Chưa điểm danh</option><option value="co"${v.st==='co'?' selected':''}>Có mặt</option><option value="vcp"${v.st==='vcp'?' selected':''}>Vắng có phép</option><option value="vkp"${v.st==='vkp'?' selected':''}>Vắng không phép</option></select></td><td><input type="number" data-plus min="0" max="20" step="1" value="${v.st==='co'&&v.plus?v.plus:''}" placeholder="0" style="width:70px;min-height:34px;padding:2px 6px" aria-label="Xu phát biểu của ${esc(x.ten)}"></td><td class="muted">${full?'Đã đủ '+fmt(CF.cap)+' điểm, ưu tiên nhường lượt':''}</td></tr>`}).join('')}</tbody>`;slot()};
+ const xv=i=>Math.max(0,Math.min(20,Math.round(+i.value||0)));
+ const slot=()=>{const P=[...document.querySelectorAll('#atab [data-plus]')].map(xv),n=P.filter(Boolean).length,sx=P.reduce((a,b)=>a+b,0),st=[...document.querySelectorAll('#atab [data-st]')].map(x=>x.value),c=v=>st.filter(x=>x===v).length;$('#aslot').textContent=`Có mặt ${c('co')} · Vắng có phép ${c('vcp')} · Vắng không phép ${c('vkp')} · Chưa điểm danh ${c('')} · Thưởng xu ${n}/${CF.slots} bạn, tổng ${sx} xu`};
+ $('#atab').addEventListener('change',e=>{const tr=e.target.closest('tr');if(e.target.matches('[data-plus]')){if(xv(e.target)){const st=tr.querySelector('[data-st]');if(st.value!=='co')st.value='co'}slot()}
+  if(e.target.matches('[data-st]')&&e.target.value!=='co'){const c=tr.querySelector('[data-plus]');c.value=''}slot()});
  $('#abuoi').addEventListener('change',rAtt);
  $('#aall').addEventListener('click',()=>{document.querySelectorAll('#atab [data-st]').forEach(x=>{if(!x.value)x.value='co'});slot()});
- $('#asave').addEventListener('click',async()=>{const b=+$('#abuoi').value,rows=[...document.querySelectorAll('#atab tr[data-ma]')].map(tr=>({ma:tr.dataset.ma,st:tr.querySelector('[data-st]').value,plus:tr.querySelector('[data-plus]').checked})).filter(x=>x.st);
+ $('#asave').addEventListener('click',async()=>{const b=+$('#abuoi').value,rows=[...document.querySelectorAll('#atab tr[data-ma]')].map(tr=>({ma:tr.dataset.ma,st:tr.querySelector('[data-st]').value,plus:xv(tr.querySelector('[data-plus]'))})).filter(x=>x.st);
   $('#afb').textContent='Đang lưu…';try{await loadAtt({b,rows});$('#abuoi').value=b;rAtt();$('#afb').textContent=`Đã lưu buổi ${b}: ${rows.length} sinh viên.`}catch(x){$('#afb').textContent='Chưa lưu được, cô thử lại nhé.'}});
  $('#cfgf').addEventListener('submit',async e=>{e.preventDefault();const c={};document.querySelectorAll('#cfgf [data-c]').forEach(i=>c[i.dataset.c]=+i.value);try{await loadAtt({cfg:c});$('#cfgfb').textContent='Đã lưu.'}catch(x){$('#cfgfb').textContent='Chưa lưu được.'}});
- const sumRows=()=>sorted().map(x=>{const c=CC(CF,A,x.ma);return [x.g>=0?x.g+1+' · '+zd[x.g]:'—',x.ten,x.ma,...c.cells,c.plus,c.pen,c.d,c.bt]});
- const rSum=()=>{$('#ctab').innerHTML=R.length?`<thead><tr><th>Nhóm</th><th>Họ và tên</th><th>Mã SV</th>${BD.map((d,i)=>`<th>B${i+1}</th>`).join('')}<th>Số +1</th><th>Trừ</th><th>Điểm CC</th><th>+BT nhóm</th></tr></thead><tbody>${sumRows().map(r=>`<tr>${r.map((v,i)=>`<td>${i===13?'<b>'+fmt(v)+'</b>':esc(typeof v==='number'?fmt(v):v)}</td>`).join('')}</tr>`).join('')}</tbody>`:'<tr><td class="muted">Chưa có danh sách lớp.</td></tr>'};
- $('#ccsv').addEventListener('click',()=>{const head=['Nhóm','Họ và tên','Mã SV','B1','B2','B3','B4','B5','B6','B7','B8','Số +1','Trừ','Điểm CC','+BT nhóm'];
+ const sumRows=()=>sorted().map(x=>{const c=CC(CF,A,x.ma);return [x.g>=0?x.g+1+' · '+zd[x.g]:'—',x.ten,x.ma,...c.cells,c.xu,c.pen,c.d]});
+ const rSum=()=>{$('#ctab').innerHTML=R.length?`<thead><tr><th>Nhóm</th><th>Họ và tên</th><th>Mã SV</th>${BD.map((d,i)=>`<th>B${i+1}</th>`).join('')}<th>Xu phát biểu</th><th>Trừ</th><th>Điểm CC</th></tr></thead><tbody>${sumRows().map(r=>`<tr>${r.map((v,i)=>`<td>${i===BD.length+5?'<b>'+fmt(v)+'</b>':esc(typeof v==='number'?fmt(v):v)}</td>`).join('')}</tr>`).join('')}</tbody>`:'<tr><td class="muted">Chưa có danh sách lớp.</td></tr>'};
+ $('#ccsv').addEventListener('click',()=>{const head=['Nhóm','Họ và tên','Mã SV',...BD.map((d,i)=>'B'+(i+1)),'Xu phát biểu','Trừ','Điểm CC'];
   const csv='﻿'+[head,...sumRows()].map(r=>r.map(v=>'"'+String(typeof v==='number'?fmt(v):v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`chuyen-can-${cls==='n8'?'nhom7':'nhom8'}.csv`;a.click()});
  // Sinh viên, nhóm, tài khoản
  let PL=[],ACC=[];
  const gName=g=>g>=0?`${g+1} · ${zd[g]}`:'Chưa có nhóm';
+ const XT=px=>px?('tay' in px?+px.tay||0:+px.bonus||0):0;
  const TN=x=>x.tn||String(x.ten).trim().split(/\s+/).pop(),HL=x=>x.hl||(x.tn?'':String(x.ten).trim().split(/\s+/).slice(0,-1).join(' '));
  // Giới tính đoán theo tên (chỉ để chia nhóm), cô sửa được; lưu trên máy cô
  const GM=new Set('Dũng Đạt Hải Huy Hưng Kiên Long Mạnh Nhân Phong Quân Thành Trung Bách Chiến Duy Hoàng Hùng Nam Nhật Quang Quyền Sơn Tuấn Tùng Cường Thắng Khoa Khánh Hiếu Hiệp Lâm Lực Phát Tài Tâm_ Thái Thịnh Toàn Trí Vinh Vũ Việt Bảo Công Định Đông Đức Hậu Hòa Kiệt Lộc Luân Nghĩa Phú Quý Tiến Tín Tú_ Khải Khang Hoà Danh Đăng Đại Giáp Hào Phúc Tú'.split(' ')),
@@ -1789,7 +1791,7 @@ if(isGV){
   ['grnd','gfill','gsave','amk','arst','dcsv','gcsv','gcopy'].forEach(id=>{const b=$('#'+id);if(b)b.disabled=!n});
   const f=$('#sflt'),cur=f.value;f.hidden=!n;f.innerHTML=`<option value="">Tất cả</option>${lops.map(l=>`<option value="l:${esc(l)}">Lớp ${esc(l)}</option>`).join('')}<option value="ng">Chưa có nhóm</option><option value="na">Chưa có tài khoản</option>`;f.value=[...f.options].some(o=>o.value===cur)?cur:'';
   const L=PL.slice().sort(vSort);
-  $('#stab').innerHTML=n?`<thead><tr><th class="n">STT</th><th>Mã SV</th><th>Họ lót</th><th>Tên</th><th>Lớp</th><th>Email</th><th>Nhóm Sales Lab</th><th>Nhóm trưởng</th><th>Tài khoản</th><th>Xu cá nhân</th><th></th></tr></thead><tbody>${L.map((x,k)=>`<tr data-ma="${esc(x.ma)}" data-lop="${esc(x.lop||'')}"><td class="n" data-stt>${k+1}</td><td>${esc(x.ma)}</td><td>${esc(HL(x))}</td><td>${esc(TN(x))}</td><td>${esc(x.lop||x.tenlop||'')}</td><td>${esc(x.email||'')}</td><td><select data-g aria-label="Nhóm của ${esc(x.ten)}"><option value="-1">Chưa có</option>${zd.map((z,i)=>`<option value="${i}"${x.g===i?' selected':''}>${i+1} · ${z}</option>`).join('')}</select></td><td><input type="checkbox" data-tr${x.tr?' checked':''} style="width:20px;height:20px" aria-label="Nhóm trưởng"></td><td data-acc>${x.acc?(x.mailed?'Đã gửi email '+ago(x.mailed):'Đã tạo'):'<span class="muted">Chưa tạo</span>'}</td><td style="white-space:nowrap">${(x.px||{total:0,bonus:0}).total-(x.px||{bonus:0}).bonus} + <input type="number" data-xb step="1" value="${(x.px||{}).bonus||0}" style="width:62px;min-height:34px;padding:2px 6px" aria-label="Xu thưởng cho ${esc(x.ten)}" title="Xu thưởng"> = <b>${(x.px||{}).total||0}</b></td><td>${x.acc?`<button data-rs>Cấp lại mật khẩu</button>`:''}</td></tr>`).join('')}</tbody>`:'';
+  $('#stab').innerHTML=n?`<thead><tr><th class="n">STT</th><th>Mã SV</th><th>Họ lót</th><th>Tên</th><th>Lớp</th><th>Email</th><th>Nhóm Sales Lab</th><th>Nhóm trưởng</th><th>Tài khoản</th><th>Xu cá nhân</th><th></th></tr></thead><tbody>${L.map((x,k)=>`<tr data-ma="${esc(x.ma)}" data-lop="${esc(x.lop||'')}"><td class="n" data-stt>${k+1}</td><td>${esc(x.ma)}</td><td>${esc(HL(x))}</td><td>${esc(TN(x))}</td><td>${esc(x.lop||x.tenlop||'')}</td><td>${esc(x.email||'')}</td><td><select data-g aria-label="Nhóm của ${esc(x.ten)}"><option value="-1">Chưa có</option>${zd.map((z,i)=>`<option value="${i}"${x.g===i?' selected':''}>${i+1} · ${z}</option>`).join('')}</select></td><td><input type="checkbox" data-tr${x.tr?' checked':''} style="width:20px;height:20px" aria-label="Nhóm trưởng"></td><td data-acc>${x.acc?(x.mailed?'Đã gửi email '+ago(x.mailed):'Đã tạo'):'<span class="muted">Chưa tạo</span>'}</td><td style="white-space:nowrap">${(x.px||{total:0}).total-XT(x.px)} + <input type="number" data-xb step="1" value="${XT(x.px)}" style="width:62px;min-height:34px;padding:2px 6px" aria-label="Xu thưởng cho ${esc(x.ten)}" title="Xu thưởng"> = <b>${(x.px||{}).total||0}</b></td><td>${x.acc?`<button data-rs>Cấp lại mật khẩu</button>`:''}</td></tr>`).join('')}</tbody>`:'';
   sFilter();rG()};
  const sFilter=()=>{const q=norm($('#sq').value),f=$('#sflt').value;let k=0;
   document.querySelectorAll('#stab tr[data-ma]').forEach(tr=>{const x=PL.find(y=>y.ma===tr.dataset.ma)||{},g=+tr.querySelector('[data-g]').value;
@@ -1839,7 +1841,7 @@ if(isGV){
   $('#amk').disabled=true;$('#sfb').textContent='Đang tạo tài khoản và gửi email, cô chờ chút…';
   try{const r=await call('mkacc',{cls,mas,mail:true,site});if(!r.ok)throw 0;showAcc(r.list,r.quota);await loadPL();$('#sfb').textContent=''}catch(x){$('#sfb').textContent='Chưa tạo được, cô thử lại nhé.'}$('#amk').disabled=false});
  $('#stab').addEventListener('change',async e=>{const t=e.target;if(!t.matches('[data-xb]'))return;const ma=t.closest('tr').dataset.ma;sync.textContent='Đang lưu…';
-  try{const r=await call('setXu',{cls,ma,xu:+t.value||0});if(!r.ok)throw 0;const x=PL.find(y=>y.ma===ma);if(x&&x.px){x.px.total+=r.xu-x.px.bonus;x.px.bonus=r.xu;t.nextElementSibling.textContent=x.px.total}sync.textContent='Đã lưu'}catch(y){sync.textContent='Chưa lưu được, cô thử lại nhé'}});
+  try{const r=await call('setXu',{cls,ma,xu:+t.value||0});if(!r.ok)throw 0;const x=PL.find(y=>y.ma===ma);if(x&&x.px){const o=XT(x.px);x.px.total+=r.xu-o;x.px.bonus+=r.xu-o;if('tay' in x.px)x.px.tay=r.xu;t.nextElementSibling.textContent=x.px.total}sync.textContent='Đã lưu'}catch(y){sync.textContent='Chưa lưu được, cô thử lại nhé'}});
  $('#arst').addEventListener('click',async()=>{const mas=PL.filter(x=>x.acc).map(x=>x.ma);if(!mas.length){$('#sfb').textContent='Chưa có tài khoản nào để cấp lại.';return}
   if(!confirm(`Cấp mật khẩu mới cho ${mas.length} bạn đã có tài khoản? Mật khẩu cũ sẽ hết hiệu lực.`))return;const mail=confirm('Gửi mật khẩu mới vào email trường của các bạn?');
   $('#arst').disabled=true;$('#sfb').textContent='Đang cấp lại mật khẩu…';try{const r=await call('mkacc',{cls,mas,reset:true,mail,site});if(!r.ok)throw 0;showAcc(r.list,r.quota);await loadPL();$('#sfb').textContent=''}catch(x){$('#sfb').textContent='Chưa cấp lại được, cô thử lại nhé.'}$('#arst').disabled=false});
