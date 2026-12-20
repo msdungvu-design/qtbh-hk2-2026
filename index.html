@@ -326,6 +326,7 @@ td.zg{box-shadow:inset 5px 0 0 var(--zc)}
 #tai-lieu .docs ol.refs{columns:2;column-gap:32px}#tai-lieu .docs ol.refs li{break-inside:avoid}
 @media(max-width:800px){#tai-lieu .docs ol.refs{columns:1}}
 @media(max-width:600px){.cn-mem{columns:1}}
+.robar{background:var(--a3,#daf0f1);color:#1f5f63;text-align:center;font-size:13px;padding:6px 12px;border-bottom:1px solid var(--line)}
 </style>
 <script src="config.js"></script>
 </head>
@@ -1005,7 +1006,7 @@ $('#lf').addEventListener('submit',async e=>{e.preventDefault();const fb=$('#lfb
  let r;try{r=await call('login',{u:norm($('#lu').value),p:$('#lp').value})}catch(x){r={ok:false,err:'Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé.'}}
  bt.disabled=false;
  if(!r.ok){fb.textContent=r.err||'Sai tên đăng nhập hoặc mật khẩu.';return}
- try{localStorage.setItem('sl-auth',JSON.stringify({t:r.t,role:r.role,cls:r.cls,g:r.g}))}catch(x){}location.reload();});
+ try{localStorage.setItem('sl-auth',JSON.stringify({t:r.t,role:r.role,cls:r.cls,g:r.g,ro:!!r.ro}))}catch(x){}location.reload();});
 const logout=()=>{try{localStorage.removeItem('sl-auth')}catch(x){}location.reload()};
 $('#out').addEventListener('click',logout);
 const sky=()=>{const W=innerWidth,H=innerHeight,sv=$('#lsky');sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -1021,7 +1022,7 @@ const sky=()=>{const W=innerWidth,H=innerHeight,sv=$('#lsky');sv.setAttribute('v
 const askLogin=()=>{$('#boot').hidden=true;$('#login').hidden=false;sky();$('#lu').focus()};
 (async()=>{
 if(!auth||!auth.t){askLogin();return}
-const role=auth.role,isGV=role==='gv';let myG=-1;
+const role=auth.role,isGV=role==='gv';if(auth.ro){const s=document.createElement('div');s.className='robar';s.textContent='Tài khoản xem thử · chỉ xem, không lưu thay đổi';document.body.prepend(s)}let myG=-1;
 let cls='n7',hasCls=false;
 if(!isGV){cls=auth.cls;hasCls=true;$('#chg').hidden=true}
 else{try{const c=localStorage.getItem('sl-class');if(c==='n7'||c==='n8'){cls=c;hasCls=true}}catch(e){}}
